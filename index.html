@@ -71,8 +71,13 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-    .chip { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--soft-blue); color: var(--primary); border: 1px solid var(--border); }
+    .chip { font-size: 12px; padding: 6px 11px; border-radius: 999px; background: var(--soft-blue); color: var(--primary); border: 1px solid var(--border); }
     .dark .chip { color: var(--accent); }
+    .hint-banner {
+      font-size: 12px; padding: 8px 11px; border-radius: 10px;
+      background: var(--soft-blue); color: var(--text); border: 1px solid var(--border);
+      margin-top: 8px;
+    }
     .tab-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .pill { padding: 7px 12px; font-size: 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -133,7 +138,7 @@
       <div class="card hero">
         <h2 id="heroTitle">অনলাইন ও অফলাইন — উভয় মোডে সম্পূর্ণ ফ্রি গণিত প্ল্যাটফর্ম</h2>
         <p style="font-size:13px; margin:0 0 14px; opacity:0.95;">
-          ১ম শ্রেণি থেকে বিশ্ববিদ্যালয় ও চাকরি প্রস্তুতি: শতকরা, গড়, লাভ-ক্ষতি, সময় ও কাজ, সুদকষা, গতি-দূরত্ব, অনুপাত, প্যাটার্ন, পরিমাপ, ম্যাট্রিক্স, ক্যালকুলাস, ডিফারেনশিয়াল সমীকরণ, Numerical Analysis ও বাংলাদেশ জমি/EMI ক্যালকুলেটর।
+          নিজের শ্রেণি বেছে নিয়ে সহজে অঙ্ক সমাধান করুন, সূত্র শিখুন ও সময়সীমাভিত্তিক পরীক্ষা দিন।
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn-outline" style="background:#fff; color:#1d4ed8;" onclick="switchView('solver')">অঙ্ক সমাধান শুরু করুন</button>
@@ -142,41 +147,26 @@
         </div>
       </div>
 
-      <div class="card" style="padding:12px 16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px;">
-          <span><strong>অফলাইনে চলবে:</strong> সব অঙ্ক সমাধান, ক্যালকুলেটর, ২ডি গ্রাফ, সূত্র ও MCQ পরীক্ষা।</span>
-          <span><strong>অনলাইন প্রয়োজন:</strong> ছবি থেকে অঙ্ক পড়া (📷 Photo OCR) ও নতুন আপডেট।</span>
+      <div class="card">
+        <h2>শ্রেণি নির্বাচন করে সরাসরি শুরু করুন</h2>
+        <div class="grid-3">
+          <button class="btn-soft" onclick="startWithLevel('primary')">প্রাথমিক (১ম–৫ম)</button>
+          <button class="btn-soft" onclick="startWithLevel('junior')">নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</button>
+          <button class="btn-soft" onclick="startWithLevel('secondary')">মাধ্যমিক (৯ম–১০ম)</button>
+          <button class="btn-soft" onclick="startWithLevel('higher')">উচ্চমাধ্যমিক (১১শ–১২শ)</button>
+          <button class="btn-soft" onclick="startWithLevel('university')">বিশ্ববিদ্যালয় ও মাস্টার্স</button>
+          <button class="btn-soft" onclick="startWithLevel('competitive')">চাকরি ও ভর্তি প্রস্তুতি</button>
         </div>
       </div>
 
-      <div class="grid-4">
-        <button class="card" style="text-align:left;" onclick="quickSolve('ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?')">
-          <strong style="color:var(--primary);">চাকরি: লাভ-ক্ষতি</strong>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">৫০০ টাকায় কিনে ৬০০ টাকায় বিক্রি</div>
-        </button>
-        <button class="card" style="text-align:left;" onclick="quickSolve('ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?')">
-          <strong style="color:var(--primary);">চাকরি: সময় ও কাজ</strong>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">১০ ও ১৫ দিনে একত্রে কত দিন?</div>
-        </button>
-        <button class="card" style="text-align:left;" onclick="quickSolve('det [[1,2],[3,4]]')">
-          <strong style="color:var(--primary);">বিশ্ববিদ্যালয়: ম্যাট্রিক্স</strong>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">নির্ণায়ক, গুণ ও ইনভার্স</div>
-        </button>
-        <button class="card" style="text-align:left;" onclick="quickSolve('bisection x^3 - x - 2 between 1 and 2')">
-          <strong style="color:var(--primary);">Numerical Analysis</strong>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">Bisection / Newton-Raphson</div>
-        </button>
-      </div>
-
       <div class="card">
-        <h2>দ্রুত টুলস ও ক্যালকুলেটর</h2>
+        <h2>দ্রুত টুলস ও বাংলাদেশ ক্যালকুলেটর</h2>
         <div class="grid-3">
-          <button class="btn-soft" onclick="quickSolve('২০০-এর ২৫% কত?')">শতকরা ও গড়</button>
-          <button class="btn-soft" onclick="quickSolve('একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?')">সুদকষা (ক, খ, গ)</button>
-          <button class="btn-soft" onclick="openCalcTab('land')">জমি পরিমাপ (শতক/কাঠা/বিঘা)</button>
-          <button class="btn-soft" onclick="openCalcTab('finance')">ব্যাংক EMI ও ভ্যাট</button>
-          <button class="btn-soft" onclick="openCalcTab('construction')">নির্মাণ হিসাব (ইট/বালি)</button>
-          <button class="btn-soft" onclick="switchView('practice')">সময়সীমাভিত্তিক MCQ ও সূত্র</button>
+          <button class="btn-outline" onclick="openCalcTab('land')">জমি পরিমাপ (শতক/কাঠা/বিঘা)</button>
+          <button class="btn-outline" onclick="openCalcTab('finance')">ব্যাংক EMI, ভ্যাট ও কর</button>
+          <button class="btn-outline" onclick="openCalcTab('construction')">নির্মাণ হিসাব (ইট/বালি)</button>
+          <button class="btn-outline" onclick="openCalcTab('other')">বয়স ও বিদ্যুৎ বিল</button>
+          <button class="btn-outline" onclick="switchView('practice')">MCQ পরীক্ষা ও সূত্রাবলি</button>
         </div>
       </div>
     </section>
@@ -288,36 +278,22 @@
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <h2 style="margin:0;">১২ ধাপে সম্পূর্ণ অঙ্ক সমাধান</h2>
-          <select id="eduLevel" style="width:auto; font-size:12px; padding:6px 10px;">
-            <option value="primary">প্রাথমিক (১ম–৫ম)</option>
+          <select id="eduLevel" onchange="onLevelChange()" style="width:auto; font-size:12px; padding:6px 10px;">
+            <option value="primary" selected>প্রাথমিক (১ম–৫ম)</option>
             <option value="junior">নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</option>
-            <option value="secondary" selected>মাধ্যমিক (৯ম–১০ম)</option>
+            <option value="secondary">মাধ্যমিক (৯ম–১০ম)</option>
             <option value="higher">উচ্চমাধ্যমিক (১১শ–১২শ)</option>
             <option value="university">বিশ্ববিদ্যালয় ও মাস্টার্স</option>
             <option value="competitive">চাকরি ও ভর্তি</option>
           </select>
         </div>
 
-        <textarea id="solverInput" rows="3" placeholder="বাংলা ডাকের অঙ্ক, চাকরির অঙ্ক, ক্যালকুলাস, ম্যাট্রিক্স বা সমীকরণ লিখুন...">একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ১২ মিটার। ক. ক্ষেত্রফল নির্ণয় করো। খ. পরিসীমা নির্ণয় করো।</textarea>
+        <textarea id="solverInput" rows="3" placeholder="অঙ্ক লিখুন বা নিচের নমুনা বাটন চাপুন..."></textarea>
 
-        <div class="chip-row">
-          <button class="chip" onclick="quickSolve('২০০-এর ২৫% কত?')">শতকরা</button>
-          <button class="chip" onclick="quickSolve('রহিম ৫ দিনে যথাক্রমে ৬০, ৭০, ৮০, ৯০ ও ১০০ নম্বর পেয়েছে। তার গড় নম্বর কত?')">গড়</button>
-          <button class="chip" onclick="quickSolve('ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?')">লাভ-ক্ষতি</button>
-          <button class="chip" onclick="quickSolve('ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?')">সময় ও কাজ</button>
-          <button class="chip" onclick="quickSolve('একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় কত দূরত্ব যাবে?')">গতি ও দূরত্ব</button>
-          <button class="chip" onclick="quickSolve('১০০০ টাকা ক ও খ-এর মধ্যে ২:৩ অনুপাতে ভাগ করে দাও')">অনুপাত</button>
-          <button class="chip" onclick="quickSolve('লসাগু ও গসাগু: ১২, ১৮, ২৪')">ল.সা.গু / গ.সা.গু</button>
-          <button class="chip" onclick="quickSolve('২, ৫, ১০, ১৭, ২৬, ___, ___')">প্যাটার্ন</button>
-          <button class="chip" onclick="quickSolve('উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6')">উৎপাদক</button>
-          <button class="chip" onclick="quickSolve('limit x->2 (x^2 - 4)/(x - 2)')">লিমিট</button>
-          <button class="chip" onclick="quickSolve('d/dx(x^3 + sin(x))')">অন্তরীকরণ</button>
-          <button class="chip" onclick="quickSolve('integrate(0 to 2) x^2')">নির্দিষ্ট সমাকলন</button>
-          <button class="chip" onclick="quickSolve('dy/dx = 2x')">ডিফারেনশিয়াল</button>
-          <button class="chip" onclick="quickSolve('inverse [[1,2],[3,4]]')">ম্যাট্রিক্স ইনভার্স</button>
-          <button class="chip" onclick="quickSolve('complex (3+4i) * (1-2i)')">জটিল সংখ্যা</button>
-          <button class="chip" onclick="quickSolve('newton x^3 - x - 2 = 0 start=1.5')">Newton-Raphson</button>
-        </div>
+        <div id="levelHint" class="hint-banner"></div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-top:10px;">এই শ্রেণির নমুনা ও হিন্টস (চাপ দিলেই সমাধান হবে):</div>
+        <div id="solverChips" class="chip-row"></div>
 
         <div class="grid-2">
           <button class="btn-primary" onclick="solveAndRender()">সম্পূর্ণ সমাধান দেখুন</button>
@@ -337,7 +313,7 @@
         <div id="stepsContainer"></div>
       </div>
 
-      <div class="card no-print">
+      <div id="graphCard" class="card no-print">
         <h2>২ডি ফাংশন গ্রাফ (Interactive Plotter)</h2>
         <div style="display:flex; gap:8px; align-items:center;">
           <strong style="font-family:monospace;">f(x) =</strong>
@@ -352,8 +328,8 @@
     <!-- 4. PRACTICE & FORMULAS -->
     <section id="view-practice" class="view hidden">
       <div class="tab-pills">
-        <button class="pill active" id="pTabExam" onclick="switchPracticeTab('exam')">MCQ পরীক্ষা</button>
-        <button class="pill" id="pTabFormulas" onclick="switchPracticeTab('formulas')">১ম–মাস্টার্স সূত্রাবলি (অফলাইন)</button>
+        <button class="pill active" id="pTabExam" onclick="switchPracticeTab('exam')">MCQ পরীক্ষা (<span id="examLevelLabel">প্রাথমিক</span>)</button>
+        <button class="pill" id="pTabFormulas" onclick="switchPracticeTab('formulas')">প্রয়োজনীয় সূত্রাবলি (অফলাইন)</button>
       </div>
 
       <div id="practice-exam-box">
@@ -374,10 +350,9 @@
       <div id="practice-formulas-box" class="hidden">
         <div class="card">
           <h2>প্রয়োজনীয় সূত্র ও উদাহরণ (১০০% অফলাইন)</h2>
-          <div class="step-box"><div class="step-title">পাটিগণিত ও চাকরি</div><div class="step-body">সরল মুনাফা I = Prn/100 | চক্রবৃদ্ধি C = P(1+r/100)ⁿ | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | দূরত্ব s = vt</div></div>
-          <div class="step-box"><div class="step-title">বীজগণিত ও দ্বিঘাত</div><div class="step-body">(a+b)² = a²+2ab+b² | a²+b² = (a+b)²-2ab | x = [-b ± √(b²-4ac)] / 2a</div></div>
-          <div class="step-box"><div class="step-title">জ্যামিতি ও পরিমাপ</div><div class="step-body">আয়ত: ক্ষেত্রফল = দৈর্ঘ্য×প্রস্থ, পরিসীমা = ২(দৈর্ঘ্য+প্রস্থ) | বর্গ: পরিসীমা = ৪×বাহু | ত্রিভুজ = ১/২×ভূমি×উচ্চতা | বৃত্ত = πr²</div></div>
-          <div class="step-box"><div class="step-title">ক্যালকুলাস ও উচ্চতর</div><div class="step-body">d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1)+C | জটিল |z|=√(x²+y²) | ২×২ ম্যাট্রিক্স |A| = ad - bc</div></div>
+          <div class="step-box"><div class="step-title">প্রাথমিক ও চাকরি</div><div class="step-body">গড় = যোগফল ÷ সংখ্যা | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | সরল মুনাফা I = Prn/100 | দূরত্ব s = vt</div></div>
+          <div class="step-box"><div class="step-title">মাধ্যমিক বীজগণিত ও জ্যামিতি</div><div class="step-body">a²+b² = (a+b)²-2ab | x = [-b ± √(b²-4ac)]/2a | আয়ত: দৈর্ঘ্য×প্রস্থ, ২(দৈর্ঘ্য+প্রস্থ) | বর্গ: ৪×বাহু</div></div>
+          <div class="step-box"><div class="step-title">উচ্চমাধ্যমিক ও বিশ্ববিদ্যালয়</div><div class="step-body">d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1)+C | |z|=√(x²+y²) | ২×২ ম্যাট্রিক্স |A| = ad - bc</div></div>
         </div>
       </div>
     </section>
@@ -414,7 +389,7 @@
     </section>
   </main>
 
-  <!-- PHOTO OCR MODAL (ONLINE FEATURE WITH GRACEFUL OFFLINE FALLBACK) -->
+  <!-- PHOTO OCR MODAL -->
   <div id="ocrModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -451,13 +426,189 @@
   </nav>
 
 <script>
-// ================= PWA SERVICE WORKER, INSTALL & ONLINE/OFFLINE MONITOR =================
+// ================= LEVEL-BASED PRESETS, HINTS & PRACTICE QUESTIONS =================
+const LEVEL_CONFIG = {
+  primary: {
+    nameBn: 'প্রাথমিক (১ম–৫ম)',
+    shortBn: '১ম–৫ম শ্রেণি',
+    hint: '💡 হিন্টস: সহজ যোগ-বিয়োগ-গুণ-ভাগ, ভগ্নাংশ (৩/৪ + ১/২), শতকরা (২০০-এর ২৫%), গড়, ল.সা.গু/গ.সা.গু, এবং আয়তক্ষেত্র ও বর্গের ক্ষেত্রফল-পরিসীমা লিখুন।',
+    defaultSample: 'একটি বিদ্যালয়ে ৪০০ জন শিক্ষার্থী আছে। এর মধ্যে ৪৫% ছাত্রী। ছাত্রীর সংখ্যা কত?',
+    showGraphByDefault: false,
+    chips: [
+      ['গুণ (১২৫×২৪)', '১২৫ × ২৪'],
+      ['ভগ্নাংশ (৩/৪+১/২)', '৩/৪ + ১/২'],
+      ['শতকরা (২০০-এর ২৫%)', '২০০-এর ২৫% কত?'],
+      ['শতকরা ডাকের অঙ্ক', 'একটি বিদ্যালয়ে ৪০০ জন শিক্ষার্থী আছে। এর মধ্যে ৪৫% ছাত্রী। ছাত্রীর সংখ্যা কত?'],
+      ['গড় (যোগফল থেকে)', '৫টি সংখ্যার যোগফল ২৫০। সংখ্যাগুলোর গড় কত?'],
+      ['গড় (তালিকা থেকে)', 'রহিম ৫ দিনে যথাক্রমে ৬০, ৭০, ৮০, ৯০ ও ১০০ নম্বর পেয়েছে। তার গড় নম্বর কত?'],
+      ['ল.সা.গু ও গ.সা.গু', 'লসাগু ও গসাগু: ১২, ১৮, ২৪'],
+      ['আয়তক্ষেত্র ক্ষেত্রফল', 'একটি আয়তক্ষেত্রের দৈর্ঘ্য ১২ মিটার এবং প্রস্থ ৮ মিটার। ক্ষেত্রফল কত?'],
+      ['বর্গের পরিসীমা', 'একটি বর্গের এক বাহুর দৈর্ঘ্য ৯ সেমি। এর পরিসীমা কত?']
+    ],
+    questions: [
+      { id:'p1', q:'২০০-এর ২৫% কত?', opts:['৪০','৫০','৬০','২৫'], ans:'৫০', exp:'২০০ × ২৫/১০০ = ৫০।' },
+      { id:'p2', q:'৫টি সংখ্যার যোগফল ২৫০। সংখ্যাগুলোর গড় কত?', opts:['৪০','৪৫','৫০','৫৫'], ans:'৫০', exp:'গড় = ২৫০ ÷ ৫ = ৫০।' },
+      { id:'p3', q:'একটি বর্গের এক বাহুর দৈর্ঘ্য ৯ সেমি। এর পরিসীমা কত?', opts:['১৮ সেমি','২৭ সেমি','৩৬ সেমি','৮১ সেমি'], ans:'৩৬ সেমি', exp:'বর্গের পরিসীমা = ৪ × ৯ = ৩৬ সেমি।' },
+      { id:'p4', q:'৩/৪ + ১/২ = কত?', opts:['৪/৬','৫/৪','১','৩/২'], ans:'৫/৪', exp:'(৩ + ২)/৪ = ৫/৪।' }
+    ]
+  },
+  junior: {
+    nameBn: 'নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)',
+    shortBn: '৬ষ্ঠ–৮ম শ্রেণি',
+    hint: '💡 হিন্টস: প্যাটার্ন (২, ৫, ১০, ১৭, ২৬), সরল মুনাফা (ক, খ, গ), আয়তক্ষেত্র পরিমাপ, লাভ-ক্ষতি, সরল সমীকরণ, উৎপাদকে বিশ্লেষণ ও বীজগাণিতিক সূত্র লিখুন।',
+    defaultSample: '২, ৫, ১০, ১৭, ২৬, ___, ___',
+    showGraphByDefault: true,
+    chips: [
+      ['প্যাটার্ন', '২, ৫, ১০, ১৭, ২৬, ___, ___'],
+      ['সরল মুনাফা (ক,খ,গ)', 'একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],
+      ['পরিমাপ (ক,খ)', 'একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ১২ মিটার। ক. ক্ষেত্রফল নির্ণয় করো। খ. পরিসীমা নির্ণয় করো।'],
+      ['সরল সমীকরণ', '২x + ৫ = ১৫'],
+      ['উৎপাদক', 'উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],
+      ['বীজগাণিতিক সূত্র', 'a + b = 7, ab = 10 হলে a^2 + b^2 = কত?'],
+      ['লাভ-ক্ষতি', 'ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?'],
+      ['অনুপাত', '১০০০ টাকা ক ও খ-এর মধ্যে ২:৩ অনুপাতে ভাগ করে দাও']
+    ],
+    questions: [
+      { id:'j1', q:'২, ৫, ১০, ১৭, ২৬, ___ পরবর্তী সংখ্যা কত?', opts:['৩৫','৩৬','৩৭','৩৯'], ans:'৩৭', exp:'পার্থক্য ৩, ৫, ৭, ৯, ১১ ⟹ ২৬ + ১১ = ৩৭।' },
+      { id:'j2', q:'২x + ৫ = ১৫ হলে x = কত?', opts:['৩','৪','৫','১০'], ans:'৫', exp:'২x = ১০ ⟹ x = ৫।' },
+      { id:'j3', q:'১০,০০০ টাকা ১০% সরল মুনাফায় ২ বছরের মুনাফা কত?', opts:['১,০০০ টাকা','২,০০০ টাকা','১২,০০০ টাকা','৫০০ টাকা'], ans:'২,০০০ টাকা', exp:'I = ১০০০০ × ১০ × ২ / ১০০ = ২,০০০ টাকা।' },
+      { id:'j4', q:'আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার ও প্রস্থ ১২ মিটার হলে পরিসীমা কত?', opts:['৩২ মিটার','৬৪ মিটার','২৪০ মিটার','৪০ মিটার'], ans:'৬৪ মিটার', exp:'পরিসীমা = ২ × (২০ + ১২) = ৬৪ মিটার।' }
+    ]
+  },
+  secondary: {
+    nameBn: 'মাধ্যমিক (৯ম–১০ম)',
+    shortBn: '৯ম–১০ম শ্রেণি',
+    hint: '💡 হিন্টস: দ্বিঘাত সমীকরণ (x^2 - 5x + 6 = 0), উৎপাদকে বিশ্লেষণ, ত্রিকোণমিতি (sin(30°)), চক্রবৃদ্ধি মুনাফা, বৃত্ত, ত্রিভুজ ও x + 1/x সূত্র লিখুন।',
+    defaultSample: 'x^2 - 5x + 6 = 0',
+    showGraphByDefault: true,
+    chips: [
+      ['দ্বিঘাত সমীকরণ', 'x^2 - 5x + 6 = 0'],
+      ['উৎপাদকে বিশ্লেষণ', 'উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],
+      ['ত্রিকোণমিতি', 'sin(30°) + cos(60°)'],
+      ['ত্রিভুজ ক্ষেত্রফল', 'ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],
+      ['বৃত্ত (ক্ষেত্রফল ও পরিধি)', 'একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],
+      ['চক্রবৃদ্ধি মুনাফা', '১০,০০০ টাকা ১০% চক্রবৃদ্ধি মুনাফায় ২ বছরের সবৃদ্ধিমূল কত?'],
+      ['x + 1/x সূত্র', 'x + 1/x = 4 হলে x^2 + 1/x^2 = কত?'],
+      ['সময় ও কাজ', 'ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?']
+    ],
+    questions: [
+      { id:'s1', q:'x² - 5x + 6 = 0 সমীকরণের মূল কোনগুলো?', opts:['1, 6','2, 3','-2, -3','2, -3'], ans:'2, 3', exp:'(x - 2)(x - 3) = 0 ⟹ x = 2, 3।' },
+      { id:'s2', q:'sin 30° এর মান কত?', opts:['০','০.৫','১','√৩/২'], ans:'০.৫', exp:'আদর্শ ত্রিকোণমিতিক সারণি অনুযায়ী sin 30° = ১/২ = ০.৫।' },
+      { id:'s3', q:'x + 1/x = 4 হলে x² + 1/x² এর মান কত?', opts:['১২','১৪','১৬','১৮'], ans:'১৪', exp:'৪² - ২ = ১৬ - ২ = ১৪।' },
+      { id:'s4', q:'ক্রয়মূল্য ৫০০ টাকা ও বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা লাভ কত?', opts:['১০%','১৫%','২০%','২৫%'], ans:'২০%', exp:'(১০০ ÷ ৫০০) × ১০০ = ২০%।' }
+    ]
+  },
+  higher: {
+    nameBn: 'উচ্চমাধ্যমিক (১১শ–১২শ)',
+    shortBn: '১১শ–১২শ শ্রেণি',
+    hint: '💡 হিন্টস: লিমিট (limit x->2 ...), অন্তরীকরণ (d/dx(x^3 + sin(x))), সমাকলন (integrate(0 to 2) x^2), ম্যাট্রিক্স (det, inverse, গুণ) ও জটিল সংখ্যা লিখুন।',
+    defaultSample: 'd/dx(x^3 + sin(x))',
+    showGraphByDefault: true,
+    chips: [
+      ['লিমিট', 'limit x->2 (x^2 - 4)/(x - 2)'],
+      ['অন্তরীকরণ (d/dx)', 'd/dx(x^3 + sin(x))'],
+      ['অনির্দিষ্ট সমাকলন', 'integrate x^2 + cos(x)'],
+      ['নির্দিষ্ট সমাকলন', 'integrate(0 to 2) x^2'],
+      ['ম্যাট্রিক্স নির্ণায়ক', 'det [[1,2],[3,4]]'],
+      ['ম্যাট্রিক্স গুণ', '[[1,2],[3,4]] * [[2,0],[1,2]]'],
+      ['ম্যাট্রিক্স ইনভার্স', 'inverse [[1,2],[3,4]]'],
+      ['জটিল সংখ্যা', 'complex (3+4i) * (1-2i)']
+    ],
+    questions: [
+      { id:'h1', q:'d/dx(x²) এর মান কত?', opts:['x','2x','x²','2'], ans:'2x', exp:'ঘাত সূত্র d/dx(xⁿ) = nxⁿ⁻¹ অনুযায়ী 2x।' },
+      { id:'h2', q:'∫ 2x dx = কত?', opts:['x² + C','2x² + C','2 + C','x + C'], ans:'x² + C', exp:'∫ 2x dx = 2(x²/2) + C = x² + C।' },
+      { id:'h3', q:'[[1,2],[3,4]] ম্যাট্রিক্সের নির্ণায়ক (det) কত?', opts:['2','-2','10','-10'], ans:'-2', exp:'(1×4) - (2×3) = 4 - 6 = -2।' },
+      { id:'h4', q:'z = 3 + 4i জটিল সংখ্যার মডুলাস |z| কত?', opts:['3','4','5','7'], ans:'5', exp:'√(3² + 4²) = √25 = 5।' }
+    ]
+  },
+  university: {
+    nameBn: 'বিশ্ববিদ্যালয় ও মাস্টার্স',
+    shortBn: 'বিশ্ববিদ্যালয়',
+    hint: '💡 হিন্টস: ডিফারেনশিয়াল সমীকরণ (dy/dx = 2x বা dy/dx + 2y = 0), ৩×৩ নির্ণায়ক, ম্যাট্রিক্স ইনভার্স, জটিল সংখ্যা ও Numerical Analysis (Bisection / Newton-Raphson) লিখুন।',
+    defaultSample: 'newton x^3 - x - 2 = 0 start=1.5',
+    showGraphByDefault: true,
+    chips: [
+      ['ডিফারেনশিয়াল (dy/dx)', 'dy/dx = 2x'],
+      ['রৈখিক DE (1st Order)', 'dy/dx + 2y = 0'],
+      ['Newton-Raphson', 'newton x^3 - x - 2 = 0 start=1.5'],
+      ['Bisection Method', 'bisection x^3 - x - 2 between 1 and 2'],
+      ['৩×৩ নির্ণায়ক', 'det [[1,2,3],[0,4,5],[1,0,6]]'],
+      ['ম্যাট্রিক্স ইনভার্স', 'inverse [[1,2],[3,4]]'],
+      ['জটিল সংখ্যা', 'complex (3+4i) * (1-2i)'],
+      ['নির্দিষ্ট সমাকলন', 'integrate(0 to 2) x^3']
+    ],
+    questions: [
+      { id:'u1', q:'dy/dx = 2x সমীকরণের সাধারণ সমাধান কোনটি?', opts:['y = x² + C','y = 2 + C','y = e^(2x)','y = x + C'], ans:'y = x² + C', exp:'উভয় পক্ষ সমাকলন করলে y = ∫2x dx = x² + C।' },
+      { id:'u2', q:'dy/dx - 3y = 0 এর সাধারণ সমাধান কোনটি?', opts:['y = C·e^(3x)','y = C·e^(-3x)','y = 3x + C','y = x³'], ans:'y = C·e^(3x)', exp:'dy/y = 3dx ⟹ ln|y| = 3x + c ⟹ y = C·e^(3x)।' },
+      { id:'u3', q:'Newton-Raphson পদ্ধতির সূত্র কোনটি?', opts:['xₙ₊₁ = xₙ - f(xₙ)/f\'(xₙ)','xₙ₊₁ = (a+b)/2','xₙ₊₁ = xₙ + f(xₙ)','xₙ₊₁ = f\'(xₙ)/f(xₙ)'], ans:'xₙ₊₁ = xₙ - f(xₙ)/f\'(xₙ)', exp:'এটি স্ট্যান্ডার্ড নিউটন-র‍্যাফসন পুনরাবৃত্তি সূত্র।' },
+      { id:'u4', q:'i² এর মান কত?', opts:['1','-1','i','0'], ans:'-1', exp:'জটিল সংখ্যার সংজ্ঞা অনুযায়ী i² = -1।' }
+    ]
+  },
+  competitive: {
+    nameBn: 'চাকরি ও ভর্তি প্রস্তুতি',
+    shortBn: 'চাকরি ও ভর্তি',
+    hint: '💡 হিন্টস: শতকরা, লাভ-ক্ষতি, সময় ও কাজ, লোক-দিন ঐকিক নিয়ম, গতি-দূরত্ব, অনুপাত, গড় এবং সরল ও চক্রবৃদ্ধি সুদকষার ডাকের অঙ্ক সরাসরি লিখুন।',
+    defaultSample: 'ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?',
+    showGraphByDefault: false,
+    chips: [
+      ['শতকরা', '২০০-এর ২৫% কত?'],
+      ['লাভ-ক্ষতি (%)', 'ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?'],
+      ['বিক্রয়মূল্য নির্ণয়', 'ক্রয়মূল্য ৮০০ টাকায় ১৫% লাভে বিক্রয়মূল্য কত?'],
+      ['সময় ও কাজ', 'ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],
+      ['লোক ও দিন (ঐকিক)', '১০ জন লোক একটি কাজ ১২ দিনে করলে ১৫ জন লোক কত দিনে করবে?'],
+      ['গতি ও দূরত্ব', 'একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় কত দূরত্ব যাবে?'],
+      ['অনুপাত ভাগ', '১০০০ টাকা ক ও খ-এর মধ্যে ২:৩ অনুপাতে ভাগ করে দাও'],
+      ['গড় (তালিকা)', 'রহিম ৫ দিনে যথাক্রমে ৬০, ৭০, ৮০, ৯০ ও ১০০ নম্বর পেয়েছে। তার গড় নম্বর কত?']
+    ],
+    questions: [
+      { id:'c1', q:'ক একটি কাজ ১০ দিনে ও খ ১৫ দিনে করলে একত্রে কত দিনে করবে?', opts:['৫ দিন','৬ দিন','৮ দিন','১২ দিন'], ans:'৬ দিন', exp:'(১০×১৫)/(১০+১৫) = ১৫০ ÷ ২৫ = ৬ দিন।' },
+      { id:'c2', q:'১০ জন লোক একটি কাজ ১২ দিনে করলে ১৫ জন লোক কত দিনে করবে?', opts:['৬ দিন','৮ দিন','৯ দিন','১০ দিন'], ans:'৮ দিন', exp:'(১০ × ১২) ÷ ১৫ = ১২০ ÷ ১৫ = ৮ দিন।' },
+      { id:'c3', q:'ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় অতিক্রান্ত দূরত্ব কত?', opts:['২০ কিমি','১২ কিমি','১৮০ কিমি','৯০ কিমি'], ans:'১৮০ কিমি', exp:'দূরত্ব = বেগ × সময় = ৬০ × ৩ = ১৮০ কিমি।' },
+      { id:'c4', q:'১০০০ টাকা ২:৩ অনুপাতে ভাগ করলে ১ম অংশ কত?', opts:['২০০','৪০০','৫০০','৬০০'], ans:'৪০০', exp:'১০০০ × (২ ÷ ৫) = ৪০০।' }
+    ]
+  }
+};
+
+const ALL_PRESET_SAMPLES = new Set(
+  Object.values(LEVEL_CONFIG).flatMap(c => [c.defaultSample, ...c.chips.map(ch => ch[1])])
+);
+
+function startWithLevel(level) {
+  document.getElementById('eduLevel').value = level;
+  switchView('solver');
+  onLevelChange(true);
+}
+
+function onLevelChange(forceSample = false) {
+  const level = document.getElementById('eduLevel').value;
+  const cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
+
+  // 1. Update Hint Banner
+  document.getElementById('levelHint').textContent = cfg.hint;
+
+  // 2. Render Level-Specific Chips
+  document.getElementById('solverChips').innerHTML = cfg.chips.map(([label, expr]) =>
+    `<button class="chip" onclick="quickSolve(decodeURIComponent('${encodeURIComponent(expr)}'))">${escHtml(label)}</button>`
+  ).join('');
+
+  // 3. Auto-update textarea sample if empty or holding another level's preset
+  const inp = document.getElementById('solverInput');
+  const cur = inp.value.trim();
+  if (forceSample || !cur || ALL_PRESET_SAMPLES.has(cur)) {
+    inp.value = cfg.defaultSample;
+  }
+
+  // 4. Re-solve immediately & sync Practice Exam level
+  solveAndRender();
+  resetExam();
+}
+
+// ================= PWA SERVICE WORKER, INSTALL & ONLINE/OFFLINE =================
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').then(() => checkOfflineReady()).catch(() => {});
   });
 }
-
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); deferredPrompt = e;
@@ -474,9 +625,7 @@ document.getElementById('installBtn').addEventListener('click', triggerInstall);
 document.getElementById('heroInstallBtn').addEventListener('click', triggerInstall);
 
 function updateOnlineBadge() {
-  const el = document.getElementById('netStatus');
-  if (navigator.onLine) el.textContent = 'অনলাইন (অফলাইন রেডি ✔)';
-  else el.textContent = 'অফলাইন মোড ✔';
+  document.getElementById('netStatus').textContent = navigator.onLine ? 'অনলাইন (অফলাইন রেডি ✔)' : 'অফলাইন মোড ✔';
 }
 window.addEventListener('online', updateOnlineBadge);
 window.addEventListener('offline', updateOnlineBadge);
@@ -493,12 +642,10 @@ async function checkOfflineReady() {
     box.innerHTML = hasCore
       ? `<strong>স্ট্যাটাস:</strong> ${navigator.onLine ? 'অনলাইন' : 'অফলাইন'} | <strong>অফলাইন ক্যাশ:</strong> প্রস্তুত ✔ (ইন্টারনেট বন্ধ করেও ব্যবহার করতে পারবেন)`
       : `<strong>অফলাইন ক্যাশ তৈরি হচ্ছে...</strong> কয়েক সেকেন্ড পর আবার যাচাই করুন।`;
-  } catch {
-    box.textContent = 'ক্যাশ যাচাই করা যায়নি।';
-  }
+  } catch { box.textContent = 'ক্যাশ যাচাই করা যায়নি।'; }
 }
 
-// ================= PHOTO OCR (ONLINE ONLY WITH GRACEFUL OFFLINE FALLBACK) =================
+// ================= PHOTO OCR =================
 let ocrImageSrc = '', ocrRotation = 0;
 function openOcrModal() {
   document.getElementById('ocrModal').classList.remove('hidden');
@@ -516,11 +663,9 @@ function handleOcrFile(e) {
   if (!file || !file.type.startsWith('image/')) return;
   const reader = new FileReader();
   reader.onload = () => {
-    ocrImageSrc = String(reader.result);
-    ocrRotation = 0;
+    ocrImageSrc = String(reader.result); ocrRotation = 0;
     const img = document.getElementById('ocrPreview');
-    img.src = ocrImageSrc; img.style.transform = 'rotate(0deg)';
-    img.classList.remove('hidden');
+    img.src = ocrImageSrc; img.style.transform = 'rotate(0deg)'; img.classList.remove('hidden');
     runOcrPipeline();
   };
   reader.readAsDataURL(file);
@@ -530,8 +675,7 @@ function loadTesseractCdn() {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-    s.onload = resolve;
-    s.onerror = () => reject(new Error('CDN_FAIL'));
+    s.onload = resolve; s.onerror = () => reject(new Error('CDN_FAIL'));
     document.head.appendChild(s);
   });
 }
@@ -572,26 +716,20 @@ async function runOcrPipeline() {
     try {
       const { data } = await worker.recognize(processed);
       const conf = Math.round(data.confidence || 0);
-      const cleaned = (data.text || '').replace(/\n+/g, ' ').trim();
-      document.getElementById('ocrResultText').value = cleaned;
+      document.getElementById('ocrResultText').value = (data.text || '').replace(/\n+/g, ' ').trim();
       status.textContent = conf < 65
         ? `শনাক্তকরণ নির্ভরযোগ্যতা: ${toBn(conf)}% (অস্পষ্ট হতে পারে—দয়া করে নিচে মিলিয়ে ঠিক করুন)`
         : `শনাক্তকরণ সম্পন্ন (নির্ভরযোগ্যতা: ${toBn(conf)}%)`;
-    } finally {
-      await worker.terminate();
-    }
-  } catch {
-    status.textContent = 'ছবি পড়া ব্যর্থ হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা টাইপ করে সমাধান করুন।';
-  }
+    } finally { await worker.terminate(); }
+  } catch { status.textContent = 'ছবি পড়া ব্যর্থ হয়েছে। ইন্টারনেট পরীক্ষা করুন বা টাইপ করে সমাধান করুন।'; }
 }
 function applyOcrAndSolve() {
   const txt = document.getElementById('ocrResultText').value.trim();
   if (!txt) return;
-  closeOcrModal();
-  quickSolve(txt);
+  closeOcrModal(); quickSolve(txt);
 }
 
-// ================= UTILS =================
+// ================= UTILS & MATH ENGINE =================
 const BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
 const toBn = (s) => String(s).replace(/\d/g, d => BN[Number(d)]);
 const toEn = (s) => String(s).replace(/[০-৯]/g, d => String(BN.indexOf(d)));
@@ -617,7 +755,6 @@ function normalizeExpr(raw) {
   return s.replace(/\s+/g, ' ').trim();
 }
 
-// ================= CORE NUMERIC & FRACTION ENGINE =================
 function evalSafe(expr, scope = {}) {
   const s = normalizeExpr(expr);
   let pos = 0;
@@ -693,7 +830,6 @@ function evalExactFraction(expr) {
   const f = pExpr(); skipWs(); if (pos < s.length) throw new Error('SYNTAX'); return f;
 }
 
-// ================= SYMBOLIC CALCULUS =================
 function differentiateSingleTerm(t) {
   const s = t.replace(/\s+/g, '');
   if (s === 'sin(x)') return 'cos(x)';
@@ -703,8 +839,7 @@ function differentiateSingleTerm(t) {
   const pm = s.match(/^(-?\d*\.?\d*)?\*?x(?:\^(-?\d+))?$/);
   if (pm) {
     const c = (pm[1] === undefined || pm[1] === '') ? 1 : (pm[1] === '-' ? -1 : parseFloat(pm[1]));
-    const p = pm[2] ? parseInt(pm[2], 10) : 1;
-    const nc = c * p, np = p - 1;
+    const p = pm[2] ? parseInt(pm[2], 10) : 1, nc = c * p, np = p - 1;
     if (np === 0) return String(nc);
     if (np === 1) return `${nc === 1 ? '' : nc === -1 ? '-' : nc}x`;
     return `${nc === 1 ? '' : nc === -1 ? '-' : nc}x^${np}`;
@@ -715,9 +850,7 @@ function differentiateSingleTerm(t) {
 function symbolicDiff(expr) {
   const s = normalizeExpr(expr).replace(/\s+/g, '').replace(/(?<!\^)-/g, '+-');
   const out = [];
-  for (const p of s.split('+').filter(Boolean)) {
-    const d = differentiateSingleTerm(p); if (d === null) return null; if (d !== '0') out.push(d);
-  }
+  for (const p of s.split('+').filter(Boolean)) { const d = differentiateSingleTerm(p); if (d === null) return null; if (d !== '0') out.push(d); }
   return out.length ? out.join(' + ').replace(/\+\s*-/g, '- ') : '0';
 }
 function integrateSingleTerm(t) {
@@ -730,7 +863,10 @@ function integrateSingleTerm(t) {
     const c = (pm[1] === undefined || pm[1] === '') ? 1 : (pm[1] === '-' ? -1 : parseFloat(pm[1]));
     const p = pm[2] ? parseInt(pm[2], 10) : 1;
     if (p === -1) return `${c === 1 ? '' : c}*ln(abs(x))`;
-    const np = p + 1, nc = Number((c / np).toFixed(4));
+    const np = p + 1;
+    if (c === 1) return `x^${np}/${np}`;
+    if (c === -1) return `-x^${np}/${np}`;
+    const nc = Number((c / np).toFixed(4));
     return `${nc === 1 ? '' : nc === -1 ? '-' : nc}x^${np}`;
   }
   if (/^-?\d+\.?\d*$/.test(s)) { const c = parseFloat(s); return c === 0 ? '0' : `${c === 1 ? '' : c === -1 ? '-' : c}x`; }
@@ -739,13 +875,10 @@ function integrateSingleTerm(t) {
 function symbolicIntegrate(expr) {
   const s = normalizeExpr(expr).replace(/\s+/g, '').replace(/(?<!\^)-/g, '+-');
   const out = [];
-  for (const p of s.split('+').filter(Boolean)) {
-    const it = integrateSingleTerm(p); if (it === null) return null; if (it !== '0') out.push(it);
-  }
+  for (const p of s.split('+').filter(Boolean)) { const it = integrateSingleTerm(p); if (it === null) return null; if (it !== '0') out.push(it); }
   return out.length ? out.join(' + ').replace(/\+\s*-/g, '- ') : '0';
 }
 
-// ================= MATRIX & COMPLEX HELPERS =================
 function detMatrix(M) {
   if (M.length === 2 && M[0].length === 2) return M[0][0]*M[1][1] - M[0][1]*M[1][0];
   if (M.length === 3 && M[0].length === 3) return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1]) - M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0]) + M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
@@ -765,15 +898,15 @@ function parseComplex(str) {
   return { re, im: parseFloat(imStr) };
 }
 
-// ================= 12-STEP MASTER SOLVER =================
+// ================= 12-STEP SOLVER =================
 let currentSolution = null;
 function buildSolution(raw, level, data) {
-  const levelMap = { primary:'প্রাথমিক স্তর', junior:'৬ষ্ঠ–৮ম শ্রেণি', secondary:'৯ম–১০ম শ্রেণি', higher:'১১শ–১২শ শ্রেণি', university:'বিশ্ববিদ্যালয় ও মাস্টার্স', competitive:'চাকরি প্রস্তুতি' };
+  const cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
   return {
     id: 'sol_' + Date.now(), rawInput: raw, verified: data.verified,
     plotExpr: data.plotExpr || null, isFavorite: false, timestamp: Date.now(),
     steps: [
-      ['১. প্রশ্ন', `${raw}\n(${levelMap[level] || ''})`],
+      ['১. প্রশ্ন', `${raw}\n(${cfg.shortBn})`],
       ['২. প্রদত্ত তথ্য', data.given], ['৩. নির্ণয় করতে হবে', data.goal],
       ['৪. প্রয়োজনীয় সূত্র', data.formula], ['৫. সূত্রের ব্যাখ্যা', data.formulaExplain],
       ['৬. সূত্রে মান বসানো', data.substitute], ['৭. প্রথম ধাপ', data.s1],
@@ -784,17 +917,12 @@ function buildSolution(raw, level, data) {
   };
 }
 
-function solveProblem(raw, level = 'secondary') {
+function solveProblem(raw, level = 'primary') {
   const trimmed = raw.trim(), cleanText = cleanCommaNums(trimmed);
   if (!trimmed) return buildSolution(raw, level, { verified:false, given:'খালি ইনপুট', goal:'সঠিক অঙ্ক লিখুন', formula:'-', formulaExplain:'কোনো অঙ্ক লেখা হয়নি।', substitute:'-', s1:'-', s2:'-', s3:'-', final:'কোনো রাশি পাওয়া যায়নি।', verify:'-', alt:'-' });
 
   if (/প্রমাণ\s*কর|উপপাদ্য|prove\s+that|real\s+analysis|complex\s+analysis/i.test(cleanText) && !/=/.test(cleanText)) {
-    return buildSolution(raw, level, {
-      verified:false, given:trimmed, goal:'তাত্ত্বিক প্রমাণ', formula:'অফলাইন সীমাবদ্ধতা',
-      formulaExplain:'বাস্তব বা জটিল বিশ্লেষণের তাত্ত্বিক উপপাদ্য প্রমাণ অফলাইন ক্যালকুলেটর দিয়ে স্বয়ংক্রিয়ভাবে যাচাই করা যায় না।',
-      substitute:'-', s1:'গণনাভিত্তিক অঙ্ক দিন।', s2:'যেমন: complex (3+4i)*(1-2i) বা bisection x^3 - x - 2 between 1 and 2', s3:'-',
-      final:'তাত্ত্বিক প্রমাণ অফলাইন সল্ভারে অসমর্থিত', verify:'সঠিকতা নীতি অনুসরণ ✔', alt:'-'
-    });
+    return buildSolution(raw, level, { verified:false, given:trimmed, goal:'তাত্ত্বিক প্রমাণ', formula:'অফলাইন সীমাবদ্ধতা', formulaExplain:'বাস্তব বা জটিল বিশ্লেষণের তাত্ত্বিক উপপাদ্য প্রমাণ অফলাইন ক্যালকুলেটরে স্বয়ংক্রিয়ভাবে যাচাই করা যায় না।', substitute:'-', s1:'গণনাভিত্তিক অঙ্ক দিন।', s2:'-', s3:'-', final:'তাত্ত্বিক প্রমাণ অফলাইন সল্ভারে অসমর্থিত', verify:'✔', alt:'-' });
   }
 
   // Matrix
@@ -991,7 +1119,7 @@ function solveProblem(raw, level = 'secondary') {
   }
   if (/বৃত্ত/.test(cleanText) && /(?:ব্যাসার্ধ|ব্যাস)/.test(cleanText)) {
     const rM=cleanText.match(/ব্যাসার্ধ\s*[:=]?\s*(\d+(?:\.\d+)?)/), dM=!rM&&cleanText.match(/ব্যাস\s*[:=]?\s*(\d+(?:\.\d+)?)/);
-    if (rM||dM) { const r=rM?parseFloat(rM[1]):parseFloat(dM[1])/2; return buildSolution(raw, level, { verified:true, given:`r=${fmtNum(r)}`, goal:'ক্ষেত্রফল ও পরিধি', formula:'πr², 2πr', formulaExplain:'π≈3.1416', substitute:`r=${fmtNum(r)}`, s1:`r²=${fmtNum(r*r)}`, s2:`ক্ষেত্রফল≈${fmtNum(Math.PI*r*r)}`, s3:`পরিধি≈${fmtNum(2*Math.PI*r)}`, final:`ক্ষেত্রফল ≈ ${fmtNum(Math.PI*r*r)}, পরিধি ≈ ${fmtNum(2*Math.PI*r)}`, verify:'✔', alt:'-' }); }
+    if (rM||dM) { const r=rM?parseFloat(rM[1]):parseFloat(dM[1])/2; return buildSolution(raw, level, { verified:true, given:`r=${fmtNum(r)}`, goal:'ক্ষেত্রফল ও পরিধি', formula:'πr², 2πr', formulaExplain:'π≈3.1416', substitute:`r=${fmtNum(r)}`, s1:`r²=${fmtNum(r*r)}`, s2:`ক্ষেত্রফল≈${fmtNum(Math.PI*r*r)}`, s3:`পরিধি≈${fmtNum(2*Math.PI*r)}`, final:`ক্ষেত্রফল ≈ ${fmtNum(Math.PI*r*r)} বর্গ একক, পরিধি ≈ ${fmtNum(2*Math.PI*r)} একক`, verify:'✔', alt:'-' }); }
   }
   const tri = cleanText.match(/(?:triangle\s*area|ত্রিভুজের?\s*ক্ষেত্রফল).*?(?:base|ভূমি)\s*[:=]?\s*(\d+(?:\.\d+)?).*?(?:height|উচ্চতা)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
   if (tri) { const b=parseFloat(tri[1]), h=parseFloat(tri[2]); return buildSolution(raw, level, { verified:true, given:`ভূমি=${fmtNum(b)}, উচ্চতা=${fmtNum(h)}`, goal:'ত্রিভুজ ক্ষেত্রফল', formula:'১/২×ভূমি×উচ্চতা', formulaExplain:'অর্ধেক গুণফল।', substitute:`১/২×${fmtNum(b)}×${fmtNum(h)}`, s1:`=${fmtNum(b*h)}`, s2:`=${fmtNum(0.5*b*h)}`, s3:'সম্পন্ন', final:`${fmtNum(0.5*b*h)} বর্গ একক`, verify:'✔', alt:'-' }); }
@@ -1041,6 +1169,11 @@ function solveProblem(raw, level = 'secondary') {
   if (/a\s*\+\s*b\s*=/.test(cleanText) && /ab\s*=/.test(cleanText) && /a\^2\s*\+\s*b\^2/.test(cleanText)) {
     const sM=cleanText.match(/a\s*\+\s*b\s*=\s*(-?\d+(?:\.\d+)?)/), pM=cleanText.match(/ab\s*=\s*(-?\d+(?:\.\d+)?)/);
     if (sM&&pM) { const s=parseFloat(sM[1]), p=parseFloat(pM[1]), ans=s*s-2*p; return buildSolution(raw, level, { verified:true, given:`a+b=${fmtNum(s)}, ab=${fmtNum(p)}`, goal:'a²+b²', formula:'(a+b)²-2ab', formulaExplain:'বর্গের অনুসিদ্ধান্ত', substitute:`(${fmtNum(s)})²-২(${fmtNum(p)})`, s1:`${fmtNum(s*s)}`, s2:`${fmtNum(2*p)}`, s3:`${fmtNum(ans)}`, final:`${fmtNum(ans)}`, verify:'✔', alt:'-' }); }
+  }
+  const recipM = cleanText.match(/x\s*([+-])\s*1\/x\s*=\s*(-?\d+(?:\.\d+)?).*x\^2\s*\+\s*1\/x\^2/);
+  if (recipM) {
+    const sign=recipM[1], k=parseFloat(recipM[2]), ans=sign==='+'?k*k-2:k*k+2;
+    return buildSolution(raw, level, { verified:true, given:`x ${sign} 1/x = ${fmtNum(k)}`, goal:'x²+1/x²', formula:sign==='+'?'(x+1/x)²-2':'(x-1/x)²+2', formulaExplain:'উভয় পক্ষ বর্গ করে।', substitute:`(${fmtNum(k)})² ${sign==='+'?'-':'+'} ২`, s1:`${fmtNum(k*k)}`, s2:`${fmtNum(ans)}`, s3:`${fmtNum(ans)}`, final:`${fmtNum(ans)} (Exact)`, verify:'✔', alt:'-' });
   }
 
   // Diff & Int
@@ -1112,13 +1245,19 @@ function switchPracticeTab(t) {
   document.getElementById('pTabFormulas').classList.toggle('active', t === 'formulas');
 }
 function quickSolve(expr) { switchView('solver'); document.getElementById('solverInput').value = expr; solveAndRender(); }
+
 function solveAndRender() {
   const raw = document.getElementById('solverInput').value, level = document.getElementById('eduLevel').value;
+  const cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
   currentSolution = solveProblem(raw, level);
   document.getElementById('verifyBadge').textContent = currentSolution.verified ? '✔ গাণিতিকভাবে যাচাইকৃত' : '⚠ সতর্কতা / ত্রুটি';
   document.getElementById('stepsContainer').innerHTML = currentSolution.steps.map(([t, b], idx) => `
     <div class="step-box ${idx === 9 ? 'final' : ''}"><div class="step-title">${escHtml(t)}</div><div class="step-body">${escHtml(b)}</div></div>
   `).join('');
+
+  // Auto-show or hide Graph section cleanly by level/plotExpr
+  const showGraph = Boolean(currentSolution.plotExpr) || cfg.showGraphByDefault;
+  document.getElementById('graphCard').classList.toggle('hidden', !showGraph);
   if (currentSolution.plotExpr) { document.getElementById('graphExpr').value = currentSolution.plotExpr; drawGraph(); }
   if (currentSolution.verified) saveHistory(currentSolution);
 }
@@ -1166,17 +1305,14 @@ function calcOther() {
   document.getElementById('elecOut').innerHTML = `মাসিক আনুমানিক বিদ্যুৎ: <strong>${fmtNum(kwh,2)} ইউনিট</strong> | আনুমানিক বিল: <strong>৳ ${fmtNum(kwh*(parseFloat(document.getElementById('unitCost').value)||0),2)}</strong>`;
 }
 
-// Practice Exam
-const BASE_QS = [
-  { id:'q1', q:'২০০-এর ২৫% কত?', opts:['৪০','৫০','৬০','২৫'], ans:'৫০', exp:'২০০ × ২৫/১০০ = ৫০।' },
-  { id:'q2', q:'ক্রয়মূল্য ৫০০ টাকা ও বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা লাভ কত?', opts:['১০%','১৫%','২০%','২৫%'], ans:'২০%', exp:'(১০০ ÷ ৫০০) × ১০০ = ২০%।' },
-  { id:'q3', q:'একটি বর্গের এক বাহুর দৈর্ঘ্য ৯ সেমি। এর পরিসীমা কত?', opts:['১৮ সেমি','২৭ সেমি','৩৬ সেমি','৮১ সেমি'], ans:'৩৬ সেমি', exp:'৪ × ৯ = ৩৬ সেমি।' },
-  { id:'q4', q:'২, ৫, ১০, ১৭, ২৬, ___ পরবর্তী সংখ্যা কত?', opts:['৩৫','৩৬','৩৭','৩৯'], ans:'৩৭', exp:'২৬ + ১১ = ৩৭।' }
-];
+// Level-synced Practice Exam
 let activeQs=[], selectedAns={}, examSecs=180, examTimerId=null, examDone=false;
 function resetExam() {
+  const level = document.getElementById('eduLevel').value;
+  const cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
+  document.getElementById('examLevelLabel').textContent = cfg.shortBn;
   const a=Math.floor(Math.random()*40)+12, b=Math.floor(Math.random()*25)+8;
-  activeQs = [...BASE_QS, { id:'qr', q:`${toBn(a)} + ${toBn(b)} = কত?`, opts:[toBn(a+b-2),toBn(a+b),toBn(a+b+4),toBn(a+b+10)], ans:toBn(a+b), exp:`${toBn(a)}+${toBn(b)}=${toBn(a+b)}।` }];
+  activeQs = [...cfg.questions, { id:'qr', q:`${toBn(a)} + ${toBn(b)} = কত?`, opts:[toBn(a+b-2),toBn(a+b),toBn(a+b+4),toBn(a+b+10)], ans:toBn(a+b), exp:`${toBn(a)}+${toBn(b)}=${toBn(a+b)}।` }];
   selectedAns={}; examSecs=180; examDone=false;
   document.getElementById('examResultBox').classList.add('hidden');
   document.getElementById('submitExamBtn').classList.remove('hidden');
@@ -1188,7 +1324,7 @@ function updateTimerText() { document.getElementById('examTimer').textContent = 
 function renderExam() {
   document.getElementById('questionsContainer').innerHTML = activeQs.map((q,i) => `
     <div class="card"><div style="font-weight:700; margin-bottom:8px;">${toBn(i+1)}. ${escHtml(q.q)}</div>
-      <div class="grid-2">${q.opts.map(o=>`<button class="btn-outline" style="text-align:left;${selectedAns[q.id]===o?'border-color:var(--primary);background:var(--soft-blue);':''}" ${examDone?'disabled':''} onclick="selectedAns['${q.id}']='${o}';renderExam();">${escHtml(o)}</button>`).join('')}</div>
+      <div class="grid-2">${q.opts.map(o=>`<button class="btn-outline" style="text-align:left;${selectedAns[q.id]===o?'border-color:var(--primary);background:var(--soft-blue);':''}" ${examDone?'disabled':''} onclick="selectedAns['${q.id}']=decodeURIComponent('${encodeURIComponent(o)}');renderExam();">${escHtml(o)}</button>`).join('')}</div>
       ${examDone?`<div class="step-box" style="margin-top:8px;"><strong>সঠিক উত্তর: ${escHtml(q.ans)}</strong> — ${escHtml(q.exp)}</div>`:''}
     </div>
   `).join('');
@@ -1250,7 +1386,8 @@ function toggleLang() {
 
 // Init
 document.getElementById('date2').value = new Date().toISOString().slice(0, 10);
-updateOnlineBadge(); calcLand(); calcFinance(); calcConst(); calcOther(); solveAndRender(); drawGraph(); resetExam();
+updateOnlineBadge(); calcLand(); calcFinance(); calcConst(); calcOther(); drawGraph();
+onLevelChange(true);
 </script>
 </body>
 </html>
