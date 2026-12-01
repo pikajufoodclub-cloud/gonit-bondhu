@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gonit-bondhu-hybrid-v4';
+const CACHE_NAME = 'gonit-bondhu-hybrid-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -26,28 +26,18 @@ function fetchWithTimeout(request, ms = 3000) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('TIMEOUT')), ms);
     fetch(request)
-      .then((res) => {
-        clearTimeout(timer);
-        resolve(res);
-      })
-      .catch((err) => {
-        clearTimeout(timer);
-        reject(err);
-      });
+      .then((res) => { clearTimeout(timer); resolve(res); })
+      .catch((err) => { clearTimeout(timer); reject(err); });
   });
 }
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) {
-    // External resources (e.g., OCR CDN when online): Network only with graceful failure
     event.respondWith(fetch(event.request));
     return;
   }
-
-  // Same-origin app files: Network-first with 3s timeout -> instant Offline Cache fallback
   event.respondWith(
     fetchWithTimeout(event.request, 3000)
       .then((networkRes) => {
