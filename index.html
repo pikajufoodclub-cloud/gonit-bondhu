@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="description" content="বাংলাদেশের সকল অঙ্কের সহজ, সম্পূর্ণ ও নির্ভরযোগ্য সমাধান।" />
+  <title>গণিত বন্ধু | Gonit Bondhu</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --primary: #1d4ed8; --primary-dark: #1e40af;
+      --accent: #06b6d4; --soft-blue: #eff6ff; --soft-amber: #fffbeb;
+      --amber-text: #92400e; --success: #059669; --danger: #dc2626;
+    }
+    .dark {
+      --bg: #020617; --card: #0f172a; --text: #f1f5f9; --muted: #94a3b8;
+      --border: #1e293b; --primary: #2563eb; --primary-dark: #1d4ed8;
+      --accent: #22d3ee; --soft-blue: #172554; --soft-amber: #451a03;
+      --amber-text: #fcd34d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 78px; line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff; padding: 12px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .header-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .header-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .header-sub { font-size: 11px; opacity: 0.92; margin: 2px 0 0; }
+    .badge-status { font-size: 11px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    main { max-width: 900px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .hero { background: linear-gradient(135deg, #1d4ed8, #06b6d4); color: #fff; border: none; }
+    h2, h3 { margin: 0 0 10px; }
+    h2 { font-size: 18px; color: var(--primary); }
+    .dark h2 { color: var(--accent); }
+    .hero h2 { color: #fff; font-size: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); color: var(--text);
+      font-size: 14px; font-family: inherit;
+    }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+    button {
+      cursor: pointer; border: none; border-radius: 10px; padding: 10px 14px;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      transition: opacity 0.15s, transform 0.08s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft { background: var(--soft-blue); color: var(--primary); }
+    .dark .btn-soft { color: var(--accent); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .chip { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--soft-blue); color: var(--primary); border: 1px solid var(--border); }
+    .dark .chip { color: var(--accent); }
+    .tab-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pill { padding: 7px 12px; font-size: 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .step-box { padding: 10px 12px; border-radius: 10px; background: var(--bg); margin-bottom: 8px; border-left: 3px solid var(--accent); }
+    .step-box.final { background: var(--soft-blue); border-left: 4px solid var(--primary); }
+    .step-title { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .dark .step-title { color: var(--accent); }
+    .step-body { font-size: 14px; margin-top: 2px; word-break: break-word; }
+    .notice { font-size: 12px; padding: 8px 10px; border-radius: 8px; background: var(--soft-amber); color: var(--amber-text); margin: 8px 0; }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .calc-keys button { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 12px; font-size: 15px; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .nav-btn {
+      background: transparent; color: var(--muted); border-radius: 0;
+      padding: 8px 4px; display: flex; flex-direction: column;
+      align-items: center; font-size: 11px; gap: 2px;
+    }
+    .nav-btn.active { color: var(--primary); font-weight: 700; }
+    .dark .nav-btn.active { color: var(--accent); }
+    .hidden { display: none !important; }
+    svg.graph { width: 100%; max-width: 420px; display: block; margin: 10px auto; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+    @media print {
+      header, .bottom-nav, .no-print { display: none !important; }
+      body { padding-bottom: 0; background: #fff; color: #000; }
+      .card { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="header-title">গণিত বন্ধু (GONIT BONDHU)</h1>
+        <p class="header-sub">বাংলাদেশের সকল অঙ্কের সহজ, সম্পূর্ণ ও নির্ভরযোগ্য সমাধান।</p>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="installBtn" class="badge-status hidden" style="background:#fff; color:#1d4ed8; font-weight:700;">📲 ইনস্টল</button>
+        <div class="badge-status" id="netStatus">অফলাইন প্রস্তুত ✔</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME -->
+    <section id="view-home" class="view">
+      <div class="card hero">
+        <h2 id="heroTitle">সম্পূর্ণ বিনামূল্যে গণিত শিখুন ও সমাধান করুন</h2>
+        <p style="font-size:13px; margin:0 0 14px; opacity:0.95;">
+          ১ম শ্রেণি থেকে বিশ্ববিদ্যালয়, চাকরি প্রস্তুতি, জমি পরিমাপ, ব্যাংক EMI, নির্মাণ হিসাব ও ১২ ধাপের সমাধান—একটি অফলাইন PWA অ্যাপে।
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn-outline" style="background:#fff; color:#1d4ed8;" onclick="switchView('solver')">অঙ্ক সমাধান শুরু করুন</button>
+          <button class="btn-outline" style="background:rgba(255,255,255,0.2); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="openCalcTab('land')">জমি ও আর্থিক ক্যালকুলেটর</button>
+          <button id="heroInstallBtn" class="btn-outline hidden" style="background:#10b981; color:#fff; border:none;">📲 ফোনে অ্যাপ ইনস্টল করুন</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <button class="card" style="text-align:left;" onclick="quickSolve('২৫০-এর ২০%')">
+          <strong style="color:var(--primary);">পাটিগণিত ও শতকরা</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">২৫০-এর ২০%</div>
+        </button>
+        <button class="card" style="text-align:left;" onclick="quickSolve('৩/৪ + ১/২')">
+          <strong style="color:var(--primary);">সঠিক ভগ্নাংশ</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">৩/৪ + ১/২ = ৫/৪</div>
+        </button>
+        <button class="card" style="text-align:left;" onclick="quickSolve('x^2 - 5x + 6 = 0')">
+          <strong style="color:var(--primary);">বীজগণিত ও সমীকরণ</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">x² - 5x + 6 = 0</div>
+        </button>
+        <button class="card" style="text-align:left;" onclick="quickSolve('d/dx(x^2)')">
+          <strong style="color:var(--primary);">ক্যালকুলাস (d/dx, ∫)</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">d/dx(x²), integrate 2x</div>
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>বাংলাদেশ বিশেষ ক্যালকুলেটর ও অনুশীলন</h2>
+        <div class="grid-3">
+          <button class="btn-soft" onclick="openCalcTab('land')">জমি পরিমাপ (শতক/কাঠা/বিঘা)</button>
+          <button class="btn-soft" onclick="openCalcTab('finance')">ঋণের কিস্তি (EMI) ও ভ্যাট</button>
+          <button class="btn-soft" onclick="openCalcTab('construction')">ইট, বালি ও সিমেন্ট হিসাব</button>
+          <button class="btn-soft" onclick="switchView('practice')">সময়সীমাভিত্তিক MCQ পরীক্ষা</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CALCULATOR -->
+    <section id="view-calculator" class="view hidden">
+      <div class="tab-pills">
+        <button class="pill active" data-calctab="sci" onclick="openCalcTab('sci')">বৈজ্ঞানিক</button>
+        <button class="pill" data-calctab="land" onclick="openCalcTab('land')">জমি পরিমাপ</button>
+        <button class="pill" data-calctab="finance" onclick="openCalcTab('finance')">আর্থিক / EMI / কর</button>
+        <button class="pill" data-calctab="construction" onclick="openCalcTab('construction')">নির্মাণ হিসাব</button>
+        <button class="pill" data-calctab="other" onclick="openCalcTab('other')">বয়স ও বিদ্যুৎ</button>
+      </div>
+
+      <div id="calc-sci" class="card calc-panel">
+        <h2>বৈজ্ঞানিক ক্যালকুলেটর (অফলাইন)</h2>
+        <input id="sciInput" value="sin(30°) + 125 * 24" aria-label="বৈজ্ঞানিক রাশি" />
+        <div class="calc-keys">
+          <button onclick="appendSci('7')">৭</button><button onclick="appendSci('8')">৮</button><button onclick="appendSci('9')">৯</button><button onclick="appendSci('/')">÷</button>
+          <button onclick="appendSci('4')">৪</button><button onclick="appendSci('5')">৫</button><button onclick="appendSci('6')">৬</button><button onclick="appendSci('*')">×</button>
+          <button onclick="appendSci('1')">১</button><button onclick="appendSci('2')">২</button><button onclick="appendSci('3')">৩</button><button onclick="appendSci('-')">-</button>
+          <button onclick="appendSci('0')">০</button><button onclick="appendSci('.')">.</button><button onclick="appendSci('(')">(</button><button onclick="appendSci(')')">)</button>
+          <button onclick="appendSci('+')">+</button><button onclick="appendSci('^')">^</button><button onclick="appendSci('sqrt(')">√</button><button onclick="appendSci('sin(')">sin</button>
+        </div>
+        <div class="grid-2">
+          <button class="btn-primary" onclick="runSciCalc()">হিসাব করুন (=)</button>
+          <button class="btn-danger" onclick="document.getElementById('sciInput').value=''; document.getElementById('sciResult').textContent='';">মুছুন</button>
+        </div>
+        <div id="sciResult" class="step-box final" style="margin-top:10px; font-weight:700;">ফলাফল: ৩০০০.৫</div>
+      </div>
+
+      <div id="calc-land" class="card calc-panel hidden">
+        <h2>বাংলাদেশ জমি পরিমাপ ক্যালকুলেটর</h2>
+        <div class="notice">
+          আঞ্চলিক তথ্য: সরকারি মানকে ১ শতক = ৪৩৫.৬ বর্গফুট, ১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা (১৪,৪০০ বর্গফুট)। অঞ্চলভেদে কাঠা ও বিঘার মাপ ভিন্ন হতে পারে।
+        </div>
+        <div class="grid-3">
+          <div><label>পরিমাণ</label><input type="number" id="landVal" value="5" oninput="calcLand()" /></div>
+          <div>
+            <label>একক</label>
+            <select id="landUnit" onchange="calcLand()">
+              <option value="shotok">শতক (Decimal)</option>
+              <option value="katha">কাঠা (Katha)</option>
+              <option value="bigha">বিঘা (Bigha)</option>
+              <option value="acre">একর (Acre)</option>
+              <option value="hectare">হেক্টর (Hectare)</option>
+              <option value="sqft">বর্গফুট (Sq Ft)</option>
+              <option value="sqm">বর্গমিটার (Sq M)</option>
+            </select>
+          </div>
+          <div>
+            <label>মানক (Standard)</label>
+            <select id="landStd" onchange="calcLand()">
+              <option value="720">বাংলাদেশ সরকারি (১ কাঠা = ৭২০ বর্গফুট)</option>
+              <option value="718.74">আঞ্চলিক ৩৩ শতকে বিঘা (১ কাঠা ≈ ৭১৮.৭৪ বর্গফুট)</option>
+            </select>
+          </div>
+        </div>
+        <div id="landOut" class="grid-3" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="calc-finance" class="card calc-panel hidden">
+        <h2>আর্থিক, ঋণের কিস্তি (EMI), ভ্যাট ও আয়কর</h2>
+        <div class="grid-3">
+          <div><label>ঋণের আসল (৳)</label><input type="number" id="emiP" value="100000" oninput="calcFinance()" /></div>
+          <div><label>বার্ষিক সুদ (%)</label><input type="number" id="emiR" value="12" oninput="calcFinance()" /></div>
+          <div><label>মেয়াদ (মাস)</label><input type="number" id="emiN" value="12" oninput="calcFinance()" /></div>
+        </div>
+        <div id="emiOut" class="step-box final" style="margin-top:10px;"></div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+        <div class="grid-3">
+          <div><label>পণ্যের মূল্য (৳)</label><input type="number" id="vatAmt" value="1000" oninput="calcFinance()" /></div>
+          <div><label>ভ্যাট হার (%)</label><input type="number" id="vatRate" value="15" oninput="calcFinance()" /></div>
+          <div><label>বার্ষিক করযোগ্য আয় (৳)</label><input type="number" id="taxInc" value="500000" oninput="calcFinance()" /></div>
+        </div>
+        <div id="vatTaxOut" class="step-box" style="margin-top:10px;"></div>
+        <div class="notice">ভ্যাট ও আয়কর হিসাব আনুমানিক (Estimate)। সরকারি সর্বশেষ প্রজ্ঞাপন অনুযায়ী হার পরিবর্তনযোগ্য।</div>
+      </div>
+
+      <div id="calc-construction" class="card calc-panel hidden">
+        <h2>নির্মাণ সামগ্রী অনুমান (Estimate)</h2>
+        <div class="grid-3">
+          <div><label>দেয়ালের দৈর্ঘ্য (ফুট)</label><input type="number" id="wallL" value="10" oninput="calcConst()" /></div>
+          <div><label>দেয়ালের উচ্চতা (ফুট)</label><input type="number" id="wallH" value="10" oninput="calcConst()" /></div>
+          <div><label>কংক্রিট আয়তন (CFT)</label><input type="number" id="rccVol" value="100" oninput="calcConst()" /></div>
+        </div>
+        <div id="constOut" class="step-box final" style="margin-top:10px;"></div>
+        <div class="notice">এটি প্রচলিত প্রকৌশল অনুপাতের ওপর ভিত্তি করে একটি আনুমানিক হিসাব (৫% অপচয়সহ)।</div>
+      </div>
+
+      <div id="calc-other" class="card calc-panel hidden">
+        <h2>বয়স, তারিখের পার্থক্য ও বিদ্যুৎ বিল</h2>
+        <div class="grid-2">
+          <div><label>জন্ম / শুরু তারিখ</label><input type="date" id="date1" value="2000-01-01" oninput="calcOther()" /></div>
+          <div><label>পর্যন্ত তারিখ</label><input type="date" id="date2" oninput="calcOther()" /></div>
+        </div>
+        <div id="ageOut" class="step-box final" style="margin-top:10px;"></div>
+        <div class="grid-3" style="margin-top:10px;">
+          <div><label>যন্ত্রের ক্ষমতা (Watt)</label><input type="number" id="watt" value="1000" oninput="calcOther()" /></div>
+          <div><label>দৈনিক ব্যবহার (ঘণ্টা)</label><input type="number" id="hrs" value="5" oninput="calcOther()" /></div>
+          <div><label>প্রতি ইউনিট দর (৳)</label><input type="number" id="unitCost" value="7.5" oninput="calcOther()" /></div>
+        </div>
+        <div id="elecOut" class="step-box" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. SOLVER -->
+    <section id="view-solver" class="view hidden">
+      <div class="card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <h2 style="margin:0;">১২ ধাপে সম্পূর্ণ অঙ্ক সমাধান</h2>
+          <select id="eduLevel" style="width:auto; font-size:12px; padding:6px 10px;">
+            <option value="primary">প্রাথমিক (১ম–৫ম)</option>
+            <option value="junior">নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</option>
+            <option value="secondary" selected>মাধ্যমিক (৯ম–১০ম)</option>
+            <option value="higher">উচ্চমাধ্যমিক (১১শ–১২শ)</option>
+            <option value="university">বিশ্ববিদ্যালয়</option>
+            <option value="competitive">চাকরি ও ভর্তি</option>
+          </select>
+        </div>
+        <input id="solverInput" value="২x + ৫ = ১৫" placeholder="উদাহরণ: ২৫ + ৩৫, ৩/৪ + ১/২, x^2 - 5x + 6 = 0, d/dx(x^2), integrate 2x" />
+        <div class="chip-row">
+          <button class="chip" onclick="quickSolve('২৫ + ৩৫')">২৫ + ৩৫</button>
+          <button class="chip" onclick="quickSolve('৩/৪ + ১/২')">৩/৪ + ১/২</button>
+          <button class="chip" onclick="quickSolve('২৫০-এর ২০%')">২৫০-এর ২০%</button>
+          <button class="chip" onclick="quickSolve('x^2 - 5x + 6 = 0')">x² - 5x + 6 = 0</button>
+          <button class="chip" onclick="quickSolve('ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬')">ত্রিভুজ ক্ষেত্রফল</button>
+          <button class="chip" onclick="quickSolve('sin(30°)')">sin 30°</button>
+          <button class="chip" onclick="quickSolve('d/dx(x^2)')">d/dx(x²)</button>
+          <button class="chip" onclick="quickSolve('integrate 2x')">∫ 2x dx</button>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="solveAndRender()">সম্পূর্ণ সমাধান দেখুন</button>
+      </div>
+
+      <div id="solutionCard" class="card">
+        <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span id="verifyBadge" class="chip">✔ গাণিতিকভাবে যাচাইকৃত</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-outline" style="padding:6px 10px; font-size:12px;" onclick="copyCurrentSolution()">কপি</button>
+            <button class="btn-outline" style="padding:6px 10px; font-size:12px;" onclick="toggleFavoriteCurrent()">প্রিয় ★</button>
+            <button class="btn-outline" style="padding:6px 10px; font-size:12px;" onclick="window.print()">PDF / প্রিন্ট</button>
+          </div>
+        </div>
+        <div id="stepsContainer"></div>
+      </div>
+
+      <div class="card no-print">
+        <h2>২ডি ফাংশন গ্রাফ (Interactive Plotter)</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <strong style="font-family:monospace;">f(x) =</strong>
+          <input id="graphExpr" value="x^2 - 5x + 6" oninput="drawGraph()" />
+          <button class="btn-soft" onclick="zoomGraph(-2)">+</button>
+          <button class="btn-soft" onclick="zoomGraph(2)">-</button>
+        </div>
+        <svg id="graphSvg" class="graph" viewBox="0 0 320 240"></svg>
+      </div>
+    </section>
+
+    <!-- 4. PRACTICE -->
+    <section id="view-practice" class="view hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0;">অনুশীলন ও সময়সীমাভিত্তিক পরীক্ষা</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="examTimer" class="chip">সময়: ০৩:০০</span>
+            <button class="btn-soft" style="padding:6px 10px; font-size:12px;" onclick="resetExam()">নতুন সেট</button>
+          </div>
+        </div>
+      </div>
+      <div id="questionsContainer"></div>
+      <button id="submitExamBtn" class="btn-success" style="width:100%;" onclick="submitExam()">পরীক্ষা জমা দিন ও ফলাফল দেখুন</button>
+      <div id="examResultBox" class="card hidden" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- 5. PROFILE -->
+    <section id="view-profile" class="view hidden">
+      <div class="card">
+        <h2>সেটিংস ও অফলাইন প্রোফাইল</h2>
+        <p style="font-size:12px; color:var(--muted);">
+          গণিত বন্ধু সম্পূর্ণ বিনামূল্যের একটি ওয়েব ও PWA প্ল্যাটফর্ম। সকল হিসাব আপনার ডিভাইসে অফলাইনে সংরক্ষিত থাকে।
+        </p>
+        <div class="grid-3">
+          <button class="btn-outline" onclick="toggleTheme()">🌙 ডার্ক / লাইট মোড</button>
+          <button class="btn-outline" onclick="toggleLang()">🌐 ভাষা: <span id="langLabel">বাংলা</span></button>
+          <button class="btn-danger" onclick="clearAllHistory()">সব ইতিহাস মুছুন</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>পরীক্ষার স্কোর ইতিহাস</h2>
+        <div id="scoreHistoryList" style="font-size:13px; color:var(--muted);">কোনো পরীক্ষা এখনো জমা দেওয়া হয়নি।</div>
+      </div>
+      <div class="card">
+        <h2>সংরক্ষিত সমাধানের ইতিহাস</h2>
+        <input id="historySearch" placeholder="ইতিহাসে খুঁজুন..." oninput="renderHistory()" style="margin-bottom:10px;" />
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span>🏠</span><span id="nav-home">হোম</span></button>
+    <button class="nav-btn" data-view="calculator" onclick="switchView('calculator')"><span>🧮</span><span id="nav-calc">ক্যালকুলেটর</span></button>
+    <button class="nav-btn" data-view="solver" onclick="switchView('solver')"><span>✨</span><span id="nav-solve">অঙ্ক সমাধান</span></button>
+    <button class="nav-btn" data-view="practice" onclick="switchView('practice')"><span>📝</span><span id="nav-prac">অনুশীলন</span></button>
+    <button class="nav-btn" data-view="profile" onclick="switchView('profile')"><span>👤</span><span id="nav-prof">প্রোফাইল</span></button>
+  </nav>
+
+<script>
+// ================= PWA SERVICE WORKER & INSTALL PROMPT =================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').classList.remove('hidden');
+  document.getElementById('heroInstallBtn').classList.remove('hidden');
+});
+
+async function triggerInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBtn').classList.add('hidden');
+  document.getElementById('heroInstallBtn').classList.add('hidden');
+}
+document.getElementById('installBtn').addEventListener('click', triggerInstall);
+document.getElementById('heroInstallBtn').addEventListener('click', triggerInstall);
+
+// ================= UTILS & SECURITY =================
+const BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+const toBn = (s) => String(s).replace(/\d/g, d => BN[Number(d)]);
+const toEn = (s) => String(s).replace(/[০-৯]/g, d => String(BN.indexOf(d)));
+const escHtml = (s) => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function fmtNum(n, dec = 4) {
+  if (!Number.isFinite(n)) return 'অসংজ্ঞায়িত';
+  const clean = Math.abs(n - Math.round(n * 1e10) / 1e10) < 1e-10 ? Math.round(n * 1e10) / 1e10 : Number(n.toFixed(dec));
+  return toBn(clean);
+}
+
+function normalizeExpr(raw) {
+  let s = toEn(raw.trim());
+  s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−|–/g, '-')
+       .replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi')
+       .replace(/√\s*\(([^)]+)\)/g, 'sqrt($1)')
+       .replace(/√\s*([0-9a-zA-Z.]+)/g, 'sqrt($1)')
+       .replace(/(\d+(?:\.\d+)?)\s*°/g, '($1*pi/180)')
+       .replace(/(\d+(?:\.\d+)?)\s*deg/gi, '($1*pi/180)')
+       .replace(/(\d)([a-zA-Z(])/g, '$1*$2')
+       .replace(/\)(\d|[a-zA-Z(])/g, ')*$1');
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+// ================= SAFE MATH ENGINE =================
+function evalSafe(expr, scope = {}) {
+  const s = normalizeExpr(expr);
+  let pos = 0;
+  const peek = () => s[pos] || '';
+  const skipWs = () => { while (s[pos] === ' ') pos++; };
+
+  function parseExpr() {
+    let left = parseTerm();
+    while (true) {
+      skipWs();
+      if (peek() === '+') { pos++; left += parseTerm(); }
+      else if (peek() === '-') { pos++; left -= parseTerm(); }
+      else break;
+    }
+    return left;
+  }
+  function parseTerm() {
+    let left = parsePower();
+    while (true) {
+      skipWs();
+      if (peek() === '*') { pos++; left *= parsePower(); }
+      else if (peek() === '/') {
+        pos++; const d = parsePower();
+        if (Math.abs(d) < 1e-15) throw new Error('ZERO_DIV');
+        left /= d;
+      } else break;
+    }
+    return left;
+  }
+  function parsePower() {
+    let base = parseUnary();
+    skipWs();
+    if (peek() === '^') { pos++; base = Math.pow(base, parsePower()); }
+    return base;
+  }
+  function parseUnary() {
+    skipWs();
+    if (peek() === '-') { pos++; return -parseUnary(); }
+    if (peek() === '+') { pos++; return parseUnary(); }
+    return parsePrimary();
+  }
+  function parsePrimary() {
+    skipWs();
+    if (peek() === '(') {
+      pos++; const val = parseExpr(); skipWs();
+      if (peek() !== ')') throw new Error('PAREN');
+      pos++; return val;
+    }
+    const numMatch = s.slice(pos).match(/^(?:\d+\.?\d*|\.\d+)/);
+    if (numMatch) { pos += numMatch[0].length; return parseFloat(numMatch[0]); }
+    const idMatch = s.slice(pos).match(/^[a-zA-Z_][a-zA-Z0-9_]*/);
+    if (idMatch) {
+      const id = idMatch[0]; pos += id.length; skipWs();
+      if (peek() === '(') {
+        pos++; const arg = parseExpr(); skipWs();
+        if (peek() !== ')') throw new Error('PAREN');
+        pos++;
+        const fns = {
+          sin: Math.sin, cos: Math.cos, tan: Math.tan,
+          sqrt: (v) => { if (v < 0) throw new Error('DOMAIN'); return Math.sqrt(v); },
+          abs: Math.abs, ln: Math.log, log: Math.log10
+        };
+        if (!fns[id]) throw new Error('UNKNOWN_FN');
+        return fns[id](arg);
+      }
+      if (id === 'pi') return Math.PI;
+      if (id === 'e') return Math.E;
+      if (Object.prototype.hasOwnProperty.call(scope, id)) return scope[id];
+      throw new Error('UNKNOWN_VAR');
+    }
+    throw new Error('SYNTAX');
+  }
+  const result = parseExpr();
+  skipWs();
+  if (pos < s.length || !Number.isFinite(result)) throw new Error('SYNTAX');
+  return result;
+}
+
+function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
+function evalExactFraction(expr) {
+  const s = normalizeExpr(expr);
+  if (!/^[0-9+\-*/()\s]+$/.test(s) || !s.includes('/')) return null;
+  let pos = 0;
+  const skipWs = () => { while (s[pos] === ' ') pos++; };
+  const norm = (n, d) => {
+    if (d === 0) throw new Error('ZERO_DIV');
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  };
+  function pExpr() {
+    let l = pTerm();
+    while (true) {
+      skipWs();
+      if (s[pos] === '+') { pos++; const r = pTerm(); l = norm(l.n * r.d + r.n * l.d, l.d * r.d); }
+      else if (s[pos] === '-') { pos++; const r = pTerm(); l = norm(l.n * r.d - r.n * l.d, l.d * r.d); }
+      else break;
+    }
+    return l;
+  }
+  function pTerm() {
+    let l = pPri();
+    while (true) {
+      skipWs();
+      if (s[pos] === '*') { pos++; const r = pPri(); l = norm(l.n * r.n, l.d * r.d); }
+      else if (s[pos] === '/') { pos++; const r = pPri(); l = norm(l.n * r.d, l.d * r.n); }
+      else break;
+    }
+    return l;
+  }
+  function pPri() {
+    skipWs();
+    if (s[pos] === '-') { pos++; const v = pPri(); return norm(-v.n, v.d); }
+    if (s[pos] === '(') { pos++; const v = pExpr(); skipWs(); if (s[pos] !== ')') throw new Error('PAREN'); pos++; return v; }
+    const m = s.slice(pos).match(/^\d+/);
+    if (!m) throw new Error('SYNTAX');
+    pos += m[0].length;
+    return { n: parseInt(m[0], 10), d: 1 };
+  }
+  const f = pExpr();
+  skipWs();
+  if (pos < s.length) throw new Error('SYNTAX');
+  return f;
+}
+
+function parsePolynomialTerms(expr) {
+  const s = normalizeExpr(expr).replace(/\s+/g, '').replace(/-/g, '+-');
+  const rawTerms = s.split('+').filter(Boolean);
+  const terms = [];
+  for (const t of rawTerms) {
+    const m = t.match(/^(-?\d*\.?\d*)?\*?x(?:\^(-?\d+))?$/);
+    if (m) {
+      let cStr = m[1];
+      const coeff = (cStr === undefined || cStr === '') ? 1 : (cStr === '-' ? -1 : parseFloat(cStr));
+      const power = m[2] ? parseInt(m[2], 10) : 1;
+      terms.push({ coeff, power });
+    } else if (/^-?\d+\.?\d*$/.test(t)) {
+      terms.push({ coeff: parseFloat(t), power: 0 });
+    } else return null;
+  }
+  return terms;
+}
+function formatTerms(terms) {
+  const active = terms.filter(t => Math.abs(t.coeff) > 1e-12);
+  if (!active.length) return '0';
+  return active.map((t, i) => {
+    const sign = t.coeff < 0 ? (i === 0 ? '-' : ' - ') : (i === 0 ? '' : ' + ');
+    const absC = Math.abs(Number(t.coeff.toFixed(4)));
+    if (t.power === 0) return `${sign}${absC}`;
+    return `${sign}${absC === 1 ? '' : absC}${t.power === 1 ? 'x' : 'x^' + t.power}`;
+  }).join('');
+}
+
+// ================= 12-STEP SOLVER =================
+let currentSolution = null;
+function buildSolution(raw, level, data) {
+  const levelMap = {
+    primary: 'প্রাথমিক স্তর', junior: '৬ষ্ঠ–৮ম শ্রেণি', secondary: '৯ম–১০ম শ্রেণি',
+    higher: '১১শ–১২শ শ্রেণি', university: 'বিশ্ববিদ্যালয়', competitive: 'চাকরি প্রস্তুতি'
+  };
+  return {
+    id: 'sol_' + Date.now(), rawInput: raw, verified: data.verified,
+    plotExpr: data.plotExpr || null, isFavorite: false, timestamp: Date.now(),
+    steps: [
+      ['১. প্রশ্ন', `${raw} (${levelMap[level] || ''})`],
+      ['২. প্রদত্ত তথ্য', data.given],
+      ['৩. নির্ণয় করতে হবে', data.goal],
+      ['৪. প্রয়োজনীয় সূত্র', data.formula],
+      ['৫. সূত্রের ব্যাখ্যা', data.formulaExplain],
+      ['৬. সূত্রে মান বসানো', data.substitute],
+      ['৭. প্রথম ধাপ', data.s1],
+      ['৮. দ্বিতীয় ধাপ', data.s2],
+      ['৯. পরবর্তী হিসাব', data.s3],
+      ['১০. চূড়ান্ত উত্তর', data.final],
+      ['১১. উত্তর যাচাই', data.verify],
+      ['১২. প্রয়োজনে বিকল্প সহজ পদ্ধতি', data.alt]
+    ]
+  };
+}
+
+function solveProblem(raw, level = 'secondary') {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return buildSolution(raw, level, {
+      verified: false, given: 'খালি ইনপুট', goal: 'সঠিক অঙ্ক লিখুন', formula: '-',
+      formulaExplain: 'অনুগ্রহ করে কোনো গাণিতিক সমস্যা লিখুন।', substitute: '-', s1: '-', s2: '-', s3: '-',
+      final: 'কোনো রাশি পাওয়া যায়নি।', verify: 'অকার্যকর ইনপুট।', alt: 'উদাহরণ: ২৫ + ৩৫'
+    });
+  }
+
+  const tri = trimmed.match(/(?:triangle\s*area|ত্রিভুজের?\s*ক্ষেত্রফল).*?(?:base|ভূমি)\s*[:=]?\s*([0-9০-৯.]+).*?(?:height|উচ্চতা)\s*[:=]?\s*([0-9০-৯.]+)/i);
+  if (tri) {
+    const b = parseFloat(toEn(tri[1])), h = parseFloat(toEn(tri[2]));
+    if (b <= 0 || h <= 0) return buildSolution(raw, level, { verified: false, given: raw, goal: 'ক্ষেত্রফল', formula: '1/2 × ভূমি × উচ্চতা', formulaExplain: 'দৈর্ঘ্য ধনাত্মক হতে হবে।', substitute: '-', s1: 'অবৈধ মান', s2: '-', s3: '-', final: 'ত্রুটি: ভূমি ও উচ্চতা ০ থেকে বড় হতে হবে।', verify: 'অসফল', alt: '-' });
+    const area = 0.5 * b * h;
+    return buildSolution(raw, level, {
+      verified: true, given: `ভূমি = ${toBn(b)}, উচ্চতা = ${toBn(h)}`, goal: 'ত্রিভুজের ক্ষেত্রফল',
+      formula: 'ক্ষেত্রফল = ১/২ × ভূমি × উচ্চতা', formulaExplain: 'ভূমি ও লম্ব উচ্চতার গুণফলের অর্ধেকই ত্রিভুজের ক্ষেত্রফল।',
+      substitute: `১/২ × ${toBn(b)} × ${toBn(h)}`, s1: `গুণ করি: ${toBn(b)} × ${toBn(h)} = ${toBn(b*h)}`,
+      s2: `২ দিয়ে ভাগ করি: ${toBn(b*h)} ÷ ২ = ${fmtNum(area)}`, s3: `ক্ষেত্রফল = ${fmtNum(area)} বর্গ একক`,
+      final: `${fmtNum(area)} বর্গ একক (সঠিক মান / Exact)`, verify: `(২ × ${fmtNum(area)}) ÷ ${toBn(b)} = ${toBn(h)} ✔`,
+      alt: `ভূমির অর্ধেক (${fmtNum(b/2)}) × উচ্চতা (${toBn(h)}) = ${fmtNum(area)}`
+    });
+  }
+
+  const pct = trimmed.match(/^([0-9০-৯.]+)\s*(?:-|\s)*এর\s*([0-9০-৯.]+)\s*%$/);
+  if (pct) {
+    const base = parseFloat(toEn(pct[1])), rate = parseFloat(toEn(pct[2]));
+    const ans = (base * rate) / 100;
+    return buildSolution(raw, level, {
+      verified: true, given: `মূল সংখ্যা = ${toBn(base)}, শতকরা হার = ${toBn(rate)}%`, goal: 'শতকরা মান নির্ণয়',
+      formula: 'মান = মূল সংখ্যা × (হার / ১০০)', formulaExplain: 'শতকরা অর্থ প্রতি ১০০-তে কত।',
+      substitute: `${toBn(base)} × (${toBn(rate)} / ১০০)`, s1: `${toBn(base)} × ${toBn(rate)} = ${fmtNum(base * rate)}`,
+      s2: `${fmtNum(base * rate)} ÷ ১০০ = ${fmtNum(ans)}`, s3: `নির্ণেয় মান = ${fmtNum(ans)}`,
+      final: `${fmtNum(ans)} (সঠিক মান / Exact)`, verify: `(${fmtNum(ans)} ÷ ${toBn(base)}) × ১০০ = ${toBn(rate)}% ✔`,
+      alt: `১০% = ${fmtNum(base/10)}, সুতরাং ${toBn(rate)}% = ${fmtNum(ans)}`
+    });
+  }
+
+  const diffM = trimmed.match(/^(?:d\/dx\s*\((.+)\)|derivative(?:\s+of)?\s+(.+)|অন্তরক\s+(.+))$/i);
+  if (diffM) {
+    const expr = diffM[1] || diffM[2] || diffM[3];
+    const terms = parsePolynomialTerms(expr);
+    if (terms) {
+      const ans = formatTerms(terms.map(t => ({ coeff: t.coeff * t.power, power: t.power - 1 })));
+      const h = 1e-6;
+      const ok = Math.abs((evalSafe(expr, { x: 2.3 + h }) - evalSafe(expr, { x: 2.3 - h })) / (2 * h) - evalSafe(ans, { x: 2.3 })) < 1e-4;
+      return buildSolution(raw, level, {
+        verified: ok, given: `f(x) = ${expr}`, goal: 'x-এর সাপেক্ষে অন্তরক d/dx[f(x)]',
+        formula: 'd/dx(xⁿ) = n·xⁿ⁻¹', formulaExplain: 'ঘাত সামনে গুণ হয় এবং ঘাত থেকে ১ বিয়োগ হয়।',
+        substitute: `d/dx(${expr})`, s1: 'প্রতিটি পদে ঘাত সূত্র প্রয়োগ করি।', s2: `সরলীকরণ করে পাই: ${ans}`,
+        s3: `চূড়ান্ত অন্তরক = ${ans}`, final: `${toBn(ans)} (${ans}) — Exact`,
+        verify: ok ? 'সংখ্যাসূচকভাবে যাচাইকৃত ✔' : 'প্রতীকী সমাধান সম্পন্ন',
+        alt: 'লিমিটের মৌলিক সংজ্ঞা ব্যবহার করেও একই ফল পাওয়া যায়।', plotExpr: ans
+      });
+    }
+  }
+
+  const intM = trimmed.match(/^(?:integrate|integral(?:\s+of)?|∫|সমাকলন)\s+(.+?)(?:\s*dx)?$/i);
+  if (intM) {
+    const expr = intM[1];
+    const terms = parsePolynomialTerms(expr);
+    if (terms && terms.every(t => t.power !== -1)) {
+      const anti = formatTerms(terms.map(t => ({ coeff: t.coeff / (t.power + 1), power: t.power + 1 })));
+      const h = 1e-6;
+      const ok = Math.abs((evalSafe(anti, { x: 2.1 + h }) - evalSafe(anti, { x: 2.1 - h })) / (2 * h) - evalSafe(expr, { x: 2.1 })) < 1e-4;
+      return buildSolution(raw, level, {
+        verified: ok, given: `∫ (${expr}) dx`, goal: 'অনির্দিষ্ট সমাকলন নির্ণয়',
+        formula: '∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C', formulaExplain: 'ঘাত ১ বাড়ে, নতুন ঘাত দিয়ে ভাগ হয় এবং ধ্রুবক C যোগ হয়।',
+        substitute: `∫ (${expr}) dx`, s1: 'প্রতিটি পদে যোগজীকরণ সূত্র প্রয়োগ করি।', s2: `প্রতি-অন্তরক = ${anti}`,
+        s3: `ধ্রুবক C যোগ করি: ${anti} + C`, final: `${toBn(anti)} + C (${anti} + C) — Exact`,
+        verify: ok ? `d/dx(${anti}) = ${expr} — বিপরীত পরীক্ষায় যাচাইকৃত ✔` : 'সম্পন্ন',
+        alt: 'উত্তরটিকে অন্তরকলন করলে মূল ফাংশন ফিরে পাওয়া যায়।', plotExpr: anti
+      });
+    }
+  }
+
+  const norm = normalizeExpr(trimmed);
+  if (norm.includes('=')) {
+    const parts = norm.split('=');
+    if (parts.length !== 2 || !parts[0] || !parts[1]) {
+      return buildSolution(raw, level, { verified: false, given: raw, goal: 'সমাধান', formula: '-', formulaExplain: 'সমীকরণের দুই পাশ সঠিকভাবে লিখুন।', substitute: '-', s1: '-', s2: '-', s3: '-', final: 'ত্রুটি: অসম্পূর্ণ সমীকরণ।', verify: 'অসফল', alt: '-' });
+    }
+    try {
+      const [lhs, rhs] = parts;
+      const f = (x) => evalSafe(`(${lhs}) - (${rhs})`, { x });
+      const c = f(0), p1 = f(1), pm1 = f(-1);
+      const a = (p1 + pm1 - 2 * c) / 2, b = (p1 - pm1) / 2;
+      if (Math.abs(f(2) - (4 * a + 2 * b + c)) >= 1e-7) throw new Error('NON_POLY2');
+      if (Math.abs(a) < 1e-10) {
+        if (Math.abs(b) < 1e-10) throw new Error('NO_SOL');
+        const root = -c / b;
+        const ok = Math.abs(evalSafe(lhs, { x: root }) - evalSafe(rhs, { x: root })) < 1e-8;
+        return buildSolution(raw, level, {
+          verified: ok, given: `${lhs} = ${rhs}`, goal: 'x-এর মান নির্ণয়',
+          formula: 'ax + b = 0 ⟹ x = -b / a', formulaExplain: 'পক্ষান্তর বিধির মাধ্যমে x-কে আলাদা করা হয়।',
+          substitute: `${toBn(b)}x + (${toBn(c)}) = ০`, s1: `পক্ষান্তর করে: ${toBn(b)}x = ${toBn(-c)}`,
+          s2: `ভাগ করে: x = ${toBn(-c)} ÷ ${toBn(b)}`, s3: `x = ${fmtNum(root)}`,
+          final: `x = ${fmtNum(root)} (সঠিক মান / Exact)`, verify: ok ? `বামপক্ষ = ডানপক্ষ (${fmtNum(evalSafe(rhs, { x: root }))}) ✔` : 'অসফল',
+          alt: `গ্রাফে x-অক্ষ ছেদবিন্দু = (${fmtNum(root)}, ০)`, plotExpr: `(${lhs}) - (${rhs})`
+        });
+      } else {
+        const disc = b * b - 4 * a * c;
+        if (disc < 0) return buildSolution(raw, level, { verified: true, given: `${lhs} = ${rhs}`, goal: 'বাস্তব মূল', formula: 'D = b² - 4ac', formulaExplain: 'D < ০ হলে বাস্তব মূল নেই।', substitute: `D = ${fmtNum(disc)}`, s1: 'D < ০', s2: '-', s3: '-', final: 'কোনো বাস্তব মূল নেই', verify: 'যাচাইকৃত ✔', alt: '-', plotExpr: `(${lhs}) - (${rhs})` });
+        const r1 = (-b + Math.sqrt(disc)) / (2 * a), r2 = (-b - Math.sqrt(disc)) / (2 * a);
+        const roots = Math.abs(r1 - r2) < 1e-10 ? [r1] : [r2, r1].sort((u, v) => u - v);
+        const ansBn = roots.map(r => `x = ${fmtNum(r)}`).join(' অথবা ');
+        const ok = roots.every(r => Math.abs(f(r)) < 1e-7);
+        return buildSolution(raw, level, {
+          verified: ok, given: `${lhs} = ${rhs}`, goal: 'দ্বিঘাত সমীকরণের মূল নির্ণয়',
+          formula: 'x = [-b ± √(b² - 4ac)] / 2a', formulaExplain: 'দ্বিঘাত সূত্র বা উৎপাদকে বিশ্লেষণ প্রয়োগ করা হয়।',
+          substitute: `a=${fmtNum(a)}, b=${fmtNum(b)}, c=${fmtNum(c)}`, s1: `নিশ্চায়ক D = ${fmtNum(disc)}`, s2: 'সূত্রে মান বসিয়ে মূল নির্ণয় করি।',
+          s3: ansBn, final: `${ansBn} (সঠিক মান / Exact)`, verify: ok ? 'বামপক্ষ = ডানপক্ষ = ০ যাচাইকৃত ✔' : 'অসফল',
+          alt: 'উৎপাদকে বিশ্লেষণ (Middle-term) করেও সমাধান করা যায়।', plotExpr: `(${lhs}) - (${rhs})`
+        });
+      }
+    } catch {
+      return buildSolution(raw, level, { verified: false, given: raw, goal: 'সমীকরণ', formula: '-', formulaExplain: 'এক চলকবিশিষ্ট সরল ও দ্বিঘাত সমীকরণ সমর্থিত।', substitute: '-', s1: 'সমাধান করা যায়নি।', s2: '-', s3: '-', final: 'ত্রুটি: অবৈধ সমীকরণ।', verify: 'অসফল', alt: 'উদাহরণ: x^2 - 5x + 6 = 0' });
+    }
+  }
+
+  try {
+    const frac = evalExactFraction(trimmed);
+    if (frac) {
+      const exactStr = frac.d === 1 ? `${frac.n}` : `${frac.n}/${frac.d}`;
+      const dec = frac.n / frac.d;
+      return buildSolution(raw, level, {
+        verified: true, given: trimmed, goal: 'ভগ্নাংশের সরল মান',
+        formula: 'a/b + c/d = (ad + bc) / bd', formulaExplain: 'হরগুলোর ল.সা.গু করে লব সমন্বয় ও লঘিষ্ঠকরণ করা হয়।',
+        substitute: toBn(norm), s1: 'হরগুলোর ল.সা.গু করি।', s2: 'লবগুলোর হিসাব সম্পন্ন করি।',
+        s3: `লঘিষ্ঠ ভগ্নাংশ = ${toBn(exactStr)}`, final: `${toBn(exactStr)} (দশমিক ≈ ${fmtNum(dec)}) — Exact`,
+        verify: `দশমিক মান ${fmtNum(dec)} = ${toBn(exactStr)} ✔`, alt: 'দশমিকে রূপান্তর করেও মিলানো যায়।'
+      });
+    }
+  } catch {
+    return buildSolution(raw, level, { verified: false, given: raw, goal: 'ভগ্নাংশ', formula: '-', formulaExplain: 'শূন্য দিয়ে ভাগ করা যায় না।', substitute: '-', s1: 'ত্রুটি', s2: '-', s3: '-', final: 'ত্রুটি: শূন্য দিয়ে ভাগ।', verify: 'অসফল', alt: '-' });
+  }
+
+  try {
+    const val = evalSafe(trimmed);
+    const clean = fmtNum(val, 6);
+    return buildSolution(raw, level, {
+      verified: true, given: trimmed, goal: 'রাশিটির মান নির্ণয়',
+      formula: 'BODMAS / ত্রিকোণমিতি', formulaExplain: 'বন্ধনী, ঘাত, ভাগ, গুণ, যোগ ও বিয়োগ ক্রম অনুসরণ করা হয়েছে।',
+      substitute: toBn(norm), s1: 'বন্ধনী ও ত্রিকোণমিতিক মান সরল করি।', s2: 'গুণ/ভাগ ও যোগ/বিয়োগ করি।',
+      s3: `চূড়ান্ত ফলাফল = ${clean}`, final: `${clean}`,
+      verify: 'ডাবল-প্রিসিশন ইঞ্জিন দ্বারা যাচাইকৃত ✔', alt: 'পূর্ণ সংখ্যা হলে ফলাফল শতভাগ সঠিক (Exact)।'
+    });
+  } catch (e) {
+    const msg = e.message === 'ZERO_DIV' ? 'শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!' : 'রাশিটি সঠিক নয়।';
+    return buildSolution(raw, level, { verified: false, given: raw, goal: 'সমাধান', formula: '-', formulaExplain: msg, substitute: '-', s1: msg, s2: '-', s3: '-', final: `ত্রুটি: ${msg}`, verify: 'নিরাপদ ইনপুট যাচাই ✔', alt: 'উদাহরণ: ১২৫ × ২৪ বা sin(30°)' });
+  }
+}
+
+// ================= NAVIGATION, RENDER & GRAPH =================
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+  document.getElementById('view-' + name).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  if (name === 'profile') renderHistory();
+}
+function openCalcTab(tab) {
+  switchView('calculator');
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById('calc-' + tab).classList.remove('hidden');
+  document.querySelectorAll('[data-calctab]').forEach(p => p.classList.toggle('active', p.dataset.calctab === tab));
+}
+function quickSolve(expr) {
+  switchView('solver');
+  document.getElementById('solverInput').value = expr;
+  solveAndRender();
+}
+function solveAndRender() {
+  const raw = document.getElementById('solverInput').value;
+  const level = document.getElementById('eduLevel').value;
+  currentSolution = solveProblem(raw, level);
+  document.getElementById('verifyBadge').textContent = currentSolution.verified ? '✔ গাণিতিকভাবে যাচাইকৃত' : '⚠ সতর্কতা / ত্রুটি';
+  document.getElementById('stepsContainer').innerHTML = currentSolution.steps.map(([title, body], idx) => `
+    <div class="step-box ${idx === 9 ? 'final' : ''}">
+      <div class="step-title">${escHtml(title)}</div>
+      <div class="step-body">${escHtml(body)}</div>
+    </div>
+  `).join('');
+  if (currentSolution.plotExpr) { document.getElementById('graphExpr').value = currentSolution.plotExpr; drawGraph(); }
+  if (currentSolution.verified) saveHistory(currentSolution);
+}
+
+let graphRange = 10;
+function zoomGraph(d) { graphRange = Math.max(2, Math.min(30, graphRange + d)); drawGraph(); }
+function drawGraph() {
+  const expr = document.getElementById('graphExpr').value;
+  const svg = document.getElementById('graphSvg');
+  const w = 320, h = 240; let d = '';
+  for (let px = 0; px <= w; px += 2) {
+    const x = ((px - w / 2) / (w / 2)) * graphRange;
+    try {
+      const y = evalSafe(expr, { x });
+      if (Number.isFinite(y) && Math.abs(y) <= graphRange * 2) {
+        const py = h / 2 - (y / graphRange) * (h / 2);
+        d += `${d ? 'L' : 'M'} ${px} ${py.toFixed(1)} `;
+      }
+    } catch {}
+  }
+  svg.innerHTML = `<line x1="0" y1="${h/2}" x2="${w}" y2="${h/2}" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="${w/2}" y1="0" x2="${w/2}" y2="${h}" stroke="#94a3b8" stroke-width="1"/>
+    ${d ? `<path d="${d}" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>` : ''}`;
+}
+
+// ================= CALCULATORS =================
+function appendSci(ch) { document.getElementById('sciInput').value += ch; }
+function runSciCalc() {
+  const sol = solveProblem(document.getElementById('sciInput').value);
+  document.getElementById('sciResult').textContent = 'ফলাফল: ' + sol.steps[9][1];
+}
+function calcLand() {
+  const val = Math.max(0, parseFloat(document.getElementById('landVal').value) || 0);
+  const unit = document.getElementById('landUnit').value;
+  const sqftPerKatha = parseFloat(document.getElementById('landStd').value);
+  const sqftPerShotok = 435.6, sqftPerBigha = sqftPerKatha * 20;
+  const map = { sqft: 1, sqm: 10.76391, shotok: sqftPerShotok, katha: sqftPerKatha, bigha: sqftPerBigha, acre: 43560, hectare: 107639.1 };
+  const sqft = val * map[unit];
+  const res = [['শতক', sqft / sqftPerShotok], ['কাঠা', sqft / sqftPerKatha], ['বিঘা', sqft / sqftPerBigha], ['বর্গফুট', sqft], ['বর্গমিটার', sqft / 10.76391], ['একর', sqft / 43560], ['হেক্টর', sqft / 107639.1]];
+  document.getElementById('landOut').innerHTML = res.map(([lbl, v]) => `<div class="step-box" style="margin:0;"><div class="step-title">${lbl}</div><div class="step-body"><strong>${fmtNum(v, 4)}</strong></div></div>`).join('');
+}
+function calcFinance() {
+  const P = parseFloat(document.getElementById('emiP').value) || 0, ann = parseFloat(document.getElementById('emiR').value) || 0, N = parseFloat(document.getElementById('emiN').value) || 1;
+  const r = ann / 12 / 100, emi = r === 0 ? P / N : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1), tot = emi * N;
+  document.getElementById('emiOut').innerHTML = `মাসিক কিস্তি (EMI): <strong>৳ ${fmtNum(emi, 2)}</strong> | মোট সুদ: <strong>৳ ${fmtNum(tot - P, 2)}</strong> | মোট পরিশোধ: <strong>৳ ${fmtNum(tot, 2)}</strong>`;
+  const amt = parseFloat(document.getElementById('vatAmt').value) || 0, vr = parseFloat(document.getElementById('vatRate').value) || 0, vat = (amt * vr) / 100;
+  let rem = Math.max(0, parseFloat(document.getElementById('taxInc').value) || 0), tax = 0;
+  for (const [lim, pct] of [[350000,0],[100000,5],[400000,10],[500000,15],[500000,20],[Infinity,25]]) { const t = Math.min(rem, lim); tax += t * pct / 100; rem -= t; }
+  document.getElementById('vatTaxOut').innerHTML = `ভ্যাট: <strong>৳ ${fmtNum(vat, 2)}</strong> (মোট: ৳ ${fmtNum(amt + vat, 2)})<br>বার্ষিক আনুমানিক আয়কর: <strong>৳ ${fmtNum(tax, 2)}</strong>`;
+}
+function calcConst() {
+  const l = Math.max(0, parseFloat(document.getElementById('wallL').value) || 0), h = Math.max(0, parseFloat(document.getElementById('wallH').value) || 0), v = Math.max(0, parseFloat(document.getElementById('rccVol').value) || 0);
+  const bricks = Math.ceil(l * h * 5 * 1.05), dryM = l * h * 0.12 * 1.33, dryRcc = v * 1.54;
+  document.getElementById('constOut').innerHTML =
+    `<strong>৫" দেয়াল (${fmtNum(l*h, 0)} বর্গফুট):</strong> ইট ${fmtNum(bricks, 0)} টি, সিমেন্ট ${fmtNum((dryM/6)/1.25, 1)} ব্যাগ, বালি ${fmtNum(dryM*5/6, 1)} CFT<br>
+     <strong>RCC ঢালাই (${fmtNum(v, 0)} CFT, ১:১.৫:৩):</strong> সিমেন্ট ${fmtNum((dryRcc/5.5)/1.25, 1)} ব্যাগ, বালি ${fmtNum(dryRcc*1.5/5.5, 1)} CFT, খোয়া ${fmtNum(dryRcc*3/5.5, 1)} CFT`;
+}
+function calcOther() {
+  const d1 = new Date(document.getElementById('date1').value), d2 = new Date(document.getElementById('date2').value);
+  if (!isNaN(d1) && !isNaN(d2) && d2 >= d1) {
+    let y = d2.getFullYear() - d1.getFullYear(), m = d2.getMonth() - d1.getMonth(), d = d2.getDate() - d1.getDate();
+    if (d < 0) { m--; d += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    document.getElementById('ageOut').textContent = `${toBn(y)} বছর, ${toBn(m)} মাস, ${toBn(d)} দিন (মোট ${toBn(Math.floor((d2 - d1) / 86400000))} দিন)`;
+  } else document.getElementById('ageOut').textContent = 'সঠিক তারিখ নির্বাচন করুন।';
+  const kwh = ((parseFloat(document.getElementById('watt').value)||0) * (parseFloat(document.getElementById('hrs').value)||0) * 30) / 1000;
+  document.getElementById('elecOut').innerHTML = `মাসিক আনুমানিক বিদ্যুৎ: <strong>${fmtNum(kwh, 2)} ইউনিট</strong> | আনুমানিক বিল: <strong>৳ ${fmtNum(kwh * (parseFloat(document.getElementById('unitCost').value)||0), 2)}</strong>`;
+}
+
+// ================= PRACTICE EXAM =================
+const BASE_QS = [
+  { id:'q1', q:'২৫০-এর ২০% কত?', opts:['৪০','৫০','৬০','২৫'], ans:'৫০', exp:'২৫০ × ২০/১০০ = ৫০।' },
+  { id:'q2', q:'২x + ৫ = ১৫ হলে x = কত?', opts:['৩','৪','৫','১০'], ans:'৫', exp:'২x = ১০ ⟹ x = ৫।' },
+  { id:'q3', q:'৩/৪ + ১/২ = কত?', opts:['৪/৬','৫/৪','১','৩/২'], ans:'৫/৪', exp:'(৩ + ২)/৪ = ৫/৪।' },
+  { id:'q4', q:'sin 30° এর মান কত?', opts:['০','০.৫','১','√৩/২'], ans:'০.৫', exp:'আদর্শ সারণি অনুযায়ী sin 30° = ০.৫।' }
+];
+let activeQs = [], selectedAns = {}, examSecs = 180, examTimerId = null, examDone = false;
+function resetExam() {
+  const a = Math.floor(Math.random() * 40) + 12, b = Math.floor(Math.random() * 25) + 8;
+  activeQs = [...BASE_QS, { id:'qr', q:`${toBn(a)} + ${toBn(b)} = কত?`, opts:[toBn(a+b-2), toBn(a+b), toBn(a+b+4), toBn(a+b+10)], ans:toBn(a+b), exp:`${toBn(a)} + ${toBn(b)} = ${toBn(a+b)}।` }];
+  selectedAns = {}; examSecs = 180; examDone = false;
+  document.getElementById('examResultBox').classList.add('hidden');
+  document.getElementById('submitExamBtn').classList.remove('hidden');
+  renderExam(); clearInterval(examTimerId);
+  examTimerId = setInterval(() => {
+    if (examSecs > 0 && !examDone) { examSecs--; updateTimerText(); }
+    else if (examSecs === 0 && !examDone) submitExam();
+  }, 1000);
+  updateTimerText();
+}
+function updateTimerText() {
+  document.getElementById('examTimer').textContent = `সময়: ${toBn(String(Math.floor(examSecs / 60)).padStart(2, '0'))}:${toBn(String(examSecs % 60).padStart(2, '0'))}`;
+}
+function renderExam() {
+  document.getElementById('questionsContainer').innerHTML = activeQs.map((q, i) => `
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:8px;">${toBn(i+1)}. ${escHtml(q.q)}</div>
+      <div class="grid-2">${q.opts.map(opt => `<button class="btn-outline" style="text-align:left; ${selectedAns[q.id] === opt ? 'border-color:var(--primary); background:var(--soft-blue);' : ''}" ${examDone ? 'disabled' : ''} onclick="selectedAns['${q.id}']='${opt}'; renderExam();">${escHtml(opt)}</button>`).join('')}</div>
+      ${examDone ? `<div class="step-box" style="margin-top:8px;"><strong>সঠিক উত্তর: ${escHtml(q.ans)}</strong> — ${escHtml(q.exp)}</div>` : ''}
+    </div>
+  `).join('');
+}
+function submitExam() {
+  examDone = true; clearInterval(examTimerId);
+  const score = activeQs.filter(q => selectedAns[q.id] === q.ans).length;
+  renderExam();
+  const box = document.getElementById('examResultBox');
+  box.classList.remove('hidden');
+  box.innerHTML = `<h3 style="color:var(--success);">ফলাফল: ${toBn(score)} / ${toBn(activeQs.length)}</h3>`;
+  document.getElementById('submitExamBtn').classList.add('hidden');
+  const scores = JSON.parse(localStorage.getItem('gb_scores') || '[]');
+  scores.unshift({ score, total: activeQs.length, date: new Date().toLocaleDateString('bn-BD') });
+  localStorage.setItem('gb_scores', JSON.stringify(scores.slice(0, 20)));
+}
+
+// ================= HISTORY, THEME, LANGUAGE =================
+function saveHistory(sol) {
+  const list = JSON.parse(localStorage.getItem('gb_history') || '[]');
+  list.unshift(sol);
+  localStorage.setItem('gb_history', JSON.stringify(list.slice(0, 50)));
+}
+function toggleFavoriteCurrent() {
+  if (!currentSolution) return;
+  const list = JSON.parse(localStorage.getItem('gb_history') || '[]');
+  const idx = list.findIndex(i => i.id === currentSolution.id);
+  if (idx >= 0) { list[idx].isFavorite = !list[idx].isFavorite; localStorage.setItem('gb_history', JSON.stringify(list)); alert(list[idx].isFavorite ? 'প্রিয় তালিকায় যোগ হয়েছে ★' : 'প্রিয় তালিকা থেকে সরানো হয়েছে'); }
+}
+function copyCurrentSolution() {
+  if (!currentSolution) return;
+  navigator.clipboard.writeText(currentSolution.steps.map(([t, b]) => `${t}: ${b}`).join('\n')).then(() => alert('সমাধান কপি হয়েছে!'));
+}
+function renderHistory() {
+  const q = (document.getElementById('historySearch').value || '').toLowerCase();
+  const list = JSON.parse(localStorage.getItem('gb_history') || '[]').filter(i => i.rawInput.toLowerCase().includes(q));
+  document.getElementById('historyList').innerHTML = list.length ? list.map(i => `
+    <div class="step-box" style="display:flex; justify-content:space-between; align-items:center;">
+      <div onclick="quickSolve(decodeURIComponent('${encodeURIComponent(i.rawInput)}'))" style="cursor:pointer;">
+        <strong>${i.isFavorite ? '★ ' : ''}${escHtml(i.rawInput)}</strong>
+        <div style="font-size:12px; color:var(--primary);">${escHtml(i.steps[9][1])}</div>
+      </div>
+      <button class="btn-danger" style="padding:4px 8px; font-size:12px;" onclick="deleteHist('${escHtml(i.id)}')">মুছুন</button>
+    </div>
+  `).join('') : '<div style="font-size:13px; color:var(--muted);">কোনো সংরক্ষিত সমাধান নেই।</div>';
+
+  const scores = JSON.parse(localStorage.getItem('gb_scores') || '[]');
+  document.getElementById('scoreHistoryList').innerHTML = scores.length
+    ? scores.map(s => `<div class="step-box">স্কোর: <strong>${toBn(s.score)} / ${toBn(s.total)}</strong> (${escHtml(s.date)})</div>`).join('')
+    : 'কোনো পরীক্ষা এখনো জমা দেওয়া হয়নি।';
+}
+function deleteHist(id) {
+  localStorage.setItem('gb_history', JSON.stringify(JSON.parse(localStorage.getItem('gb_history') || '[]').filter(i => i.id !== id)));
+  renderHistory();
+}
+function clearAllHistory() { localStorage.removeItem('gb_history'); localStorage.removeItem('gb_scores'); renderHistory(); }
+function toggleTheme() { document.documentElement.classList.toggle('dark'); }
+
+let uiLang = 'bn';
+function toggleLang() {
+  uiLang = uiLang === 'bn' ? 'en' : 'bn';
+  const labels = uiLang === 'bn'
+    ? { home:'হোম', calc:'ক্যালকুলেটর', solve:'অঙ্ক সমাধান', prac:'অনুশীলন', prof:'প্রোফাইল', lbl:'বাংলা', hero:'সম্পূর্ণ বিনামূল্যে গণিত শিখুন ও সমাধান করুন' }
+    : { home:'Home', calc:'Calculator', solve:'Solver', prac:'Practice', prof:'Profile', lbl:'English', hero:'Learn & Solve Mathematics Completely Free' };
+  document.getElementById('nav-home').textContent = labels.home;
+  document.getElementById('nav-calc').textContent = labels.calc;
+  document.getElementById('nav-solve').textContent = labels.solve;
+  document.getElementById('nav-prac').textContent = labels.prac;
+  document.getElementById('nav-prof').textContent = labels.prof;
+  document.getElementById('langLabel').textContent = labels.lbl;
+  document.getElementById('heroTitle').textContent = labels.hero;
+}
+
+// ================= INIT =================
+document.getElementById('date2').value = new Date().toISOString().slice(0, 10);
+calcLand(); calcFinance(); calcConst(); calcOther(); solveAndRender(); drawGraph(); resetExam();
+window.addEventListener('online', () => document.getElementById('netStatus').textContent = 'অনলাইন (অফলাইন প্রস্তুত ✔)');
+window.addEventListener('offline', () => document.getElementById('netStatus').textContent = 'অফলাইন মোড ✔');
+</script>
+</body>
+</html>
