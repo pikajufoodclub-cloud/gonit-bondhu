@@ -1,0 +1,20 @@
+{
+  "name": "গণিত বন্ধু (GONIT BONDHU)",
+  "short_name": "গণিত বন্ধু",
+  "description": "বাংলাদেশের সকল অঙ্কের সহজ, সম্পূর্ণ ও নির্ভরযোগ্য সমাধান।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1D4ED8",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
