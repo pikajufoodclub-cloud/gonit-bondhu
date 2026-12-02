@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gonit-bondhu-hybrid-v7';
+const CACHE_NAME = 'gonit-bondhu-hybrid-v6';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {
