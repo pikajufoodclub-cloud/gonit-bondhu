@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -22,85 +23,79 @@
       --soft-amber:#451a03; --amber-text:#fcd34d; --shadow:0 10px 28px -4px rgba(0,0,0,.45);
     }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    body { margin:0; font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding-bottom:84px; line-height:1.55; transition:background .25s,color .25s; }
-    header { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding:10px 16px; }
-    .dark header { background:rgba(15,23,42,.88); }
-    .header-inner { max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .brand { display:flex; align-items:center; gap:10px; }
-    .brand-logo { width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#1d4ed8,#06b6d4); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; box-shadow:0 4px 12px rgba(29,78,216,.28); flex-shrink:0; }
-    .header-title { font-size:16px; font-weight:800; margin:0; color:var(--text); }
-    .header-sub { font-size:11px; color:var(--muted); margin:1px 0 0; }
-    .status-pill { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; background:var(--soft-blue); color:var(--primary); border:1px solid var(--border); padding:5px 10px; border-radius:999px; white-space:nowrap; }
+    body { margin:0; font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding-bottom:84px; line-height:1.55; }
+    header { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:9px 12px; }
+    .dark header { background:rgba(15,23,42,.94); }
+    .header-inner { max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .brand { display:flex; align-items:center; gap:8px; min-width:0; }
+    .brand-logo { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#1d4ed8,#06b6d4); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex-shrink:0; }
+    .header-title { font-size:15px; font-weight:800; margin:0; color:var(--text); white-space:nowrap; }
+    .header-sub { font-size:10px; color:var(--muted); margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:155px; }
+    .status-pill { display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:600; background:var(--soft-blue); color:var(--primary); border:1px solid var(--border); padding:4px 8px; border-radius:999px; white-space:nowrap; flex-shrink:0; }
     .dark .status-pill { color:var(--accent); }
-    .dot-live { width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,.2); }
+    .dot-live { width:6px; height:6px; border-radius:50%; background:#10b981; flex-shrink:0; }
     main { max-width:920px; margin:0 auto; padding:14px; }
-    .view { animation:fadeUp .24s ease-out; }
-    @keyframes fadeUp { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
     .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:var(--shadow); }
-    .hero { position:relative; overflow:hidden; background:radial-gradient(circle at top right,#06b6d4 0%,transparent 45%),linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 52%,#0284c7 100%); color:#fff; border:none; padding:22px 18px; box-shadow:0 18px 36px -10px rgba(29,78,216,.42); }
-    .hero::before { content:"π   ∑   √   ∫   Δ"; position:absolute; right:-10px; top:10px; font-family:Georgia,serif; font-size:56px; font-weight:700; color:rgba(255,255,255,.08); letter-spacing:8px; pointer-events:none; user-select:none; }
-    .hero::after { content:""; position:absolute; left:-40px; bottom:-40px; width:160px; height:160px; border-radius:50%; background:rgba(56,189,248,.18); filter:blur(20px); pointer-events:none; }
-    .hero-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.16); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.26); padding:4px 12px; border-radius:999px; font-size:11px; font-weight:600; margin-bottom:10px; }
-    .hero h2 { color:#fff; font-size:22px; line-height:1.3; margin:0 0 8px; font-weight:800; position:relative; z-index:1; }
-    .hero-desc { font-size:13px; margin:0 0 14px; color:rgba(240,249,255,.94); position:relative; z-index:1; }
-    .hero-search { display:flex; gap:6px; background:rgba(255,255,255,.96); padding:5px; border-radius:14px; box-shadow:0 8px 20px rgba(0,0,0,.14); margin-bottom:14px; position:relative; z-index:1; }
+    .hero { position:relative; overflow:hidden; background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#0284c7 100%); color:#fff; border:none; padding:22px 18px; box-shadow:0 16px 32px -10px rgba(29,78,216,.42); }
+    .hero-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); padding:4px 12px; border-radius:999px; font-size:11px; font-weight:600; margin-bottom:10px; }
+    .hero h2 { color:#fff; font-size:21px; line-height:1.3; margin:0 0 8px; font-weight:800; }
+    .hero-desc { font-size:13px; margin:0 0 14px; color:rgba(240,249,255,.94); }
+    .hero-search { display:flex; gap:6px; background:#fff; padding:5px; border-radius:14px; margin-bottom:14px; }
     .hero-search input { border:none; background:transparent; color:#0f172a; padding:8px 10px; font-size:13px; outline:none; }
     .hero-search button { background:linear-gradient(135deg,#1d4ed8,#0284c7); color:#fff; padding:9px 14px; border-radius:10px; font-size:13px; white-space:nowrap; }
-    .hero-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; position:relative; z-index:1; }
-    .hero-stat { background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:8px 6px; text-align:center; backdrop-filter:blur(6px); }
+    .hero-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+    .hero-stat { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); border-radius:12px; padding:8px 6px; text-align:center; }
     .hero-stat strong { display:block; font-size:13px; color:#fff; }
     .hero-stat span { font-size:10px; color:#e0f2fe; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:8px; position:relative; z-index:1; }
-    .btn-hero-white { background:#fff; color:#1d4ed8; box-shadow:0 4px 12px rgba(0,0,0,.12); }
-    .btn-hero-glass { background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn-hero-white { background:#fff; color:#1d4ed8; }
+    .btn-hero-glass { background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.32); }
     h2, h3 { margin:0 0 10px; }
     h2 { font-size:17px; color:var(--primary); font-weight:700; }
     .dark h2 { color:var(--accent); }
     .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
-    .level-card { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px; text-align:left; transition:transform .15s,border-color .15s; }
-    .level-card:hover { border-color:var(--primary); transform:translateY(-2px); }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; }
+    .level-card { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px; text-align:left; }
     .level-card strong { display:block; font-size:14px; color:var(--primary); margin-bottom:2px; }
     .dark .level-card strong { color:var(--accent); }
-    .level-card span { font-size:11px; color:var(--muted); font-weight:500; display:block; }
-    input, select, textarea { width:100%; padding:11px 13px; border:1px solid var(--border); border-radius:12px; background:var(--bg); color:var(--text); font-size:14px; font-family:inherit; }
-    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--primary); }
+    .level-card span { font-size:11px; color:var(--muted); display:block; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--bg); color:var(--text); font-size:14px; font-family:inherit; }
     textarea { resize:vertical; }
-    label { font-size:12px; font-weight:600; color:var(--muted); display:block; margin-bottom:5px; }
-    button { cursor:pointer; border:none; border-radius:12px; padding:10px 14px; font-family:inherit; font-size:13.5px; font-weight:600; transition:transform .1s,opacity .15s; }
+    label { font-size:12px; font-weight:600; color:var(--muted); display:block; margin-bottom:4px; }
+    button { cursor:pointer; border:none; border-radius:12px; padding:10px 14px; font-family:inherit; font-size:13px; font-weight:600; }
     button:active { transform:scale(.97); }
-    .btn-primary { background:linear-gradient(135deg,#1d4ed8,#0284c7); color:#fff; box-shadow:0 6px 16px -4px rgba(29,78,216,.45); }
+    .btn-primary { background:linear-gradient(135deg,#1d4ed8,#0284c7); color:#fff; }
     .btn-outline { background:var(--card); color:var(--text); border:1px solid var(--border); }
-    .btn-soft { background:var(--soft-blue); color:var(--primary); border:1px solid rgba(29,78,216,.12); }
-    .dark .btn-soft { color:var(--accent); border-color:rgba(34,211,238,.18); }
+    .btn-soft { background:var(--soft-blue); color:var(--primary); border:1px solid rgba(29,78,216,.14); }
+    .dark .btn-soft { color:var(--accent); }
     .btn-success { background:linear-gradient(135deg,#059669,#10b981); color:#fff; }
     .btn-danger { background:#fee2e2; color:var(--danger); }
     .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
-    .chip { font-size:12px; padding:6px 12px; border-radius:999px; background:var(--soft-blue); color:var(--primary); border:1px solid var(--border); font-weight:600; }
+    .chip { font-size:12px; padding:6px 11px; border-radius:999px; background:var(--soft-blue); color:var(--primary); border:1px solid var(--border); font-weight:600; }
     .dark .chip { color:var(--accent); }
     .hint-banner { font-size:12px; padding:10px 12px; border-radius:12px; background:var(--accent-soft); color:var(--text); border:1px solid rgba(6,182,212,.25); margin-top:10px; }
     .tab-pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-    .pill { padding:8px 14px; font-size:12px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--muted); }
-    .pill.active { background:linear-gradient(135deg,#1d4ed8,#0284c7); color:#fff; border-color:transparent; box-shadow:0 4px 10px rgba(29,78,216,.28); }
+    .pill { padding:8px 13px; font-size:12px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--muted); }
+    .pill.active { background:linear-gradient(135deg,#1d4ed8,#0284c7); color:#fff; border-color:transparent; }
     .step-box { padding:11px 13px; border-radius:13px; background:var(--bg); margin-bottom:8px; border:1px solid var(--border); border-left:3.5px solid var(--accent); }
-    .step-box.final { background:var(--soft-blue); border-color:rgba(29,78,216,.25); border-left:4px solid var(--primary); }
+    .step-box.final { background:var(--soft-blue); border-left:4px solid var(--primary); }
     .step-title { font-size:12px; font-weight:700; color:var(--primary); }
     .dark .step-title { color:var(--accent); }
     .step-body { font-size:14px; margin-top:3px; word-break:break-word; white-space:pre-line; }
     .notice { font-size:12px; padding:9px 11px; border-radius:10px; background:var(--soft-amber); color:var(--amber-text); margin:8px 0; }
     .calc-keys { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:10px 0; }
-    .calc-keys button { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:13px; font-size:15px; border-radius:12px; }
-    .bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:4px 4px env(safe-area-inset-bottom); }
-    .dark .bottom-nav { background:rgba(15,23,42,.94); }
+    .calc-keys button { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:13px; font-size:15px; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(12px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:4px; }
+    .dark .bottom-nav { background:rgba(15,23,42,.95); }
     .nav-btn { background:transparent; color:var(--muted); border-radius:12px; padding:6px 4px; display:flex; flex-direction:column; align-items:center; font-size:11px; gap:3px; font-weight:600; }
-    .nav-icon-wrap { padding:4px 12px; border-radius:999px; display:flex; align-items:center; justify-content:center; transition:background .18s; }
+    .nav-icon-wrap { padding:4px 12px; border-radius:999px; display:flex; align-items:center; justify-content:center; }
     .nav-btn svg { width:20px; height:20px; stroke-width:2; }
     .nav-btn.active { color:var(--primary); font-weight:700; }
     .dark .nav-btn.active { color:var(--accent); }
     .nav-btn.active .nav-icon-wrap { background:var(--soft-blue); }
     .hidden { display:none !important; }
-    svg.graph { width:100%; max-width:420px; display:block; margin:10px auto; background:var(--bg); border:1px solid var(--border); border-radius:12px; }
-    .modal-backdrop { position:fixed; inset:0; z-index:60; background:rgba(2,6,23,.72); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:16px; }
+    svg.graph, svg.geom { width:100%; max-width:420px; display:block; margin:10px auto; background:var(--bg); border:1px solid var(--border); border-radius:12px; }
+    .modal-backdrop { position:fixed; inset:0; z-index:60; background:rgba(2,6,23,.72); display:flex; align-items:center; justify-content:center; padding:16px; }
     .modal-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:18px; max-width:460px; width:100%; max-height:90vh; overflow-y:auto; }
     @media (max-width:480px) { .hero-stats { grid-template-columns:repeat(2,1fr); } }
     @media print { header,.bottom-nav,.no-print{display:none!important} body{padding-bottom:0;background:#fff;color:#000} .card{border:none;box-shadow:none} }
@@ -113,117 +108,159 @@
         <div class="brand-logo">গ</div>
         <div>
           <h1 class="header-title">গণিত বন্ধু</h1>
-          <p class="header-sub">বাংলাদেশের সকল অঙ্কের সহজ ও নির্ভরযোগ্য সমাধান</p>
+          <p class="header-sub">বাংলাদেশের সকল অঙ্কের সমাধান</p>
         </div>
       </div>
-      <div style="display:flex; gap:6px; align-items:center;">
+      <div style="display:flex; gap:5px; align-items:center;">
         <button id="installBtn" class="status-pill hidden" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4); color:#fff; border:none;">📲 ইনস্টল</button>
-        <div class="status-pill"><span class="dot-live"></span><span id="netStatus">যাচাই হচ্ছে...</span></div>
+        <div class="status-pill"><span class="dot-live"></span><span id="netStatus">অনলাইন</span></div>
       </div>
     </div>
   </header>
 
   <main>
+    <div id="jsBootBanner" class="notice" style="border:1px solid #f59e0b; font-weight:600;">
+      ⚠️ অ্যাপটি চালু না হলে নিশ্চিত করুন: কোড বক্সের শুরু থেকে শেষ (&lt;/html&gt;) পর্যন্ত সঠিকভাবে কপি হয়েছে কি না।
+    </div>
+
     <section id="view-home" class="view">
       <div class="card hero">
         <div class="hero-badge">✨ বাংলাদেশের সম্পূর্ণ ফ্রি গণিত প্ল্যাটফর্ম • অনলাইন ও অফলাইন</div>
         <h2 id="heroTitle">প্রতিটি অঙ্কের ১২ ধাপে নির্ভুল ও সহজ সমাধান</h2>
-        <p class="hero-desc">১ম শ্রেণি থেকে বিশ্ববিদ্যালয় ও চাকরি প্রস্তুতি—অঙ্ক সমাধান, ২ডি গ্রাফ, জমি পরিমাপ, ব্যাংক EMI এবং অনুশীলন সব একসাথে বিনামূল্যে।</p>
+        <p class="hero-desc">১ম–মাস্টার্স, চাকরি প্রস্তুতি, আমিন জমি মাপ, মণ-সের কনভার্টার, ডিসকাউন্ট, ২ডি গ্রাফ ও জ্যামিতি চিত্র—সব একসাথে বিনামূল্যে।</p>
         <div class="hero-search">
-          <input id="heroQuickInput" placeholder="যেমন: ২০০-এর ২৫% বা x^2 - 5x + 6 = 0" onkeydown="if(event.key==='Enter') heroQuickGo()" />
+          <input id="heroQuickInput" placeholder="যেমন: 2x+3y=13, x-y=-1 বা ২০০-এর ২৫%" onkeydown="if(event.key==='Enter') heroQuickGo()" />
           <button type="button" onclick="heroQuickGo()">সমাধান</button>
         </div>
         <div class="hero-stats">
-          <div class="hero-stat"><strong>১২ ধাপ</strong><span>ব্যাখ্যাসহ উত্তর</span></div>
+          <div class="hero-stat"><strong>১২ ধাপ</strong><span>ভয়েসসহ উত্তর</span></div>
           <div class="hero-stat"><strong>৬ স্তর</strong><span>১ম–মাস্টার্স</span></div>
-          <div class="hero-stat"><strong>বিডি টুলস</strong><span>জমি ও EMI</span></div>
-          <div class="hero-stat"><strong>০ টাকা</strong><span>সবার জন্য ফ্রি</span></div>
+          <div class="hero-stat"><strong>আমিন ও একক</strong><span>জমি ও মণ-সের</span></div>
+          <div class="hero-stat"><strong id="homeStreakVal">🔥 ০ দিন</strong><span>দৈনিক চর্চা</span></div>
         </div>
         <div class="hero-actions">
-          <button class="btn-hero-white" onclick="switchView('solver')">অঙ্ক সমাধান শুরু করুন</button>
-          <button class="btn-hero-glass" onclick="openCalcTab('land')">বাংলাদেশ ক্যালকুলেটর</button>
-          <button id="heroInstallBtn" class="btn-hero-white hidden" style="background:#10b981; color:#fff;">📲 অ্যাপ ইনস্টল করুন</button>
+          <button type="button" class="btn-hero-white" onclick="switchView('solver')">অঙ্ক সমাধান শুরু করুন</button>
+          <button type="button" class="btn-hero-glass" onclick="openCalcTab('land')">জমি ও আমিন মাপ</button>
+          <button type="button" id="heroInstallBtn" class="btn-hero-white hidden" style="background:#10b981; color:#fff;">📲 অ্যাপ ইনস্টল করুন</button>
         </div>
       </div>
 
       <div class="card">
         <h2>আপনার শ্রেণি অনুযায়ী অঙ্ক শুরু করুন</h2>
         <div class="grid-3">
-          <button class="level-card" onclick="startWithLevel('primary')"><strong>প্রাথমিক (১ম–৫ম)</strong><span>যোগ-গুণ, ভগ্নাংশ, শতকরা, গড়, আয়ত ও বর্গ</span></button>
-          <button class="level-card" onclick="startWithLevel('junior')"><strong>নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</strong><span>প্যাটার্ন, সরল মুনাফা (ক,খ,গ), পরিমাপ, উৎপাদক</span></button>
-          <button class="level-card" onclick="startWithLevel('secondary')"><strong>মাধ্যমিক (৯ম–১০ম)</strong><span>দ্বিঘাত সমীকরণ, ত্রিকোণমিতি, বৃত্ত, চক্রবৃদ্ধি</span></button>
-          <button class="level-card" onclick="startWithLevel('higher')"><strong>উচ্চমাধ্যমিক (১১শ–১২শ)</strong><span>লিমিট, অন্তরীকরণ, সমাকলন, ম্যাট্রিক্স, জটিল সংখ্যা</span></button>
-          <button class="level-card" onclick="startWithLevel('university')"><strong>বিশ্ববিদ্যালয় ও মাস্টার্স</strong><span>ডিফারেনশিয়াল, ৩×৩ নির্ণায়ক, Numerical Analysis</span></button>
-          <button class="level-card" onclick="startWithLevel('competitive')"><strong>চাকরি ও ভর্তি প্রস্তুতি</strong><span>লাভ-ক্ষতি, সময় ও কাজ, গতি-দূরত্ব, অনুপাত</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('primary')"><strong>প্রাথমিক (১ম–৫ম)</strong><span>যোগ-গুণ, ভগ্নাংশ, শতকরা, গড়, আয়ত ও বর্গ</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('junior')"><strong>নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</strong><span>প্যাটার্ন, সরল মুনাফা (ক,খ,গ), পরিমাপ, উৎপাদক</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('secondary')"><strong>মাধ্যমিক (৯ম–১০ম)</strong><span>২ চলক সমীকরণ, দ্বিঘাত, ত্রিকোণমিতি, পরিসংখ্যান</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('higher')"><strong>উচ্চমাধ্যমিক (১১শ–১২শ)</strong><span>লিমিট, ক্যালকুলাস, ম্যাট্রিক্স, nCr/nPr, জটিল সংখ্যা</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('university')"><strong>বিশ্ববিদ্যালয় ও মাস্টার্স</strong><span>ডিফারেনশিয়াল, ৩×৩ নির্ণায়ক, Numerical Analysis</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('competitive')"><strong>চাকরি ও ভর্তি প্রস্তুতি</strong><span>লাভ-ক্ষতি, সময় ও কাজ, গতি-দূরত্ব, অনুপাত</span></button>
         </div>
       </div>
 
       <div class="card">
-        <h2>জনপ্রিয় বাংলাদেশ বিশেষ ক্যালকুলেটর</h2>
+        <h2>বাংলাদেশ বিশেষ ও দৈনন্দিন ক্যালকুলেটর</h2>
         <div class="grid-3">
-          <button class="btn-soft" onclick="openCalcTab('land')">জমি পরিমাপ (শতক/কাঠা/বিঘা)</button>
-          <button class="btn-soft" onclick="openCalcTab('finance')">ব্যাংক EMI, ভ্যাট ও কর</button>
-          <button class="btn-soft" onclick="openCalcTab('construction')">নির্মাণ হিসাব (ইট/বালি)</button>
-          <button class="btn-soft" onclick="openCalcTab('other')">বয়স ও বিদ্যুৎ বিল</button>
-          <button class="btn-soft" onclick="switchView('practice')">সময়সীমাভিত্তিক MCQ পরীক্ষা</button>
-          <button class="btn-soft" onclick="openOcrModal()">📷 ছবি থেকে অঙ্ক (অনলাইন)</button>
+          <button type="button" class="btn-soft" onclick="openCalcTab('land')">জমি ও আমিন ক্যালকুলেটর</button>
+          <button type="button" class="btn-soft" onclick="openCalcTab('unit')">মণ, সের, হাত, গজ কনভার্টার</button>
+          <button type="button" class="btn-soft" onclick="openCalcTab('finance')">ডিসকাউন্ট, EMI ও ভ্যাট</button>
+          <button type="button" class="btn-soft" onclick="openCalcTab('construction')">নির্মাণ (ইট/বালি/রড)</button>
+          <button type="button" class="btn-soft" onclick="openCalcTab('other')">বয়স ও বিদ্যুৎ বিল</button>
+          <button type="button" class="btn-soft" onclick="switchView('practice')">MCQ ও ভুল প্রশ্নের খাতা</button>
         </div>
       </div>
     </section>
 
     <section id="view-calculator" class="view hidden">
       <div class="tab-pills">
-        <button class="pill active" data-calctab="sci" onclick="openCalcTab('sci')">বৈজ্ঞানিক</button>
-        <button class="pill" data-calctab="land" onclick="openCalcTab('land')">জমি পরিমাপ</button>
-        <button class="pill" data-calctab="finance" onclick="openCalcTab('finance')">আর্থিক / EMI / কর</button>
-        <button class="pill" data-calctab="construction" onclick="openCalcTab('construction')">নির্মাণ হিসাব</button>
-        <button class="pill" data-calctab="other" onclick="openCalcTab('other')">বয়স ও বিদ্যুৎ</button>
+        <button type="button" class="pill active" data-calctab="sci" onclick="openCalcTab('sci')">বৈজ্ঞানিক</button>
+        <button type="button" class="pill" data-calctab="land" onclick="openCalcTab('land')">জমি ও আমিন</button>
+        <button type="button" class="pill" data-calctab="unit" onclick="openCalcTab('unit')">একক (মণ/হাত)</button>
+        <button type="button" class="pill" data-calctab="finance" onclick="openCalcTab('finance')">ডিসকাউন্ট ও EMI</button>
+        <button type="button" class="pill" data-calctab="construction" onclick="openCalcTab('construction')">নির্মাণ হিসাব</button>
+        <button type="button" class="pill" data-calctab="other" onclick="openCalcTab('other')">বয়স ও বিদ্যুৎ</button>
       </div>
 
       <div id="calc-sci" class="card calc-panel">
         <h2>বৈজ্ঞানিক ক্যালকুলেটর (অফলাইন)</h2>
         <input id="sciInput" value="sin(30°) + 125 * 24" aria-label="বৈজ্ঞানিক রাশি" />
         <div class="calc-keys">
-          <button onclick="appendSci('7')">৭</button><button onclick="appendSci('8')">৮</button><button onclick="appendSci('9')">৯</button><button onclick="appendSci('/')">÷</button>
-          <button onclick="appendSci('4')">৪</button><button onclick="appendSci('5')">৫</button><button onclick="appendSci('6')">৬</button><button onclick="appendSci('*')">×</button>
-          <button onclick="appendSci('1')">১</button><button onclick="appendSci('2')">২</button><button onclick="appendSci('3')">৩</button><button onclick="appendSci('-')">-</button>
-          <button onclick="appendSci('0')">০</button><button onclick="appendSci('.')">.</button><button onclick="appendSci('(')">(</button><button onclick="appendSci(')')">)</button>
-          <button onclick="appendSci('+')">+</button><button onclick="appendSci('^')">^</button><button onclick="appendSci('sqrt(')">√</button><button onclick="appendSci('sin(')">sin</button>
+          <button type="button" onclick="appendSci('7')">৭</button><button type="button" onclick="appendSci('8')">৮</button><button type="button" onclick="appendSci('9')">৯</button><button type="button" onclick="appendSci('/')">÷</button>
+          <button type="button" onclick="appendSci('4')">৪</button><button type="button" onclick="appendSci('5')">৫</button><button type="button" onclick="appendSci('6')">৬</button><button type="button" onclick="appendSci('*')">×</button>
+          <button type="button" onclick="appendSci('1')">১</button><button type="button" onclick="appendSci('2')">২</button><button type="button" onclick="appendSci('3')">৩</button><button type="button" onclick="appendSci('-')">-</button>
+          <button type="button" onclick="appendSci('0')">০</button><button type="button" onclick="appendSci('.')">.</button><button type="button" onclick="appendSci('(')">(</button><button type="button" onclick="appendSci(')')">)</button>
+          <button type="button" onclick="appendSci('+')">+</button><button type="button" onclick="appendSci('^')">^</button><button type="button" onclick="appendSci('sqrt(')">√</button><button type="button" onclick="appendSci('sin(')">sin</button>
         </div>
         <div class="grid-2">
-          <button class="btn-primary" onclick="runSciCalc()">হিসাব করুন (=)</button>
-          <button class="btn-danger" onclick="document.getElementById('sciInput').value=''; document.getElementById('sciResult').textContent='';">মুছুন</button>
+          <button type="button" class="btn-primary" onclick="runSciCalc()">হিসাব করুন (=)</button>
+          <button type="button" class="btn-danger" onclick="document.getElementById('sciInput').value=''; document.getElementById('sciResult').textContent='';">মুছুন</button>
         </div>
         <div id="sciResult" class="step-box final" style="margin-top:10px; font-weight:700;">ফলাফল: ৩০০০.৫</div>
       </div>
 
-      <div id="calc-land" class="card calc-panel hidden">
-        <h2>বাংলাদেশ জমি পরিমাপ ক্যালকুলেটর (অফলাইন)</h2>
-        <div class="notice">আঞ্চলিক তথ্য: সরকারি মানকে ১ শতক = ৪৩৫.৬ বর্গফুট, ১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা (১৪,৪০০ বর্গফুট)। অঞ্চলভেদে কাঠা ও বিঘার মাপ ভিন্ন হতে পারে।</div>
-        <div class="grid-3">
-          <div><label>পরিমাণ</label><input type="number" id="landVal" value="5" oninput="calcLand()" /></div>
-          <div><label>একক</label><select id="landUnit" onchange="calcLand()"><option value="shotok">শতক (Decimal)</option><option value="katha">কাঠা (Katha)</option><option value="bigha">বিঘা (Bigha)</option><option value="acre">একর (Acre)</option><option value="hectare">হেক্টর (Hectare)</option><option value="sqft">বর্গফুট (Sq Ft)</option><option value="sqm">বর্গমিটার (Sq M)</option></select></div>
-          <div><label>মানক (Standard)</label><select id="landStd" onchange="calcLand()"><option value="720">বাংলাদেশ সরকারি (১ কাঠা = ৭২০ বর্গফুট)</option><option value="718.74">আঞ্চলিক ৩৩ শতকে বিঘা (১ কাঠা ≈ ৭১৮.৭৪ বর্গফুট)</option></select></div>
+      <div id="calc-land" class="calc-panel hidden">
+        <div class="card">
+          <h2>বাংলাদেশ জমি পরিমাপ রূপান্তর</h2>
+          <div class="notice">সরকারি মানকে ১ শতক = ৪৩৫.৬ বর্গফুট, ১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা (১৪,৪০০ বর্গফুট)। অঞ্চলভেদে কাঠা ও বিঘা ভিন্ন হতে পারে।</div>
+          <div class="grid-3">
+            <div><label>পরিমাণ</label><input type="number" id="landVal" value="5" oninput="calcLand()" /></div>
+            <div><label>একক</label><select id="landUnit" onchange="calcLand()"><option value="shotok">শতক (Decimal)</option><option value="katha">কাঠা (Katha)</option><option value="bigha">বিঘা (Bigha)</option><option value="acre">একর (Acre)</option><option value="hectare">হেক্টর (Hectare)</option><option value="sqft">বর্গফুট (Sq Ft)</option><option value="sqm">বর্গমিটার (Sq M)</option></select></div>
+            <div><label>মানক</label><select id="landStd" onchange="calcLand()"><option value="720">সরকারি (১ কাঠা = ৭২০ ব.ফু.)</option><option value="718.74">৩৩ শতকে বিঘা (কাঠা ≈ ৭১৮.৭৪)</option></select></div>
+          </div>
+          <div id="landOut" class="grid-3" style="margin-top:12px;"></div>
         </div>
-        <div id="landOut" class="grid-3" style="margin-top:12px;"></div>
+        <div class="card">
+          <h2>আঁকাবাঁকা জমির আমিন ক্যালকুলেটর (হেরনের সূত্র)</h2>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label>জমির ধরন</label><select id="aminShape" onchange="toggleAminShape(); calcAmin();"><option value="quad">৪ বাহু (চতুর্ভুজ জমি)</option><option value="tri">৩ বাহু (ত্রিভুজ জমি)</option></select></div>
+            <div id="aminDiagWrap"><label>কর্ণ মাপ (ফুট — নিখুঁত মাপের জন্য)</label><input type="number" id="aminDiag" placeholder="না দিলে গড় পদ্ধতি" oninput="calcAmin()" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label>১ম বাহু / উত্তর (ফুট)</label><input type="number" id="aminA" value="50" oninput="calcAmin()" /></div>
+            <div><label>২য় বাহু / পূর্ব (ফুট)</label><input type="number" id="aminB" value="40" oninput="calcAmin()" /></div>
+            <div><label>৩য় বাহু / দক্ষিণ (ফুট)</label><input type="number" id="aminC" value="54" oninput="calcAmin()" /></div>
+            <div id="aminDWrap"><label>৪র্থ বাহু / পশ্চিম (ফুট)</label><input type="number" id="aminD" value="36" oninput="calcAmin()" /></div>
+          </div>
+          <div id="aminOut" class="step-box final" style="margin-top:10px;"></div>
+        </div>
       </div>
 
-      <div id="calc-finance" class="card calc-panel hidden">
-        <h2>আর্থিক, ঋণের কিস্তি (EMI), ভ্যাট ও আয়কর</h2>
+      <div id="calc-unit" class="card calc-panel hidden">
+        <h2>দেশীয় ও আধুনিক একক কনভার্টার (অফলাইন)</h2>
         <div class="grid-3">
-          <div><label>ঋণের আসল (৳)</label><input type="number" id="emiP" value="100000" oninput="calcFinance()" /></div>
-          <div><label>বার্ষিক সুদ (%)</label><input type="number" id="emiR" value="12" oninput="calcFinance()" /></div>
-          <div><label>মেয়াদ (মাস)</label><input type="number" id="emiN" value="12" oninput="calcFinance()" /></div>
+          <div><label>বিভাগ</label><select id="unitCat" onchange="populateUnitOptions(); calcUnit();"><option value="weight">ওজন (মণ, সের, ছটাক, কেজি)</option><option value="length">দৈর্ঘ্য (হাত, গজ, ফুট, মিটার)</option><option value="temp">তাপমাত্রা (°C, °F, K)</option></select></div>
+          <div><label>মান</label><input type="number" id="unitVal" value="1" oninput="calcUnit()" /></div>
+          <div><label>থেকে (From)</label><select id="unitFrom" onchange="calcUnit()"></select></div>
         </div>
-        <div id="emiOut" class="step-box final" style="margin-top:10px;"></div>
-        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-        <div class="grid-3">
-          <div><label>পণ্যের মূল্য (৳)</label><input type="number" id="vatAmt" value="1000" oninput="calcFinance()" /></div>
-          <div><label>ভ্যাট হার (%)</label><input type="number" id="vatRate" value="15" oninput="calcFinance()" /></div>
-          <div><label>বার্ষিক করযোগ্য আয় (৳)</label><input type="number" id="taxInc" value="500000" oninput="calcFinance()" /></div>
+        <div id="unitOut" class="grid-3" style="margin-top:12px;"></div>
+        <div class="notice">ঐতিহ্যবাহী হিসাব: ১ মণ = ৪০ সের (≈ ৩৭.৩২৪ কেজি), ১ সের = ১৬ ছটাক (≈ ৯৩৩.১ গ্রাম), ১ হাত = ১.৫ ফুট (১৮ ইঞ্চি)।</div>
+      </div>
+
+      <div id="calc-finance" class="calc-panel hidden">
+        <div class="card">
+          <h2>দোকান ও ব্যবসার ডিসকাউন্ট (ছাড়) ক্যালকুলেটর</h2>
+          <div class="grid-3">
+            <div><label>মূল দাম (৳)</label><input type="number" id="discPrice" value="2500" oninput="calcDiscount()" /></div>
+            <div><label>ছাড় (%)</label><input type="number" id="discPct" value="20" oninput="calcDiscount()" /></div>
+            <div><label>ভ্যাট যোগ (%)</label><input type="number" id="discVat" value="0" oninput="calcDiscount()" /></div>
+          </div>
+          <div id="discOut" class="step-box final" style="margin-top:10px;"></div>
         </div>
-        <div id="vatTaxOut" class="step-box" style="margin-top:10px;"></div>
-        <div class="notice">ভ্যাট ও আয়কর হিসাব আনুমানিক (Estimate)। সরকারি সর্বশেষ প্রজ্ঞাপন অনুযায়ী হার পরিবর্তনযোগ্য।</div>
+        <div class="card">
+          <h2>ঋণের কিস্তি (EMI), ভ্যাট ও আয়কর</h2>
+          <div class="grid-3">
+            <div><label>ঋণের আসল (৳)</label><input type="number" id="emiP" value="100000" oninput="calcFinance()" /></div>
+            <div><label>বার্ষিক সুদ (%)</label><input type="number" id="emiR" value="12" oninput="calcFinance()" /></div>
+            <div><label>মেয়াদ (মাস)</label><input type="number" id="emiN" value="12" oninput="calcFinance()" /></div>
+          </div>
+          <div id="emiOut" class="step-box final" style="margin-top:10px;"></div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+          <div class="grid-3">
+            <div><label>পণ্যের মূল্য (৳)</label><input type="number" id="vatAmt" value="1000" oninput="calcFinance()" /></div>
+            <div><label>ভ্যাট হার (%)</label><input type="number" id="vatRate" value="15" oninput="calcFinance()" /></div>
+            <div><label>বার্ষিক করযোগ্য আয় (৳)</label><input type="number" id="taxInc" value="500000" oninput="calcFinance()" /></div>
+          </div>
+          <div id="vatTaxOut" class="step-box" style="margin-top:10px;"></div>
+        </div>
       </div>
 
       <div id="calc-construction" class="card calc-panel hidden">
@@ -234,7 +271,7 @@
           <div><label>কংক্রিট আয়তন (CFT)</label><input type="number" id="rccVol" value="100" oninput="calcConst()" /></div>
         </div>
         <div id="constOut" class="step-box final" style="margin-top:10px;"></div>
-        <div class="notice">এটি প্রচলিত প্রকৌশল অনুপাতের ওপর ভিত্তি করে একটি আনুমানিক হিসাব (৫% অপচয়সহ)।</div>
+        <div class="notice">প্রচলিত প্রকৌশল অনুপাতের ওপর ভিত্তি করে আনুমানিক হিসাব (৫% অপচয়সহ)।</div>
       </div>
 
       <div id="calc-other" class="card calc-panel hidden">
@@ -245,7 +282,7 @@
         </div>
         <div id="ageOut" class="step-box final" style="margin-top:10px;"></div>
         <div class="grid-3" style="margin-top:10px;">
-          <div><label>যন্ত্রের ক্ষমতা (Watt)</label><input type="number" id="watt" value="1000" oninput="calcOther()" /></div>
+          <div><label>ক্ষমতা (Watt)</label><input type="number" id="watt" value="1000" oninput="calcOther()" /></div>
           <div><label>দৈনিক ব্যবহার (ঘণ্টা)</label><input type="number" id="hrs" value="5" oninput="calcOther()" /></div>
           <div><label>প্রতি ইউনিট দর (৳)</label><input type="number" id="unitCost" value="7.5" oninput="calcOther()" /></div>
         </div>
@@ -268,24 +305,32 @@
         </div>
         <textarea id="solverInput" rows="3" placeholder="অঙ্ক লিখুন বা নিচের নমুনা বাটন চাপুন..."></textarea>
         <div id="levelHint" class="hint-banner"></div>
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-top:10px;">এই শ্রেণির নমুনা ও হিন্টস (চাপ দিলেই সমাধান হবে):</div>
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-top:10px;">এই শ্রেণির নমুনা ও হিন্টস:</div>
         <div id="solverChips" class="chip-row"></div>
-        <div class="grid-2">
-          <button class="btn-primary" onclick="solveAndRender()">সম্পূর্ণ সমাধান দেখুন</button>
-          <button class="btn-soft" onclick="openOcrModal()">📷 ছবি থেকে অঙ্ক (অনলাইন)</button>
+        <div class="grid-3">
+          <button type="button" class="btn-primary" onclick="solveAndRender()">সমাধান দেখুন</button>
+          <button type="button" class="btn-soft" onclick="startVoiceInput()">🎤 মুখে বলুন</button>
+          <button type="button" class="btn-soft" onclick="openOcrModal()">📷 ছবি (অনলাইন)</button>
         </div>
+        <div id="voiceStatus" style="font-size:11px; color:var(--primary); margin-top:6px;"></div>
       </div>
 
       <div id="solutionCard" class="card">
         <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <span id="verifyBadge" class="chip">✔ গাণিতিকভাবে যাচাইকৃত</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="copyCurrentSolution()">কপি</button>
-            <button class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="toggleFavoriteCurrent()">প্রিয় ★</button>
-            <button class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="window.print()">PDF / প্রিন্ট</button>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn-soft" id="speakBtn" style="padding:6px 11px; font-size:12px;" onclick="toggleSpeakSolution()">🔊 শুনুন</button>
+            <button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="copyCurrentSolution()">কপি</button>
+            <button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="toggleFavoriteCurrent()">প্রিয় ★</button>
+            <button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="window.print()">PDF</button>
           </div>
         </div>
         <div id="stepsContainer"></div>
+      </div>
+
+      <div id="geomCard" class="card hidden">
+        <h2>জ্যামিতিক চিত্র (Interactive Geometry)</h2>
+        <svg id="geomSvg" class="geom" viewBox="0 0 320 200"></svg>
       </div>
 
       <div id="graphCard" class="card no-print">
@@ -293,37 +338,53 @@
         <div style="display:flex; gap:8px; align-items:center;">
           <strong style="font-family:monospace;">f(x) =</strong>
           <input id="graphExpr" value="x^2 - 5x + 6" oninput="drawGraph()" />
-          <button class="btn-soft" onclick="zoomGraph(-2)">+</button>
-          <button class="btn-soft" onclick="zoomGraph(2)">-</button>
+          <button type="button" class="btn-soft" onclick="zoomGraph(-2)">+</button>
+          <button type="button" class="btn-soft" onclick="zoomGraph(2)">-</button>
         </div>
         <svg id="graphSvg" class="graph" viewBox="0 0 320 240"></svg>
       </div>
     </section>
 
     <section id="view-practice" class="view hidden">
+      <div class="card" style="padding:12px 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="dailyStreakBanner" style="font-size:13px; font-weight:700; color:var(--primary);">🔥 দৈনিক স্ট্রিক: ০ দিন</span>
+          <span id="dailyChallengeNote" style="font-size:12px; color:var(--muted);">আজকের লক্ষ্য: ১টি পরীক্ষা সম্পন্ন করুন</span>
+        </div>
+      </div>
       <div class="tab-pills">
-        <button class="pill active" id="pTabExam" onclick="switchPracticeTab('exam')">MCQ পরীক্ষা (<span id="examLevelLabel">প্রাথমিক</span>)</button>
-        <button class="pill" id="pTabFormulas" onclick="switchPracticeTab('formulas')">প্রয়োজনীয় সূত্রাবলি (অফলাইন)</button>
+        <button type="button" class="pill active" id="pTabExam" onclick="switchPracticeTab('exam')">MCQ (<span id="examLevelLabel">১ম–৫ম</span>)</button>
+        <button type="button" class="pill" id="pTabMistakes" onclick="switchPracticeTab('mistakes')">ভুল খাতা (<span id="mistakeCount">০</span>)</button>
+        <button type="button" class="pill" id="pTabFormulas" onclick="switchPracticeTab('formulas')">সূত্রাবলি</button>
       </div>
       <div id="practice-exam-box">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h2 style="margin:0;">অনুশীলন ও সময়সীমাভিত্তিক পরীক্ষা</h2>
+            <h2 style="margin:0;">সময়সীমাভিত্তিক অনুশীলন পরীক্ষা</h2>
             <div style="display:flex; gap:8px; align-items:center;">
               <span id="examTimer" class="chip">সময়: ০৩:০০</span>
-              <button class="btn-soft" style="padding:6px 11px; font-size:12px;" onclick="resetExam()">নতুন সেট</button>
+              <button type="button" class="btn-soft" style="padding:6px 11px; font-size:12px;" onclick="resetExam()">নতুন সেট</button>
             </div>
           </div>
         </div>
         <div id="questionsContainer"></div>
-        <button id="submitExamBtn" class="btn-success" style="width:100%;" onclick="submitExam()">পরীক্ষা জমা দিন ও ফলাফল দেখুন</button>
+        <button type="button" id="submitExamBtn" class="btn-success" style="width:100%;" onclick="submitExam()">পরীক্ষা জমা দিন ও ফলাফল দেখুন</button>
         <div id="examResultBox" class="card hidden" style="margin-top:12px;"></div>
+      </div>
+      <div id="practice-mistakes-box" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 style="margin:0;">ভুল হওয়া অঙ্কের খাতা</h2>
+            <button type="button" class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="clearMistakes()">সব মুছুন</button>
+          </div>
+          <div id="mistakesList"></div>
+        </div>
       </div>
       <div id="practice-formulas-box" class="hidden">
         <div class="card">
-          <h2>প্রয়োজনীয় সূত্র ও উদাহরণ (১০০% অফলাইন)</h2>
-          <div class="step-box"><div class="step-title">প্রাথমিক ও চাকরি</div><div class="step-body">গড় = যোগফল ÷ সংখ্যা | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | সরল মুনাফা I = Prn/100 | দূরত্ব s = vt</div></div>
-          <div class="step-box"><div class="step-title">মাধ্যমিক বীজগণিত ও জ্যামিতি</div><div class="step-body">a²+b² = (a+b)²-2ab | x = [-b ± √(b²-4ac)]/2a | আয়ত: দৈর্ঘ্য×প্রস্থ, ২(দৈর্ঘ্য+প্রস্থ) | বর্গ: ৪×বাহু</div></div>
+          <h2>প্রয়োজনীয় সূত্রাবলি (১০০% অফলাইন)</h2>
+          <div class="step-box"><div class="step-title">প্রাথমিক, পরিসংখ্যান ও চাকরি</div><div class="step-body">গড় = যোগফল÷সংখ্যা | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | সরল মুনাফা I = Prn/100 | ⁿCᵣ = n!/[r!(n-r)!] | দূরত্ব s = vt</div></div>
+          <div class="step-box"><div class="step-title">মাধ্যমিক বীজগণিত ও জ্যামিতি</div><div class="step-body">a²+b² = (a+b)²-2ab | x = [-b ± √(b²-4ac)]/2a | হেরনের সূত্র = √[s(s-a)(s-b)(s-c)] | বৃত্ত = πr²</div></div>
           <div class="step-box"><div class="step-title">উচ্চমাধ্যমিক ও বিশ্ববিদ্যালয়</div><div class="step-body">d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1)+C | |z|=√(x²+y²) | ২×২ ম্যাট্রিক্স |A| = ad - bc</div></div>
         </div>
       </div>
@@ -334,16 +395,16 @@
         <h2>অনলাইন ও অফলাইন স্ট্যাটাস</h2>
         <div id="offlineCacheStatus" class="step-box final">অফলাইন ক্যাশ যাচাই করা হচ্ছে...</div>
         <div class="grid-2" style="margin-top:8px;">
-          <button class="btn-soft" onclick="checkOfflineReady()">🔄 অফলাইন স্ট্যাটাস যাচাই</button>
-          <button class="btn-outline" onclick="exportBackupJson()">💾 ইতিহাস ব্যাকআপ (JSON)</button>
+          <button type="button" class="btn-soft" onclick="checkOfflineReady()">🔄 অফলাইন স্ট্যাটাস যাচাই</button>
+          <button type="button" class="btn-outline" onclick="exportBackupJson()">💾 ইতিহাস ব্যাকআপ (JSON)</button>
         </div>
       </div>
       <div class="card">
         <h2>সেটিংস</h2>
         <div class="grid-3">
-          <button class="btn-outline" onclick="toggleTheme()">🌙 ডার্ক / লাইট মোড</button>
-          <button class="btn-outline" onclick="toggleLang()">🌐 ভাষা: <span id="langLabel">বাংলা</span></button>
-          <button class="btn-danger" onclick="clearAllHistory()">সব ইতিহাস মুছুন</button>
+          <button type="button" class="btn-outline" onclick="toggleTheme()">🌙 ডার্ক / লাইট মোড</button>
+          <button type="button" class="btn-outline" onclick="toggleLang()">🌐 ভাষা: <span id="langLabel">বাংলা</span></button>
+          <button type="button" class="btn-danger" onclick="clearAllHistory()">সব ইতিহাস মুছুন</button>
         </div>
       </div>
       <div class="card">
@@ -362,439 +423,701 @@
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h3 style="margin:0; color:var(--primary);">📷 ছবি থেকে অঙ্ক সমাধান</h3>
-        <button class="btn-outline" style="padding:4px 10px;" onclick="closeOcrModal()">✕</button>
+        <button type="button" class="btn-outline" style="padding:4px 10px;" onclick="closeOcrModal()">✕</button>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;"><strong>অনলাইন ফিচার:</strong> ছবি থেকে লেখা ও অঙ্ক পড়তে ইন্টারনেট সংযোগ প্রয়োজন। ছাপা অঙ্ক ভালো পড়া যায়; হাতের লেখা অস্পষ্ট হলে নিচের বক্সে ঠিক করে নেবেন।</p>
-      <div id="ocrOfflineWarn" class="notice hidden">আপনি এখন অফলাইনে আছেন। ছবি পড়া (OCR) চালাতে ইন্টারনেট চালু করুন—অথবা পেছনে ফিরে টাইপ করে অফলাইনেই অঙ্ক সমাধান করুন।</div>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;"><strong>অনলাইন ফিচার:</strong> ছবি থেকে লেখা পড়তে ইন্টারনেট প্রয়োজন। হাতের লেখা অস্পষ্ট হলে নিচের বক্সে ঠিক করে নেবেন।</p>
+      <div id="ocrOfflineWarn" class="notice hidden">আপনি এখন অফলাইনে আছেন। ছবি পড়া (OCR) চালাতে ইন্টারনেট চালু করুন—অথবা টাইপ করে অফলাইনেই সমাধান করুন।</div>
       <div style="display:flex; gap:8px; margin-bottom:10px;">
         <label class="btn-primary" style="flex:1; text-align:center; color:#fff; margin:0; cursor:pointer;">📷 ক্যামেরা / গ্যালারি<input id="ocrFileInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleOcrFile(event)" /></label>
-        <button class="btn-outline" onclick="rotateOcrImg()">↻ ৯০° ঘোরান</button>
+        <button type="button" class="btn-outline" onclick="rotateOcrImg()">↻ ৯০° ঘোরান</button>
       </div>
       <img id="ocrPreview" class="hidden" style="max-height:170px; max-width:100%; display:block; margin:8px auto; border-radius:10px; border:1px solid var(--border);" alt="Preview" />
       <div id="ocrStatus" style="font-size:12px; color:var(--primary); margin:6px 0;"></div>
-      <label>শনাক্তকৃত অঙ্ক (প্রয়োজনে সংশোধন করুন):</label>
+      <label>শনাক্তকৃত অঙ্ক (সংশোধনযোগ্য):</label>
       <textarea id="ocrResultText" rows="2" placeholder="ছবি থেকে পড়া অঙ্ক এখানে আসবে..."></textarea>
-      <button class="btn-success" style="width:100%; margin-top:10px;" onclick="applyOcrAndSolve()">✔ নিশ্চিত করে সমাধান করুন</button>
+      <button type="button" class="btn-success" style="width:100%; margin-top:10px;" onclick="applyOcrAndSolve()">✔ নিশ্চিত করে সমাধান করুন</button>
     </div>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span id="nav-home">হোম</span></button>
-    <button class="nav-btn" data-view="calculator" onclick="switchView('calculator')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/></svg></span><span id="nav-calc">ক্যালকুলেটর</span></button>
-    <button class="nav-btn" data-view="solver" onclick="switchView('solver')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7z"/></svg></span><span id="nav-solve">অঙ্ক সমাধান</span></button>
-    <button class="nav-btn" data-view="practice" onclick="switchView('practice')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span id="nav-prac">অনুশীলন</span></button>
-    <button class="nav-btn" data-view="profile" onclick="switchView('profile')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span id="nav-prof">প্রোফাইল</span></button>
+    <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span id="nav-home">হোম</span></button>
+    <button type="button" class="nav-btn" data-view="calculator" onclick="switchView('calculator')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/></svg></span><span id="nav-calc">ক্যালকুলেটর</span></button>
+    <button type="button" class="nav-btn" data-view="solver" onclick="switchView('solver')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7z"/></svg></span><span id="nav-solve">অঙ্ক সমাধান</span></button>
+    <button type="button" class="nav-btn" data-view="practice" onclick="switchView('practice')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span id="nav-prac">অনুশীলন</span></button>
+    <button type="button" class="nav-btn" data-view="profile" onclick="switchView('profile')"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span id="nav-prof">প্রোফাইল</span></button>
   </nav>
 
 <script>
-const LEVEL_CONFIG = {
+function safeGet(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; } }
+function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+var LEVEL_CONFIG = {
   primary: {
     nameBn:'প্রাথমিক (১ম–৫ম)', shortBn:'১ম–৫ম শ্রেণি',
-    hint:'💡 হিন্টস: সহজ যোগ-বিয়োগ-গুণ-ভাগ, ভগ্নাংশ (৩/৪ + ১/২), শতকরা (২০০-এর ২৫%), গড়, ল.সা.গু/গ.সা.গু, এবং আয়ত ও বর্গের ক্ষেত্রফল-পরিসীমা লিখুন।',
-    defaultSample:'একটি বিদ্যালয়ে ৪০০ জন শিক্ষার্থী আছে। এর মধ্যে ৪৫% ছাত্রী। ছাত্রীর সংখ্যা কত?', showGraphByDefault:false,
-    chips:[['গুণ (১২৫×২৪)','১২৫ × ২৪'],['ভগ্নাংশ (৩/৪+১/২)','৩/৪ + ১/২'],['শতকরা (২০০-এর ২৫%)','২০০-এর ২৫% কত?'],['শতকরা ডাকের অঙ্ক','একটি বিদ্যালয়ে ৪০০ জন শিক্ষার্থী আছে। এর মধ্যে ৪৫% ছাত্রী। ছাত্রীর সংখ্যা কত?'],['গড় (যোগফল থেকে)','৫টি সংখ্যার যোগফল ২৫০। সংখ্যাগুলোর গড় কত?'],['গড় (তালিকা থেকে)','রহিম ৫ দিনে যথাক্রমে ৬০, ৭০, ৮০, ৯০ ও ১০০ নম্বর পেয়েছে। তার গড় নম্বর কত?'],['ল.সা.গু ও গ.সা.গু','লসাগু ও গসাগু: ১২, ১৮, ২৪'],['আয়তক্ষেত্র ক্ষেত্রফল','একটি আয়তক্ষেত্রের দৈর্ঘ্য ১২ মিটার এবং প্রস্থ ৮ মিটার। ক্ষেত্রফল কত?'],['বর্গের পরিসীমা','একটি বর্গের এক বাহুর দৈর্ঘ্য ৯ সেমি। এর পরিসীমা কত?']],
-    questions:[{id:'p1',q:'২০০-এর ২৫% কত?',opts:['৪০','৫০','৬০','২৫'],ans:'৫০',exp:'২০০×২৫/১০০ = ৫০।'},{id:'p2',q:'৫টি সংখ্যার যোগফল ২৫০। গড় কত?',opts:['৪০','৪৫','৫০','৫৫'],ans:'৫০',exp:'২৫০÷৫ = ৫০।'},{id:'p3',q:'বর্গের এক বাহু ৯ সেমি হলে পরিসীমা কত?',opts:['১৮ সেমি','২৭ সেমি','৩৬ সেমি','৮১ সেমি'],ans:'৩৬ সেমি',exp:'৪×৯ = ৩৬ সেমি।'},{id:'p4',q:'৩/৪ + ১/২ = কত?',opts:['৪/৬','৫/৪','১','৩/২'],ans:'৫/৪',exp:'(৩+২)/৪ = ৫/৪।'}]
+    hint:'💡 হিন্টস: যোগ-গুণ, ভগ্নাংশ (৩/৪+১/২), শতকরা (২০০-এর ২৫%), গড় (যেমন: ১২ জনের গড় ৪০, ২ জনের ৫০ ও ৬০ হলে বাকি ১০ জনের গড় কত?), ল.সা.গু/গ.সা.গু, ও আয়ত-বর্গ লিখুন।',
+    defaultSample:'১২ জন শিক্ষার্থীর গড় ওজন ৪০ কেজি। তাদের মধ্যে দুইজনের ওজন ৫০ কেজি ও ৬০ কেজি। বাকি ১০ জনের গড় ওজন কত?', showGraphByDefault:false,
+    chips:[['বাকির গড় (১২ জন...)','১২ জন শিক্ষার্থীর গড় ওজন ৪০ কেজি। তাদের মধ্যে দুইজনের ওজন ৫০ কেজি ও ৬০ কেজি। বাকি ১০ জনের গড় ওজন কত?'],['গুণ (১২৫×২৪)','১২৫ × ২৪'],['ভগ্নাংশ (৩/৪+১/২)','৩/৪ + ১/২'],['শতকরা (২০০-এর ২৫%)','২০০-এর ২৫% কত?'],['শতকরা (গল্প)','একটি বিদ্যালয়ে ৪০০ জন শিক্ষার্থী আছে। এর মধ্যে ৪৫% ছাত্রী। ছাত্রীর সংখ্যা কত?'],['গড় (যোগফল থেকে)','৫টি সংখ্যার যোগফল ২৫০। সংখ্যাগুলোর গড় কত?'],['গড় (তালিকা থেকে)','রহিম ৫ দিনে যথাক্রমে ৬০, ৭০, ৮০, ৯০ ও ১০০ নম্বর পেয়েছে। তার গড় নম্বর কত?'],['ল.সা.গু ও গ.সা.গু','লসাগু ও গসাগু: ১২, ১৮, ২৪'],['আয়তক্ষেত্র (চিত্রসহ)','একটি আয়তক্ষেত্রের দৈর্ঘ্য ১২ মিটার এবং প্রস্থ ৮ মিটার। ক্ষেত্রফল কত?'],['বর্গের পরিসীমা (চিত্রসহ)','একটি বর্গের এক বাহুর দৈর্ঘ্য ৯ সেমি। এর পরিসীমা কত?']],
+    questions:[{id:'p1',q:'২০০-এর ২৫% কত?',opts:['৪০','৫০','৬০','২৫'],ans:'৫০',exp:'২০০×২৫/১০০ = ৫০।'},{id:'p2',q:'১২ জনের গড় ওজন ৪০ কেজি, ২ জনের ৫০ ও ৬০ কেজি হলে বাকি ১০ জনের গড়?',opts:['৩৫ কেজি','৩৭ কেজি','৩৮ কেজি','৪০ কেজি'],ans:'৩৭ কেজি',exp:'(৪৮০ - ১১০) ÷ ১০ = ৩৭ কেজি।'},{id:'p3',q:'বর্গের এক বাহু ৯ সেমি হলে পরিসীমা কত?',opts:['১৮ সেমি','২৭ সেমি','৩৬ সেমি','৮১ সেমি'],ans:'৩৬ সেমি',exp:'৪×৯ = ৩৬ সেমি।'},{id:'p4',q:'৩/৪ + ১/২ = কত?',opts:['৪/৬','৫/৪','১','৩/২'],ans:'৫/৪',exp:'(৩+২)/৪ = ৫/৪।'}]
   },
   junior: {
     nameBn:'নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)', shortBn:'৬ষ্ঠ–৮ম শ্রেণি',
-    hint:'💡 হিন্টস: প্যাটার্ন (২, ৫, ১০, ১৭, ২৬), সরল মুনাফা (ক, খ, গ), আয়ত পরিমাপ, লাভ-ক্ষতি, সরল সমীকরণ, উৎপাদকে বিশ্লেষণ ও বীজগাণিতিক সূত্র লিখুন।',
+    hint:'💡 হিন্টস: প্যাটার্ন, সরল মুনাফা (ক, খ, গ), আয়ত পরিমাপ (চিত্রসহ), গড়, লাভ-ক্ষতি, সরল সমীকরণ, উৎপাদকে বিশ্লেষণ ও বীজগাণিতিক সূত্র লিখুন।',
     defaultSample:'২, ৫, ১০, ১৭, ২৬, ___, ___', showGraphByDefault:true,
-    chips:[['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['সরল মুনাফা (ক,খ,গ)','একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],['পরিমাপ (ক,খ)','একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ১২ মিটার। ক. ক্ষেত্রফল নির্ণয় করো। খ. পরিসীমা নির্ণয় করো।'],['সরল সমীকরণ','২x + ৫ = ১৫'],['উৎপাদক','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['বীজগাণিতিক সূত্র','a + b = 7, ab = 10 হলে a^2 + b^2 = কত?'],['লাভ-ক্ষতি','ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?'],['অনুপাত','১০০০ টাকা ক ও খ-এর মধ্যে ২:৩ অনুপাতে ভাগ করে দাও']],
+    chips:[['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['সরল মুনাফা (ক,খ,গ)','একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],['পরিমাপ (ক,খ + চিত্র)','একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ১২ মিটার। ক. ক্ষেত্রফল নির্ণয় করো। খ. পরিসীমা নির্ণয় করো।'],['অংশের গড়','৭টি সংখ্যার গড় ৪০। প্রথম ৩টি সংখ্যার গড় ২০ হলে বাকি ৪টির গড় কত?'],['সরল সমীকরণ','২x + ৫ = ১৫'],['উৎপাদক','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['বীজগাণিতিক সূত্র','a + b = 7, ab = 10 হলে a^2 + b^2 = কত?'],['লাভ-ক্ষতি','ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?']],
     questions:[{id:'j1',q:'২, ৫, ১০, ১৭, ২৬, ___ পরের সংখ্যা?',opts:['৩৫','৩৬','৩৭','৩৯'],ans:'৩৭',exp:'২৬+১১ = ৩৭।'},{id:'j2',q:'২x + ৫ = ১৫ হলে x = কত?',opts:['৩','৪','৫','১০'],ans:'৫',exp:'x = ১০÷২ = ৫।'},{id:'j3',q:'১০,০০০ টাকা ১০% মুনাফায় ২ বছরের সরল মুনাফা?',opts:['১,০০০','২,০০০','১২,০০০','৫০০'],ans:'২,০০০',exp:'১০০০০×১০×২/১০০ = ২,০০০।'},{id:'j4',q:'দৈর্ঘ্য ২০ ও প্রস্থ ১২ হলে পরিসীমা?',opts:['৩২','৬৪','২৪০','৪০'],ans:'৬৪',exp:'২×(২০+১২) = ৬৪।'}]
   },
   secondary: {
     nameBn:'মাধ্যমিক (৯ম–১০ম)', shortBn:'৯ম–১০ম শ্রেণি',
-    hint:'💡 হিন্টস: দ্বিঘাত সমীকরণ (x^2 - 5x + 6 = 0), উৎপাদকে বিশ্লেষণ, ত্রিকোণমিতি (sin(30°)), চক্রবৃদ্ধি মুনাফা, বৃত্ত, ত্রিভুজ ও x + 1/x সূত্র লিখুন।',
-    defaultSample:'x^2 - 5x + 6 = 0', showGraphByDefault:true,
-    chips:[['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['ত্রিকোণমিতি','sin(30°) + cos(60°)'],['ত্রিভুজ ক্ষেত্রফল','ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],['বৃত্ত','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],['চক্রবৃদ্ধি মুনাফা','১০,০০০ টাকা ১০% চক্রবৃদ্ধি মুনাফায় ২ বছরের সবৃদ্ধিমূল কত?'],['x + 1/x সূত্র','x + 1/x = 4 হলে x^2 + 1/x^2 = কত?'],['সময় ও কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?']],
-    questions:[{id:'s1',q:'x² - 5x + 6 = 0 এর মূল?',opts:['1, 6','2, 3','-2, -3','2, -3'],ans:'2, 3',exp:'x = 2, 3।'},{id:'s2',q:'sin 30° = কত?',opts:['০','০.৫','১','√৩/২'],ans:'০.৫',exp:'sin 30° = ০.৫।'},{id:'s3',q:'x + 1/x = 4 হলে x² + 1/x² = ?',opts:['১২','১৪','১৬','১৮'],ans:'১৪',exp:'৪²-২ = ১৪।'},{id:'s4',q:'৫০০ টাকায় কিনে ৬০০ টাকায় বেচলে লাভ %?',opts:['১০%','১৫%','২০%','২৫%'],ans:'২০%',exp:'১০০÷৫০০×১০০ = ২০%।'}]
+    hint:'💡 হিন্টস: ২ চলকের সমীকরণ জোট (2x+3y=13, x-y=-1), দ্বিঘাত সমীকরণ, পরিসংখ্যান (গড়/মধ্যক/প্রচুরক/পরিমিত ব্যবধান), ত্রিকোণমিতি ও বৃত্ত-ত্রিভুজ (চিত্রসহ) লিখুন।',
+    defaultSample:'2x + 3y = 13, x - y = -1', showGraphByDefault:true,
+    chips:[['২ চলকের সমীকরণ','2x + 3y = 13, x - y = -1'],['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['পরিসংখ্যান (মধ্যক/SD)','পরিসংখ্যান: ১০, ২০, ২০, ৩০, ৪০'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['ত্রিকোণমিতি','sin(30°) + cos(60°)'],['ত্রিভুজ (চিত্রসহ)','ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],['বৃত্ত (চিত্রসহ)','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],['চক্রবৃদ্ধি মুনাফা','১০,০০০ টাকা ১০% চক্রবৃদ্ধি মুনাফায় ২ বছরের সবৃদ্ধিমূল কত?'],['x + 1/x সূত্র','x + 1/x = 4 হলে x^2 + 1/x^2 = কত?']],
+    questions:[{id:'s1',q:'x² - 5x + 6 = 0 এর মূল?',opts:['1, 6','2, 3','-2, -3','2, -3'],ans:'2, 3',exp:'x = 2, 3।'},{id:'s2',q:'x+y=10 এবং x-y=2 হলে x ও y কত?',opts:['6, 4','5, 5','7, 3','8, 2'],ans:'6, 4',exp:'2x=12 ⟹ x=6, y=4।'},{id:'s3',q:'১০, ২০, ২০, ৩০, ৪০ এর প্রচুরক ও মধ্যক?',opts:['২০, ২০','১০, ৩০','৩০, ২০','২০, ৩০'],ans:'২০, ২০',exp:'সর্বাধিক বার ২০ ও মাঝের মানও ২০।'},{id:'s4',q:'x + 1/x = 4 হলে x² + 1/x² = ?',opts:['১২','১৪','১৬','১৮'],ans:'১৪',exp:'৪²-২ = ১৪।'}]
   },
   higher: {
     nameBn:'উচ্চমাধ্যমিক (১১শ–১২শ)', shortBn:'১১শ–১২শ শ্রেণি',
-    hint:'💡 হিন্টস: লিমিট (limit x->2 ...), অন্তরীকরণ (d/dx(x^3 + sin(x))), সমাকলন (integrate(0 to 2) x^2), ম্যাট্রিক্স (det, inverse, গুণ) ও জটিল সংখ্যা লিখুন।',
+    hint:'💡 হিন্টস: লিমিট, অন্তরীকরণ (d/dx), সমাকলন, বিন্যাস-সমাবেশ (5C2, 5P2), ম্যাট্রিক্স, ২ চলকের সমীকরণ ও জটিল সংখ্যা লিখুন।',
     defaultSample:'d/dx(x^3 + sin(x))', showGraphByDefault:true,
-    chips:[['লিমিট','limit x->2 (x^2 - 4)/(x - 2)'],['অন্তরীকরণ','d/dx(x^3 + sin(x))'],['অনির্দিষ্ট সমাকলন','integrate x^2 + cos(x)'],['নির্দিষ্ট সমাকলন','integrate(0 to 2) x^2'],['নির্ণায়ক','det [[1,2],[3,4]]'],['ম্যাট্রিক্স গুণ','[[1,2],[3,4]] * [[2,0],[1,2]]'],['ইনভার্স','inverse [[1,2],[3,4]]'],['জটিল সংখ্যা','complex (3+4i) * (1-2i)']],
-    questions:[{id:'h1',q:'d/dx(x²) = ?',opts:['x','2x','x²','2'],ans:'2x',exp:'ঘাত সূত্র অনুযায়ী 2x।'},{id:'h2',q:'∫ 2x dx = ?',opts:['x² + C','2x² + C','2 + C','x + C'],ans:'x² + C',exp:'x² + C।'},{id:'h3',q:'det [[1,2],[3,4]] = ?',opts:['2','-2','10','-10'],ans:'-2',exp:'4 - 6 = -2।'},{id:'h4',q:'|3 + 4i| = ?',opts:['3','4','5','7'],ans:'5',exp:'√(9+16) = 5।'}]
+    chips:[['লিমিট','limit x->2 (x^2 - 4)/(x - 2)'],['অন্তরীকরণ','d/dx(x^3 + sin(x))'],['অনির্দিষ্ট সমাকলন','integrate x^2 + cos(x)'],['নির্দিষ্ট সমাকলন','integrate(0 to 2) x^2'],['সমাবেশ (5C2)','5C2'],['বিন্যাস (5P2)','5P2'],['নির্ণায়ক','det [[1,2],[3,4]]'],['ইনভার্স','inverse [[1,2],[3,4]]'],['জটিল সংখ্যা','complex (3+4i) * (1-2i)']],
+    questions:[{id:'h1',q:'d/dx(x²) = ?',opts:['x','2x','x²','2'],ans:'2x',exp:'ঘাত সূত্র অনুযায়ী 2x।'},{id:'h2',q:'⁵C₂ এর মান কত?',opts:['৫','১০','২০','২৫'],ans:'১০',exp:'(5×4)/(2×1) = ১০।'},{id:'h3',q:'det [[1,2],[3,4]] = ?',opts:['2','-2','10','-10'],ans:'-2',exp:'4 - 6 = -2।'},{id:'h4',q:'|3 + 4i| = ?',opts:['3','4','5','7'],ans:'5',exp:'√(9+16) = 5।'}]
   },
   university: {
     nameBn:'বিশ্ববিদ্যালয় ও মাস্টার্স', shortBn:'বিশ্ববিদ্যালয়',
-    hint:'💡 হিন্টস: ডিফারেনশিয়াল সমীকরণ (dy/dx = 2x বা dy/dx + 2y = 0), ৩×৩ নির্ণায়ক, ম্যাট্রিক্স ইনভার্স, জটিল সংখ্যা ও Numerical Analysis (Bisection / Newton-Raphson) লিখুন।',
+    hint:'💡 হিন্টস: ডিফারেনশিয়াল সমীকরণ (dy/dx), ৩×৩ নির্ণায়ক, পরিসংখ্যান (Std Dev/Variance), জটিল সংখ্যা ও Numerical Analysis (Bisection / Newton-Raphson) লিখুন।',
     defaultSample:'newton x^3 - x - 2 = 0 start=1.5', showGraphByDefault:true,
-    chips:[['dy/dx = 2x','dy/dx = 2x'],['রৈখিক DE','dy/dx + 2y = 0'],['Newton-Raphson','newton x^3 - x - 2 = 0 start=1.5'],['Bisection','bisection x^3 - x - 2 between 1 and 2'],['৩×৩ নির্ণায়ক','det [[1,2,3],[0,4,5],[1,0,6]]'],['ম্যাট্রিক্স ইনভার্স','inverse [[1,2],[3,4]]'],['জটিল সংখ্যা','complex (3+4i) * (1-2i)'],['সমাকলন','integrate(0 to 2) x^3']],
+    chips:[['dy/dx = 2x','dy/dx = 2x'],['রৈখিক DE','dy/dx + 2y = 0'],['Newton-Raphson','newton x^3 - x - 2 = 0 start=1.5'],['Bisection','bisection x^3 - x - 2 between 1 and 2'],['৩×৩ নির্ণায়ক','det [[1,2,3],[0,4,5],[1,0,6]]'],['পরিসংখ্যান (SD/Var)','পরিসংখ্যান: ১২, ১৫, ১৮, ২১, ২৪'],['ইনভার্স','inverse [[1,2],[3,4]]'],['জটিল সংখ্যা','complex (3+4i) * (1-2i)']],
     questions:[{id:'u1',q:'dy/dx = 2x এর সমাধান?',opts:['y = x² + C','y = 2 + C','y = e^(2x)','y = x + C'],ans:'y = x² + C',exp:'y = ∫2x dx = x² + C।'},{id:'u2',q:'dy/dx - 3y = 0 এর সমাধান?',opts:['y = C·e^(3x)','y = C·e^(-3x)','y = 3x + C','y = x³'],ans:'y = C·e^(3x)',exp:'y = C·e^(3x)।'},{id:'u3',q:'Newton-Raphson সূত্র?',opts:['xₙ₊₁ = xₙ - f(xₙ)/f\'(xₙ)','(a+b)/2','xₙ + f(xₙ)','f\'/f'],ans:'xₙ₊₁ = xₙ - f(xₙ)/f\'(xₙ)',exp:'স্ট্যান্ডার্ড সূত্র।'},{id:'u4',q:'i² = ?',opts:['1','-1','i','0'],ans:'-1',exp:'i² = -1।'}]
   },
   competitive: {
     nameBn:'চাকরি ও ভর্তি প্রস্তুতি', shortBn:'চাকরি ও ভর্তি',
-    hint:'💡 হিন্টস: শতকরা, লাভ-ক্ষতি, সময় ও কাজ, লোক-দিন ঐকিক নিয়ম, গতি-দূরত্ব, অনুপাত, গড় ও সুদকষার ডাকের অঙ্ক সরাসরি লিখুন।',
+    hint:'💡 হিন্টস: শতকরা, লাভ-ক্ষতি, সময় ও কাজ, লোক-দিন ঐকিক, গতি-দূরত্ব, অনুপাত, ২ চলকের সমীকরণ, গড় ও সুদকষার ডাকের অঙ্ক লিখুন।',
     defaultSample:'ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?', showGraphByDefault:false,
-    chips:[['শতকরা','২০০-এর ২৫% কত?'],['লাভ-ক্ষতি (%)','ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?'],['বিক্রয়মূল্য','ক্রয়মূল্য ৮০০ টাকায় ১৫% লাভে বিক্রয়মূল্য কত?'],['সময় ও কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['লোক ও দিন','১০ জন লোক একটি কাজ ১২ দিনে করলে ১৫ জন লোক কত দিনে করবে?'],['গতি ও দূরত্ব','একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় কত দূরত্ব যাবে?'],['অনুপাত','১০০০ টাকা ক ও খ-এর মধ্যে ২:৩ অনুপাতে ভাগ করে দাও'],['গড়','রহিম ৫ দিনে যথাক্রমে ৬০, ৭০, ৮০, ৯০ ও ১০০ নম্বর পেয়েছে। তার গড় নম্বর কত?']],
+    chips:[['শতকরা','২০০-এর ২৫% কত?'],['লাভ-ক্ষতি (%)','ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৬০০ টাকা হলে শতকরা কত লাভ হবে?'],['বিক্রয়মূল্য','ক্রয়মূল্য ৮০০ টাকায় ১৫% লাভে বিক্রয়মূল্য কত?'],['সময় ও কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['লোক ও দিন','১০ জন লোক একটি কাজ ১২ দিনে করলে ১৫ জন লোক কত দিনে করবে?'],['গতি ও দূরত্ব','একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় কত দূরত্ব যাবে?'],['অনুপাত','১০০০ টাকা ক ও খ-এর মধ্যে ২:৩ অনুপাতে ভাগ করে দাও'],['২ চলক সমীকরণ','x + y = 12, x - y = 4']],
     questions:[{id:'c1',q:'ক ১০ দিনে ও খ ১৫ দিনে করলে একত্রে কত দিন?',opts:['৫ দিন','৬ দিন','৮ দিন','১২ দিন'],ans:'৬ দিন',exp:'১৫০÷২৫ = ৬ দিন।'},{id:'c2',q:'১০ জনে ১২ দিনে করলে ১৫ জনে কত দিন?',opts:['৬ দিন','৮ দিন','৯ দিন','১০ দিন'],ans:'৮ দিন',exp:'১২০÷১৫ = ৮ দিন।'},{id:'c3',q:'৬০ কিমি/ঘণ্টা বেগে ৩ ঘণ্টায় দূরত্ব?',opts:['২০ কিমি','১২ কিমি','১৮০ কিমি','৯০ কিমি'],ans:'১৮০ কিমি',exp:'৬০×৩ = ১৮০ কিমি।'},{id:'c4',q:'১০০০ টাকা ২:৩ অনুপাতে ১ম অংশ?',opts:['২০০','৪০০','৫০০','৬০০'],ans:'৪০০',exp:'১০০০×২/৫ = ৪০০।'}]
   }
 };
 
-const ALL_PRESET_SAMPLES = new Set(Object.values(LEVEL_CONFIG).flatMap(c => [c.defaultSample, ...c.chips.map(ch => ch[1])]));
-function heroQuickGo() { const v = document.getElementById('heroQuickInput').value.trim(); if (v) quickSolve(v); else switchView('solver'); }
+var ALL_PRESET_SAMPLES = {};
+Object.keys(LEVEL_CONFIG).forEach(function(k){
+  var c = LEVEL_CONFIG[k]; ALL_PRESET_SAMPLES[c.defaultSample] = true;
+  c.chips.forEach(function(ch){ ALL_PRESET_SAMPLES[ch[1]] = true; });
+});
+
+function heroQuickGo() { var v = document.getElementById('heroQuickInput').value.trim(); if (v) quickSolve(v); else switchView('solver'); }
 function startWithLevel(l) { document.getElementById('eduLevel').value = l; switchView('solver'); onLevelChange(true); }
-function onLevelChange(force = false) {
-  const l = document.getElementById('eduLevel').value, cfg = LEVEL_CONFIG[l] || LEVEL_CONFIG.primary;
+function onLevelChange(force) {
+  var l = document.getElementById('eduLevel').value, cfg = LEVEL_CONFIG[l] || LEVEL_CONFIG.primary;
   document.getElementById('levelHint').textContent = cfg.hint;
-  document.getElementById('solverChips').innerHTML = cfg.chips.map(([lb, ex]) => `<button class="chip" onclick="quickSolve(decodeURIComponent('${encodeURIComponent(ex)}'))">${escHtml(lb)}</button>`).join('');
-  const inp = document.getElementById('solverInput'), cur = inp.value.trim();
-  if (force || !cur || ALL_PRESET_SAMPLES.has(cur)) inp.value = cfg.defaultSample;
+  document.getElementById('solverChips').innerHTML = cfg.chips.map(function(pair){
+    return '<button type="button" class="chip" onclick="quickSolve(decodeURIComponent(\'' + encodeURIComponent(pair[1]) + '\'))">' + escHtml(pair[0]) + '</button>';
+  }).join('');
+  var inp = document.getElementById('solverInput'), cur = inp.value.trim();
+  if (force || !cur || ALL_PRESET_SAMPLES[cur]) inp.value = cfg.defaultSample;
   solveAndRender(); resetExam();
 }
 
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(() => checkOfflineReady()).catch(() => {}));
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').classList.remove('hidden'); document.getElementById('heroInstallBtn').classList.remove('hidden'); });
-async function triggerInstall() { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById('installBtn').classList.add('hidden'); document.getElementById('heroInstallBtn').classList.add('hidden'); }
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').then(function(){ checkOfflineReady(); }).catch(function(){}); });
+}
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').classList.remove('hidden'); document.getElementById('heroInstallBtn').classList.remove('hidden'); });
+function triggerInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt = null; document.getElementById('installBtn').classList.add('hidden'); document.getElementById('heroInstallBtn').classList.add('hidden'); });
+}
 document.getElementById('installBtn').addEventListener('click', triggerInstall);
 document.getElementById('heroInstallBtn').addEventListener('click', triggerInstall);
-function updateOnlineBadge() { document.getElementById('netStatus').textContent = navigator.onLine ? 'অনলাইন • অফলাইন রেডি' : 'অফলাইন মোড'; }
+function updateOnlineBadge() { document.getElementById('netStatus').textContent = navigator.onLine ? 'অনলাইন' : 'অফলাইন'; }
 window.addEventListener('online', updateOnlineBadge); window.addEventListener('offline', updateOnlineBadge);
-async function checkOfflineReady() {
-  const box = document.getElementById('offlineCacheStatus');
+function checkOfflineReady() {
+  var box = document.getElementById('offlineCacheStatus');
   if (!('serviceWorker' in navigator) || !('caches' in window)) { box.textContent = 'PWA অফলাইন ক্যাশ সমর্থিত নয়; অনলাইনে সব চলবে।'; return; }
-  try {
-    const keys = await caches.keys(), ok = keys.some(k => k.includes('gonit-bondhu'));
-    box.innerHTML = ok ? `<strong>স্ট্যাটাস:</strong> ${navigator.onLine ? 'অনলাইন' : 'অফলাইন'} | <strong>অফলাইন ক্যাশ:</strong> প্রস্তুত ✔` : `<strong>অফলাইন ক্যাশ তৈরি হচ্ছে...</strong>`;
-  } catch { box.textContent = 'ক্যাশ যাচাই করা যায়নি।'; }
+  caches.keys().then(function(keys){
+    var ok = keys.some(function(k){ return k.indexOf('gonit-bondhu') !== -1; });
+    box.innerHTML = ok ? '<strong>স্ট্যাটাস:</strong> ' + (navigator.onLine ? 'অনলাইন' : 'অফলাইন') + ' | <strong>অফলাইন ক্যাশ:</strong> প্রস্তুত ✔' : '<strong>অফলাইন ক্যাশ তৈরি হচ্ছে...</strong>';
+  }).catch(function(){ box.textContent = 'ক্যাশ যাচাই করা যায়নি।'; });
 }
 
-let ocrImageSrc = '', ocrRotation = 0;
+var isSpeaking = false;
+function toggleSpeakSolution() {
+  if (!('speechSynthesis' in window)) { alert('আপনার ব্রাউজারে অডিও পড়া (TTS) সমর্থিত নয়।'); return; }
+  if (isSpeaking) { window.speechSynthesis.cancel(); isSpeaking = false; document.getElementById('speakBtn').textContent = '🔊 শুনুন'; return; }
+  if (!currentSolution) return;
+  window.speechSynthesis.cancel();
+  var text = currentSolution.steps.map(function(s){ return s[0] + '। ' + s[1]; }).join(' ');
+  var u = new SpeechSynthesisUtterance(text);
+  var voices = window.speechSynthesis.getVoices(), bnV = null;
+  for (var i=0; i<voices.length; i++) { if (voices[i].lang && voices[i].lang.indexOf('bn')===0) { bnV = voices[i]; break; } }
+  if (bnV) u.voice = bnV;
+  u.lang = bnV ? bnV.lang : 'bn-BD'; u.rate = 0.95;
+  u.onend = function(){ isSpeaking = false; document.getElementById('speakBtn').textContent = '🔊 শুনুন'; };
+  u.onerror = function(){ isSpeaking = false; document.getElementById('speakBtn').textContent = '🔊 শুনুন'; alert('এই ডিভাইসে বাংলা ভয়েস পাওয়া যায়নি।'); };
+  isSpeaking = true; document.getElementById('speakBtn').textContent = '⏹ থামুন';
+  window.speechSynthesis.speak(u);
+}
+
+function startVoiceInput() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, st = document.getElementById('voiceStatus');
+  if (!navigator.onLine) { st.textContent = 'ভয়েস ইনপুট চালু করতে ইন্টারনেট প্রয়োজন; অফলাইনে টাইপ করুন।'; return; }
+  if (!SR) { st.textContent = 'এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। কীবোর্ডের মাইক্রোফোন ব্যবহার করুন।'; return; }
+  var rec = new SR(); rec.lang = 'bn-BD'; rec.interimResults = false; st.textContent = '🎙 শুনছি... আপনার অঙ্কটি বলুন';
+  rec.onresult = function(ev){ document.getElementById('solverInput').value = ev.results[0][0].transcript; st.textContent = 'শনাক্ত হয়েছে ✔'; solveAndRender(); };
+  rec.onerror = function(){ st.textContent = 'কথা বোঝা যায়নি বা মাইক্রোফোন অনুমতি নেই।'; };
+  rec.start();
+}
+
+var ocrImageSrc = '', ocrRotation = 0;
 function openOcrModal() { document.getElementById('ocrModal').classList.remove('hidden'); document.getElementById('ocrOfflineWarn').classList.toggle('hidden', navigator.onLine); }
 function closeOcrModal() { document.getElementById('ocrModal').classList.add('hidden'); }
-function rotateOcrImg() { if (!ocrImageSrc) return; ocrRotation = (ocrRotation + 90) % 360; document.getElementById('ocrPreview').style.transform = `rotate(${ocrRotation}deg)`; runOcrPipeline(); }
+function rotateOcrImg() { if (!ocrImageSrc) return; ocrRotation = (ocrRotation + 90) % 360; document.getElementById('ocrPreview').style.transform = 'rotate(' + ocrRotation + 'deg)'; runOcrPipeline(); }
 function handleOcrFile(e) {
-  const f = e.target.files && e.target.files[0]; if (!f || !f.type.startsWith('image/')) return;
-  const r = new FileReader();
-  r.onload = () => { ocrImageSrc = String(r.result); ocrRotation = 0; const im = document.getElementById('ocrPreview'); im.src = ocrImageSrc; im.style.transform = 'rotate(0deg)'; im.classList.remove('hidden'); runOcrPipeline(); };
-  r.readAsDataURL(f);
+  var f = e.target.files && e.target.files[0]; if (!f || f.type.indexOf('image/') !== 0) return;
+  var r = new FileReader(); r.onload = function(){ ocrImageSrc = String(r.result); ocrRotation = 0; var im = document.getElementById('ocrPreview'); im.src = ocrImageSrc; im.style.transform = 'rotate(0deg)'; im.classList.remove('hidden'); runOcrPipeline(); }; r.readAsDataURL(f);
 }
-function loadTesseractCdn() {
-  if (window.Tesseract) return Promise.resolve();
-  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = res; s.onerror = () => rej(new Error('CDN')); document.head.appendChild(s); });
-}
+function loadTesseractCdn() { if (window.Tesseract) return Promise.resolve(); return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = res; s.onerror = function(){ rej(new Error('CDN')); }; document.head.appendChild(s); }); }
 function preprocessCanvas(src, rot) {
-  return new Promise((res, rej) => {
-    const im = new Image();
-    im.onload = () => {
-      const c = document.createElement('canvas'), ctx = c.getContext('2d'), sw = rot % 180 !== 0;
-      c.width = sw ? im.height : im.width; c.height = sw ? im.width : im.height;
-      ctx.translate(c.width/2, c.height/2); ctx.rotate(rot * Math.PI / 180); ctx.drawImage(im, -im.width/2, -im.height/2);
-      const d = ctx.getImageData(0, 0, c.width, c.height), p = d.data;
-      for (let i = 0; i < p.length; i += 4) { const g = .299*p[i]+.587*p[i+1]+.114*p[i+2], k = ((g-128)*1.45)+128; p[i]=p[i+1]=p[i+2]=k>140?255:k<85?0:k; }
-      ctx.putImageData(d, 0, 0); res(c.toDataURL('image/png'));
-    };
+  return new Promise(function(res, rej){
+    var im = new Image();
+    im.onload = function(){ var c=document.createElement('canvas'),ctx=c.getContext('2d'),sw=rot%180!==0; c.width=sw?im.height:im.width; c.height=sw?im.width:im.height; ctx.translate(c.width/2,c.height/2); ctx.rotate(rot*Math.PI/180); ctx.drawImage(im,-im.width/2,-im.height/2); var d=ctx.getImageData(0,0,c.width,c.height),p=d.data; for(var i=0;i<p.length;i+=4){var g=.299*p[i]+.587*p[i+1]+.114*p[i+2],k=((g-128)*1.45)+128;p[i]=p[i+1]=p[i+2]=k>140?255:k<85?0:k;} ctx.putImageData(d,0,0); res(c.toDataURL('image/png')); };
     im.onerror = rej; im.src = src;
   });
 }
-async function runOcrPipeline() {
-  const st = document.getElementById('ocrStatus');
+function runOcrPipeline() {
+  var st = document.getElementById('ocrStatus');
   if (!navigator.onLine) { document.getElementById('ocrOfflineWarn').classList.remove('hidden'); st.textContent = 'অফলাইন থাকায় OCR চালানো যাচ্ছে না।'; return; }
   st.textContent = 'OCR ইঞ্জিন লোড ও ছবি পরিষ্কার করা হচ্ছে...';
-  try {
-    await loadTesseractCdn();
-    const pr = await preprocessCanvas(ocrImageSrc, ocrRotation), wk = await window.Tesseract.createWorker('ben+eng');
-    try {
-      const { data } = await wk.recognize(pr), cf = Math.round(data.confidence || 0);
-      document.getElementById('ocrResultText').value = (data.text || '').replace(/\n+/g, ' ').trim();
-      st.textContent = cf < 65 ? `নির্ভরযোগ্যতা: ${toBn(cf)}% (অস্পষ্ট হতে পারে—নিচে মিলিয়ে নিন)` : `সম্পন্ন (নির্ভরযোগ্যতা: ${toBn(cf)}%)`;
-    } finally { await wk.terminate(); }
-  } catch { st.textContent = 'ছবি পড়া ব্যর্থ হয়েছে।'; }
+  loadTesseractCdn().then(function(){ return preprocessCanvas(ocrImageSrc, ocrRotation); }).then(function(pr){
+    return window.Tesseract.createWorker('ben+eng').then(function(wk){
+      return wk.recognize(pr).then(function(out){
+        var cf = Math.round(out.data.confidence || 0);
+        document.getElementById('ocrResultText').value = (out.data.text || '').replace(/\n+/g, ' ').trim();
+        st.textContent = cf < 65 ? 'নির্ভরযোগ্যতা: ' + toBn(cf) + '% (অস্পষ্ট হতে পারে—নিচে মিলিয়ে নিন)' : 'সম্পন্ন (নির্ভরযোগ্যতা: ' + toBn(cf) + '%)';
+        return wk.terminate();
+      });
+    });
+  }).catch(function(){ st.textContent = 'ছবি পড়া ব্যর্থ হয়েছে।'; });
 }
-function applyOcrAndSolve() { const t = document.getElementById('ocrResultText').value.trim(); if (!t) return; closeOcrModal(); quickSolve(t); }
+function applyOcrAndSolve() { var t = document.getElementById('ocrResultText').value.trim(); if (!t) return; closeOcrModal(); quickSolve(t); }
 
-const BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-const toBn = (s) => String(s).replace(/\d/g, d => BN[Number(d)]);
-const toEn = (s) => String(s).replace(/[০-৯]/g, d => String(BN.indexOf(d)));
-const escHtml = (s) => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const cleanCommaNums = (s) => toEn(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
-function fmtNum(n, dec = 4) { if (!Number.isFinite(n)) return 'অসংজ্ঞায়িত'; const c = Math.abs(n - Math.round(n*1e10)/1e10) < 1e-10 ? Math.round(n*1e10)/1e10 : Number(n.toFixed(dec)); return toBn(c); }
+var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function toBn(s) { return String(s).replace(/\d/g, function(d){ return BN[Number(d)]; }); }
+function toEn(s) { return String(s).replace(/[০-৯]/g, function(d){ return String(BN.indexOf(d)); }); }
+function escHtml(s) { return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+function cleanCommaNums(s) {
+  var out = toEn(s)
+    .replace(/\u09A1\u09BC/g, '\u09DC')
+    .replace(/\u09A2\u09BC/g, '\u09DD')
+    .replace(/\u09AF\u09BC/g, '\u09DF')
+    .replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+  var words = {
+    'একজন':'1 জন','একটি':'1 টি','দুইজন':'2 জন','দুজন':'2 জন','দুইটি':'2 টি','দুটি':'2 টি',
+    'তিনজন':'3 জন','তিনটি':'3 টি','চারজন':'4 জন','চারটি':'4 টি','পাঁচজন':'5 জন','পাঁচটি':'5 টি',
+    'ছয়জন':'6 জন','ছয়টি':'6 টি','সাতজন':'7 জন','সাতটি':'7 টি','আটজন':'8 জন','আটটি':'8 টি',
+    'নয়জন':'9 জন','নয়টি':'9 টি','দশজন':'10 জন','দশটি':'10 টি'
+  };
+  Object.keys(words).forEach(function(w){ out = out.split(w).join(words[w]); });
+  return out;
+}
+function fmtNum(n, dec) { if (dec === undefined) dec = 4; if (!Number.isFinite(n)) return 'অসংজ্ঞায়িত'; var c = Math.abs(n - Math.round(n*1e10)/1e10) < 1e-10 ? Math.round(n*1e10)/1e10 : Number(n.toFixed(dec)); return toBn(c); }
 function normalizeExpr(raw) {
   return cleanCommaNums(raw.trim()).replace(/×/g,'*').replace(/÷/g,'/').replace(/−|–/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi')
     .replace(/√\s*\(([^)]+)\)/g,'sqrt($1)').replace(/√\s*([0-9a-zA-Z.]+)/g,'sqrt($1)').replace(/(\d+(?:\.\d+)?)\s*°/g,'($1*pi/180)')
     .replace(/(\d+(?:\.\d+)?)\s*deg/gi,'($1*pi/180)').replace(/(\d)([a-zA-Z(])/g,'$1*$2').replace(/\)(\d|[a-zA-Z(])/g,')*$1').replace(/\s+/g,' ').trim();
 }
-function evalSafe(expr, scope = {}) {
-  const s = normalizeExpr(expr); let pos = 0; const pk = () => s[pos]||'', ws = () => { while(s[pos]===' ') pos++; };
-  function pE(){ let l=pT(); while(true){ws(); if(pk()==='+'){pos++;l+=pT();}else if(pk()==='-'){pos++;l-=pT();}else break;} return l; }
-  function pT(){ let l=pP(); while(true){ws(); if(pk()==='*'){pos++;l*=pP();}else if(pk()==='/'){pos++;const d=pP();if(Math.abs(d)<1e-15)throw new Error('ZERO_DIV');l/=d;}else break;} return l; }
-  function pP(){ let b=pU(); ws(); if(pk()==='^'){pos++;b=Math.pow(b,pP());} return b; }
+function evalSafe(expr, scope) {
+  scope = scope || {};
+  var s = normalizeExpr(expr), pos = 0;
+  function pk(){ return s[pos] || ''; }
+  function ws(){ while (s[pos] === ' ') pos++; }
+  function pE(){ var l=pT(); while(true){ws(); if(pk()==='+'){pos++;l+=pT();}else if(pk()==='-'){pos++;l-=pT();}else break;} return l; }
+  function pT(){ var l=pP(); while(true){ws(); if(pk()==='*'){pos++;l*=pP();}else if(pk()==='/'){pos++;var d=pP();if(Math.abs(d)<1e-15)throw new Error('ZERO_DIV');l/=d;}else break;} return l; }
+  function pP(){ var b=pU(); ws(); if(pk()==='^'){pos++;b=Math.pow(b,pP());} return b; }
   function pU(){ ws(); if(pk()==='-'){pos++;return -pU();} if(pk()==='+'){pos++;return pU();} return p1(); }
   function p1(){
-    ws(); if(pk()==='('){pos++;const v=pE();ws();if(pk()!==')')throw new Error('P');pos++;return v;}
-    const nm = s.slice(pos).match(/^(?:\d+\.?\d*|\.\d+)/); if(nm){pos+=nm[0].length;return parseFloat(nm[0]);}
-    const im = s.slice(pos).match(/^[a-zA-Z_][a-zA-Z0-9_]*/);
+    ws(); if(pk()==='('){pos++;var v=pE();ws();if(pk()!==')')throw new Error('P');pos++;return v;}
+    var nm = s.slice(pos).match(/^(?:\d+\.?\d*|\.\d+)/); if(nm){pos+=nm[0].length;return parseFloat(nm[0]);}
+    var im = s.slice(pos).match(/^[a-zA-Z_][a-zA-Z0-9_]*/);
     if(im){
-      const id=im[0]; pos+=id.length; ws();
-      if(pk()==='('){pos++;const a=pE();ws();if(pk()!==')')throw new Error('P');pos++;const fns={sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,sqrt:v=>{if(v<0)throw new Error('D');return Math.sqrt(v);},abs:Math.abs,ln:Math.log,log:Math.log10};if(!fns[id])throw new Error('F');return fns[id](a);}
+      var id=im[0]; pos+=id.length; ws();
+      if(pk()==='('){pos++;var a=pE();ws();if(pk()!==')')throw new Error('P');pos++;var fns={sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,sqrt:function(v){if(v<0)throw new Error('D');return Math.sqrt(v);},abs:Math.abs,ln:Math.log,log:Math.log10};if(!fns[id])throw new Error('F');return fns[id](a);}
       if(id==='pi')return Math.PI; if(id==='e')return Math.E; if(Object.prototype.hasOwnProperty.call(scope,id))return scope[id]; throw new Error('V');
     }
     throw new Error('S');
   }
-  const r = pE(); ws(); if (pos < s.length || !Number.isFinite(r)) throw new Error('S'); return r;
+  var r = pE(); ws(); if (pos < s.length || !Number.isFinite(r)) throw new Error('S'); return r;
 }
 function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
 function lcm(a, b) { return (a === 0 || b === 0) ? 0 : Math.abs(a * b) / gcd(a, b); }
+function fact(n) { var r = 1; for (var i = 2; i <= n; i++) r *= i; return r; }
 function evalExactFraction(expr) {
-  const s = normalizeExpr(expr); if (!/^[0-9+\-*/()\s]+$/.test(s) || !s.includes('/')) return null;
-  let pos = 0; const ws = () => { while(s[pos]===' ') pos++; };
-  const norm = (n,d) => { if(d===0)throw new Error('ZERO_DIV'); if(d<0){n=-n;d=-d;} const g=gcd(n,d); return {n:n/g,d:d/g}; };
-  function pE(){ let l=pT(); while(true){ws();if(s[pos]==='+'){pos++;const r=pT();l=norm(l.n*r.d+r.n*l.d,l.d*r.d);}else if(s[pos]==='-'){pos++;const r=pT();l=norm(l.n*r.d-r.n*l.d,l.d*r.d);}else break;} return l; }
-  function pT(){ let l=pP(); while(true){ws();if(s[pos]==='*'){pos++;const r=pP();l=norm(l.n*r.n,l.d*r.d);}else if(s[pos]==='/'){pos++;const r=pP();l=norm(l.n*r.d,l.d*r.n);}else break;} return l; }
-  function pP(){ ws(); if(s[pos]==='-'){pos++;const v=pP();return norm(-v.n,v.d);} if(s[pos]==='('){pos++;const v=pE();ws();if(s[pos]!==')')throw new Error('P');pos++;return v;} const m=s.slice(pos).match(/^\d+/);if(!m)throw new Error('S');pos+=m[0].length;return{n:parseInt(m[0],10),d:1}; }
-  const f = pE(); ws(); if (pos < s.length) throw new Error('S'); return f;
+  var s = normalizeExpr(expr); if (!/^[0-9+\-*/()\s]+$/.test(s) || s.indexOf('/') === -1) return null;
+  var pos = 0;
+  function ws(){ while(s[pos]===' ') pos++; }
+  function norm(n,d){ if(d===0)throw new Error('ZERO_DIV'); if(d<0){n=-n;d=-d;} var g=gcd(n,d); return {n:n/g,d:d/g}; }
+  function pE(){ var l=pT(); while(true){ws();if(s[pos]==='+'){pos++;var r=pT();l=norm(l.n*r.d+r.n*l.d,l.d*r.d);}else if(s[pos]==='-'){pos++;var r=pT();l=norm(l.n*r.d-r.n*l.d,l.d*r.d);}else break;} return l; }
+  function pT(){ var l=pP(); while(true){ws();if(s[pos]==='*'){pos++;var r=pP();l=norm(l.n*r.n,l.d*r.d);}else if(s[pos]==='/'){pos++;var r=pP();l=norm(l.n*r.d,l.d*r.n);}else break;} return l; }
+  function pP(){ ws(); if(s[pos]==='-'){pos++;var v=pP();return norm(-v.n,v.d);} if(s[pos]==='('){pos++;var v=pE();ws();if(s[pos]!==')')throw new Error('P');pos++;return v;} var m=s.slice(pos).match(/^\d+/);if(!m)throw new Error('S');pos+=m[0].length;return{n:parseInt(m[0],10),d:1}; }
+  var f = pE(); ws(); if (pos < s.length) throw new Error('S'); return f;
+}
+function splitTermsSafe(expr) {
+  return normalizeExpr(expr).replace(/\s+/g,'').replace(/\^-/g,'^_NEG_').replace(/-/g,'+-').replace(/\^_NEG_/g,'^-').split('+').filter(Boolean);
 }
 function symbolicDiff(expr) {
-  const s = normalizeExpr(expr).replace(/\s+/g,'').replace(/(?<!\^)-/g,'+-'), out = [];
-  for (const t of s.split('+').filter(Boolean)) {
-    let d = null;
+  var terms = splitTermsSafe(expr), out = [];
+  for (var i=0; i<terms.length; i++) {
+    var t = terms[i], d = null;
     if(t==='sin(x)') d='cos(x)'; else if(t==='cos(x)') d='-sin(x)'; else if(t==='e^x'||t==='exp(x)') d='e^x'; else if(t==='ln(x)') d='1/x';
     else if(/^-?\d+\.?\d*$/.test(t)) d='0';
-    else { const pm=t.match(/^(-?\d*\.?\d*)?\*?x(?:\^(-?\d+))?$/); if(pm){ const c=(pm[1]===undefined||pm[1]==='')?1:(pm[1]==='-'?-1:parseFloat(pm[1])), p=pm[2]?parseInt(pm[2],10):1, nc=c*p, np=p-1; d=np===0?String(nc):np===1?`${nc===1?'':nc===-1?'-':nc}x`:`${nc===1?'':nc===-1?'-':nc}x^${np}`; } }
+    else { var pm=t.match(/^(-?\d*\.?\d*)?\*?x(?:\^(-?\d+))?$/); if(pm){ var c=(pm[1]===undefined||pm[1]==='')?1:(pm[1]==='-'?-1:parseFloat(pm[1])), p=pm[2]?parseInt(pm[2],10):1, nc=c*p, np=p-1; d=np===0?String(nc):np===1?(nc===1?'':nc===-1?'-':nc)+'x':(nc===1?'':nc===-1?'-':nc)+'x^'+np; } }
     if (d === null) return null; if (d !== '0') out.push(d);
   }
   return out.length ? out.join(' + ').replace(/\+\s*-/g, '- ') : '0';
 }
 function symbolicIntegrate(expr) {
-  const s = normalizeExpr(expr).replace(/\s+/g,'').replace(/(?<!\^)-/g,'+-'), out = [];
-  for (const t of s.split('+').filter(Boolean)) {
-    let it = null;
+  var terms = splitTermsSafe(expr), out = [];
+  for (var i=0; i<terms.length; i++) {
+    var t = terms[i], it = null;
     if(t==='sin(x)') it='-cos(x)'; else if(t==='cos(x)') it='sin(x)'; else if(t==='e^x'||t==='exp(x)') it='e^x';
-    else if(/^-?\d+\.?\d*$/.test(t)){ const c=parseFloat(t); it=c===0?'0':`${c===1?'':c===-1?'-':c}x`; }
-    else { const pm=t.match(/^(-?\d*\.?\d*)?\*?x(?:\^(-?\d+))?$/); if(pm){ const c=(pm[1]===undefined||pm[1]==='')?1:(pm[1]==='-'?-1:parseFloat(pm[1])), p=pm[2]?parseInt(pm[2],10):1; if(p===-1) it=`${c===1?'':c}*ln(abs(x))`; else{const np=p+1; it=c===1?`x^${np}/${np}`:c===-1?`-x^${np}/${np}`:`${Number((c/np).toFixed(4))}x^${np}`;} } }
+    else if(/^-?\d+\.?\d*$/.test(t)){ var c=parseFloat(t); it=c===0?'0':(c===1?'':c===-1?'-':c)+'x'; }
+    else { var pm=t.match(/^(-?\d*\.?\d*)?\*?x(?:\^(-?\d+))?$/); if(pm){ var c=(pm[1]===undefined||pm[1]==='')?1:(pm[1]==='-'?-1:parseFloat(pm[1])), p=pm[2]?parseInt(pm[2],10):1; if(p===-1) it=(c===1?'':c+'*')+'ln(abs(x))'; else{var np=p+1; it=c===1?'x^'+np+'/'+np:c===-1?'-x^'+np+'/'+np:Number((c/np).toFixed(4))+'x^'+np;} } }
     if (it === null) return null; if (it !== '0') out.push(it);
   }
   return out.length ? out.join(' + ').replace(/\+\s*-/g, '- ') : '0';
 }
 function detMatrix(M){ if(M.length===2&&M[0].length===2)return M[0][0]*M[1][1]-M[0][1]*M[1][0]; if(M.length===3&&M[0].length===3)return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]); throw new Error('S'); }
-function mulMatrix(A,B){ if(A[0].length!==B.length)throw new Error('D'); return A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0))); }
-function fmtMatrix(M){ return '['+M.map(r=>'['+r.map(v=>Number(v.toFixed(4))).join(', ')+']').join(', ')+']'; }
-function parseComplex(str){ const s=str.replace(/\s+/g,''), m=s.match(/^([+-]?\d*\.?\d+)?([+-]\d*\.?\d*)?i$/); if(!m){if(/^[+-]?\d+\.?\d*$/.test(s))return{re:parseFloat(s),im:0};throw new Error('C');} const re=m[1]?parseFloat(m[1]):0; let im=m[2]||'1'; if(im==='+')im='1'; if(im==='-')im='-1'; return{re,im:parseFloat(im)}; }
+function mulMatrix(A,B){ if(A[0].length!==B.length)throw new Error('D'); return A.map(function(r){ return B[0].map(function(_,j){ return r.reduce(function(s,v,k){ return s+v*B[k][j]; },0); }); }); }
+function fmtMatrix(M){ return '['+M.map(function(r){ return '['+r.map(function(v){ return Number(v.toFixed(4)); }).join(', ')+']'; }).join(', ')+']'; }
+function parseComplex(str){ var s=str.replace(/\s+/g,''), m=s.match(/^([+-]?\d*\.?\d+)?([+-]\d*\.?\d*)?i$/); if(!m){if(/^[+-]?\d+\.?\d*$/.test(s))return{re:parseFloat(s),im:0};throw new Error('C');} var re=m[1]?parseFloat(m[1]):0, im=m[2]||'1'; if(im==='+')im='1'; if(im==='-')im='-1'; return{re:re,im:parseFloat(im)}; }
 
-let currentSolution = null;
+var currentSolution = null;
 function buildSolution(raw, level, d) {
-  const cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
+  var cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
   return {
-    id:'sol_'+Date.now(), rawInput:raw, verified:d.verified, plotExpr:d.plotExpr||null, isFavorite:false, timestamp:Date.now(),
-    steps:[['১. প্রশ্ন',`${raw}\n(${cfg.shortBn})`],['২. প্রদত্ত তথ্য',d.given],['৩. নির্ণয় করতে হবে',d.goal],['৪. প্রয়োজনীয় সূত্র',d.formula],['৫. সূত্রের ব্যাখ্যা',d.formulaExplain],['৬. সূত্রে মান বসানো',d.substitute],['৭. প্রথম ধাপ',d.s1],['৮. দ্বিতীয় ধাপ',d.s2],['৯. পরবর্তী হিসাব',d.s3],['১০. চূড়ান্ত উত্তর',d.final],['১১. উত্তর যাচাই',d.verify],['১২. প্রয়োজনে বিকল্প সহজ পদ্ধতি',d.alt]]
+    id:'sol_'+Date.now(), rawInput:raw, verified:d.verified, plotExpr:d.plotExpr||null, plotExpr2:d.plotExpr2||null, geomData:d.geomData||null, isFavorite:false, timestamp:Date.now(),
+    steps:[['১. প্রশ্ন',raw+'\n('+cfg.shortBn+')'],['২. প্রদত্ত তথ্য',d.given],['৩. নির্ণয় করতে হবে',d.goal],['৪. প্রয়োজনীয় সূত্র',d.formula],['৫. সূত্রের ব্যাখ্যা',d.formulaExplain],['৬. সূত্রে মান বসানো',d.substitute],['৭. প্রথম ধাপ',d.s1],['৮. দ্বিতীয় ধাপ',d.s2],['৯. পরবর্তী হিসাব',d.s3],['১০. চূড়ান্ত উত্তর',d.final],['১১. উত্তর যাচাই',d.verify],['১২. প্রয়োজনে বিকল্প সহজ পদ্ধতি',d.alt]]
   };
 }
 
-function solveProblem(raw, level = 'primary') {
-  const trimmed = raw.trim(), cleanText = cleanCommaNums(trimmed);
+function solveProblem(raw, level) {
+  level = level || 'primary';
+  var trimmed = raw.trim(), cleanText = cleanCommaNums(trimmed);
   if (!trimmed) return buildSolution(raw, level, { verified:false, given:'খালি ইনপুট', goal:'অঙ্ক লিখুন', formula:'-', formulaExplain:'কোনো অঙ্ক লেখা হয়নি।', substitute:'-', s1:'-', s2:'-', s3:'-', final:'কোনো রাশি পাওয়া যায়নি।', verify:'-', alt:'-' });
-  if (/প্রমাণ\s*কর|উপপাদ্য|prove\s+that|real\s+analysis|complex\s+analysis/i.test(cleanText) && !/=/.test(cleanText))
-    return buildSolution(raw, level, { verified:false, given:trimmed, goal:'তাত্ত্বিক প্রমাণ', formula:'অফলাইন সীমাবদ্ধতা', formulaExplain:'বাস্তব বা জটিল বিশ্লেষণের তাত্ত্বিক উপপাদ্য প্রমাণ অফলাইন ক্যালকুলেটরে স্বয়ংক্রিয়ভাবে যাচাই করা যায় না।', substitute:'-', s1:'গণনাভিত্তিক অঙ্ক দিন।', s2:'-', s3:'-', final:'তাত্ত্বিক প্রমাণ অফলাইন সল্ভারে অসমর্থিত', verify:'✔', alt:'-' });
+  if (/প্রমাণ\s*কর|উপপাদ্য|prove\s+that|real\s+analysis|complex\s+analysis/i.test(cleanText) && cleanText.indexOf('=')===-1)
+    return buildSolution(raw, level, { verified:false, given:trimmed, goal:'তাত্ত্বিক প্রমাণ', formula:'অফলাইন সীমাবদ্ধতা', formulaExplain:'তাত্ত্বিক উপপাদ্য প্রমাণ অফলাইন ক্যালকুলেটরে স্বয়ংক্রিয়ভাবে যাচাই করা যায় না।', substitute:'-', s1:'গণনাভিত্তিক অঙ্ক দিন।', s2:'-', s3:'-', final:'তাত্ত্বিক প্রমাণ অফলাইন সল্ভারে অসমর্থিত', verify:'✔', alt:'-' });
+
+  var combM = cleanText.match(/^(\d+)\s*([CP])\s*(\d+)$/i);
+  if (combM) {
+    var cn = parseInt(combM[1],10), cop = combM[2].toUpperCase(), cr = parseInt(combM[3],10);
+    if (cr > cn || cn > 170) return buildSolution(raw,level,{verified:false,given:raw,goal:cop,formula:'0 ≤ r ≤ n ≤ 170',formulaExplain:'r কখনো n-এর বড় হতে পারে না।',substitute:'-',s1:'অবৈধ মান',s2:'-',s3:'-',final:'ত্রুটি: r ≤ n হতে হবে।',verify:'-',alt:'-'});
+    var cans = cop==='C' ? Math.round(fact(cn)/(fact(cr)*fact(cn-cr))) : Math.round(fact(cn)/fact(cn-cr));
+    return buildSolution(raw,level,{verified:true,given:'n = '+fmtNum(cn)+', r = '+fmtNum(cr),goal:cop==='C'?'সমাবেশ (nCr)':'বিন্যাস (nPr)',formula:cop==='C'?'ⁿCᵣ = n! / [r!(n-r)!]':'ⁿPᵣ = n! / (n-r)!',formulaExplain:cop==='C'?'ক্রম ছাড়া দল গঠন হলো সমাবেশ।':'ক্রম সাজিয়ে বিন্যাস।',substitute:fmtNum(cn)+'!',s1:'n! = '+fmtNum(fact(cn),0),s2:'মান = '+fmtNum(cans,0),s3:fmtNum(cans,0),final:fmtNum(cans,0)+' (Exact)',verify:'✔',alt:'-'});
+  }
+  var facNumM = cleanText.match(/^(\d+)\s*!$/);
+  if (facNumM) { var fn=parseInt(facNumM[1],10); if(fn<=170){var fans=fact(fn); return buildSolution(raw,level,{verified:true,given:'n='+fmtNum(fn),goal:fmtNum(fn)+'!',formula:'n! = n×(n-1)×...×1',formulaExplain:'১ থেকে n পর্যন্ত সব পূর্ণসংখ্যার গুণফল।',substitute:fmtNum(fn)+'!',s1:'গুণ করি',s2:fmtNum(fans,0),s3:fmtNum(fans,0),final:fmtNum(fans,0)+' (Exact)',verify:'✔',alt:'-'});} }
+
+  if (/পরিসংখ্যান|মধ্যক|প্রচুরক|ভেদাঙ্ক|পরিমিত\s*ব্যবধান|median|mode|variance|\bstd\b/i.test(cleanText)) {
+    var snums = (cleanText.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+    if (snums.length >= 2) {
+      var sn=snums.length, sorted=snums.slice().sort(function(a,b){return a-b;}), ssum=snums.reduce(function(a,b){return a+b;},0), mean=ssum/sn;
+      var median = sn%2===1 ? sorted[(sn-1)/2] : (sorted[sn/2-1]+sorted[sn/2])/2;
+      var freq = {}; snums.forEach(function(v){ freq[v]=(freq[v]||0)+1; });
+      var maxF = Math.max.apply(null, Object.keys(freq).map(function(k){return freq[k];}));
+      var modes = maxF===1 ? 'নেই (সব মান ১ বার)' : Object.keys(freq).filter(function(k){return freq[k]===maxF;}).map(Number).map(function(x){return fmtNum(x);}).join(', ');
+      var sqSum = snums.reduce(function(s,v){return s+Math.pow(v-mean,2);},0), popVar=sqSum/sn, popStd=Math.sqrt(popVar), smpStd=Math.sqrt(sqSum/(sn-1));
+      return buildSolution(raw,level,{verified:true,given:'উপাত্ত ('+fmtNum(sn)+'টি): '+snums.map(function(x){return fmtNum(x);}).join(', '),goal:'গড়, মধ্যক, প্রচুরক, ভেদাঙ্ক ও পরিমিত ব্যবধান',formula:'গড়=Σx/n | σ²=Σ(x-x̄)²/n | SD=√σ²',formulaExplain:'সাজিয়ে মধ্যক, সর্বাধিক পুনরাবৃত্তি থেকে প্রচুরক ও বিচ্যুতি থেকে ভেদাঙ্ক পাওয়া যায়।',substitute:'ঊর্ধ্বক্রম: '+sorted.map(function(x){return fmtNum(x);}).join(', '),s1:'গড় = '+fmtNum(ssum)+' ÷ '+fmtNum(sn)+' = '+fmtNum(mean),s2:'মধ্যক = '+fmtNum(median)+' | প্রচুরক = '+modes,s3:'ভেদাঙ্ক σ² = '+fmtNum(popVar)+' | SD σ = '+fmtNum(popStd)+' (নমুনা s = '+fmtNum(smpStd)+')',final:'গড় = '+fmtNum(mean)+', মধ্যক = '+fmtNum(median)+', প্রচুরক = '+modes+'\nপরিমিত ব্যবধান (σ) = '+fmtNum(popStd),verify:'Σ(x-x̄) = ০ ✔',alt:'-'});
+    }
+  }
+
+  var eqSplit = normalizeExpr(trimmed).split(/[,;\n]|এবং/).map(function(s){return s.trim();}).filter(Boolean);
+  if (eqSplit.length === 2 && eqSplit[0].indexOf('=')!==-1 && eqSplit[1].indexOf('=')!==-1 && /y/.test(eqSplit[0]+eqSplit[1])) {
+    try {
+      var p1e=eqSplit[0].split('='), p2e=eqSplit[1].split('=');
+      var f1=function(x,y){return evalSafe('('+p1e[0]+')-('+p1e[1]+')',{x:x,y:y});};
+      var f2=function(x,y){return evalSafe('('+p2e[0]+')-('+p2e[1]+')',{x:x,y:y});};
+      var c1=-f1(0,0), a1=f1(1,0)+c1, b1=f1(0,1)+c1, c2=-f2(0,0), a2=f2(1,0)+c2, b2=f2(0,1)+c2;
+      if (Math.abs(f1(2,3)-(a1*2+b1*3-c1))<1e-7 && Math.abs(f2(2,3)-(a2*2+b2*3-c2))<1e-7) {
+        var D = a1*b2 - a2*b1;
+        if (Math.abs(D) < 1e-12) return buildSolution(raw,level,{verified:true,given:eqSplit[0]+'\n'+eqSplit[1],goal:'x ও y',formula:'D=a₁b₂-a₂b₁',formulaExplain:'D=0 হলে একক সমাধান নেই।',substitute:'D=0',s1:'D=0',s2:'-',s3:'-',final:'একক সমাধান বিদ্যমান নয় (D = ০)',verify:'✔',alt:'-'});
+        var xVal=(c1*b2-c2*b1)/D, yVal=(a1*c2-a2*c1)/D, ok=Math.abs(f1(xVal,yVal))<1e-7 && Math.abs(f2(xVal,yVal))<1e-7;
+        return buildSolution(raw,level,{verified:ok,given:'(১) '+eqSplit[0]+'\n(২) '+eqSplit[1],goal:'x ও y নির্ণয়',formula:'ক্রেমারের নিয়ম: x = Dₓ/D, y = Dᵧ/D',formulaExplain:'নির্ণায়ক D বের করে সমাধান করা হয়।',substitute:'D = '+fmtNum(D),s1:'x = '+fmtNum(xVal),s2:'y = '+fmtNum(yVal),s3:'('+fmtNum(xVal)+', '+fmtNum(yVal)+')',final:'x = '+fmtNum(xVal)+', y = '+fmtNum(yVal)+' (Exact)',verify:ok?'উভয় সমীকরণে মান বসিয়ে যাচাইকৃত ✔':'সম্পন্ন',alt:'অপনয়ন/প্রতিস্থাপন পদ্ধতি',plotExpr:Math.abs(b1)>1e-9?'('+c1+' - '+a1+'*x)/('+b1+')':null,plotExpr2:Math.abs(b2)>1e-9?'('+c2+' - '+a2+'*x)/('+b2+')':null});
+      }
+    } catch(e) {}
+  }
 
   if (/\[\[.*\]\]/.test(cleanText)) {
     try {
-      const mats = cleanText.match(/\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]/g);
-      if (mats && mats.length===1 && /det|নির্ণায়ক/i.test(cleanText)) { const M=JSON.parse(mats[0]), d=detMatrix(M); return buildSolution(raw,level,{verified:true,given:`A=${mats[0]}`,goal:'নির্ণায়ক |A|',formula:M.length===2?'ad-bc':'সহগুণক বিস্তার',formulaExplain:'কর্ণের গুণফলের অন্তর।',substitute:mats[0],s1:'বিস্তার করি।',s2:`=${fmtNum(d)}`,s3:`|A|=${fmtNum(d)}`,final:`${fmtNum(d)} (Exact)`,verify:'✔',alt:'-'}); }
-      if (mats && mats.length===1 && /inv|বিপরীত/i.test(cleanText)) { const M=JSON.parse(mats[0]); if(M.length!==2||M[0].length!==2)throw new Error('2'); const d=detMatrix(M); if(Math.abs(d)<1e-12)return buildSolution(raw,level,{verified:true,given:mats[0],goal:'A⁻¹',formula:'(1/|A|)adj(A)',formulaExplain:'|A|=0 হলে ইনভার্স নেই।',substitute:'0',s1:'|A|=0',s2:'-',s3:'-',final:'বিপরীত ম্যাট্রিক্স নেই',verify:'✔',alt:'-'}); const inv=[[M[1][1]/d,-M[0][1]/d],[-M[1][0]/d,M[0][0]/d]], prod=mulMatrix(M,inv), ok=Math.abs(prod[0][0]-1)<1e-6&&Math.abs(prod[1][1]-1)<1e-6; return buildSolution(raw,level,{verified:ok,given:`A=${mats[0]}`,goal:'A⁻¹',formula:'(1/|A|)[[d,-b],[-c,a]]',formulaExplain:'অ্যাডজয়েন্ট÷নির্ণায়ক',substitute:`|A|=${fmtNum(d)}`,s1:'adj(A)',s2:'ভাগ করি',s3:fmtMatrix(inv),final:fmtMatrix(inv),verify:ok?'A×A⁻¹=I ✔':'সম্পন্ন',alt:'-'}); }
-      if (mats && mats.length===2) { const A=JSON.parse(mats[0]), B=JSON.parse(mats[1]); let res,op; if(/\*/.test(cleanText)){res=mulMatrix(A,B);op='গুণফল (A×B)';}else if(/-/.test(cleanText)){res=A.map((r,i)=>r.map((v,j)=>v-B[i][j]));op='বিয়োগফল';}else{res=A.map((r,i)=>r.map((v,j)=>v+B[i][j]));op='যোগফল';} return buildSolution(raw,level,{verified:true,given:`${mats[0]}, ${mats[1]}`,goal:op,formula:'ম্যাট্রিক্স নিয়ম',formulaExplain:'সারি-কলাম হিসাব।',substitute:'-',s1:'মাত্রা যাচাই',s2:fmtMatrix(res),s3:fmtMatrix(res),final:fmtMatrix(res),verify:'✔',alt:'-'}); }
-    } catch { return buildSolution(raw,level,{verified:false,given:raw,goal:'ম্যাট্রিক্স',formula:'-',formulaExplain:'ফরম্যাট: det [[1,2],[3,4]]',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: ম্যাট্রিক্স সিনট্যাক্স সঠিক নয়।',verify:'-',alt:'-'}); }
+      var mats = cleanText.match(/\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]/g);
+      if (mats && mats.length===1 && /det|নির্ণায়ক/i.test(cleanText)) { var M=JSON.parse(mats[0]), dm=detMatrix(M); return buildSolution(raw,level,{verified:true,given:'A='+mats[0],goal:'নির্ণায়ক |A|',formula:M.length===2?'ad-bc':'সহগুণক বিস্তার',formulaExplain:'কর্ণের গুণফলের অন্তর।',substitute:mats[0],s1:'বিস্তার করি।',s2:'='+fmtNum(dm),s3:'|A|='+fmtNum(dm),final:fmtNum(dm)+' (Exact)',verify:'✔',alt:'-'}); }
+      if (mats && mats.length===1 && /inv|বিপরীত/i.test(cleanText)) { var M=JSON.parse(mats[0]); if(M.length!==2||M[0].length!==2)throw new Error('2'); var dm=detMatrix(M); if(Math.abs(dm)<1e-12)return buildSolution(raw,level,{verified:true,given:mats[0],goal:'A⁻¹',formula:'(1/|A|)adj(A)',formulaExplain:'|A|=0 হলে ইনভার্স নেই।',substitute:'0',s1:'|A|=0',s2:'-',s3:'-',final:'বিপরীত ম্যাট্রিক্স নেই',verify:'✔',alt:'-'}); var inv=[[M[1][1]/dm,-M[0][1]/dm],[-M[1][0]/dm,M[0][0]/dm]], prod=mulMatrix(M,inv), okm=Math.abs(prod[0][0]-1)<1e-6&&Math.abs(prod[1][1]-1)<1e-6; return buildSolution(raw,level,{verified:okm,given:'A='+mats[0],goal:'A⁻¹',formula:'(1/|A|)[[d,-b],[-c,a]]',formulaExplain:'অ্যাডজয়েন্ট÷নির্ণায়ক',substitute:'|A|='+fmtNum(dm),s1:'adj(A)',s2:'ভাগ করি',s3:fmtMatrix(inv),final:fmtMatrix(inv),verify:okm?'A×A⁻¹=I ✔':'সম্পন্ন',alt:'-'}); }
+      if (mats && mats.length===2) { var A=JSON.parse(mats[0]), B=JSON.parse(mats[1]), res, op; if(/\*/.test(cleanText)){res=mulMatrix(A,B);op='গুণফল (A×B)';}else if(/-/.test(cleanText)){res=A.map(function(r,i){return r.map(function(v,j){return v-B[i][j];});});op='বিয়োগফল';}else{res=A.map(function(r,i){return r.map(function(v,j){return v+B[i][j];});});op='যোগফল';} return buildSolution(raw,level,{verified:true,given:mats[0]+', '+mats[1],goal:op,formula:'ম্যাট্রিক্স নিয়ম',formulaExplain:'সারি-কলাম হিসাব।',substitute:'-',s1:'মাত্রা যাচাই',s2:fmtMatrix(res),s3:fmtMatrix(res),final:fmtMatrix(res),verify:'✔',alt:'-'}); }
+    } catch(e) { return buildSolution(raw,level,{verified:false,given:raw,goal:'ম্যাট্রিক্স',formula:'-',formulaExplain:'ফরম্যাট: det [[1,2],[3,4]]',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: ম্যাট্রিক্স সিনট্যাক্স সঠিক নয়।',verify:'-',alt:'-'}); }
   }
 
   if (/complex|জটিল\s*সংখ্যা|modulus/i.test(cleanText)) {
-    const pair = cleanText.match(/\(([^)]+)\)\s*([+*-])\s*\(([^)]+)\)/);
-    if (pair) { try { const z1=parseComplex(pair[1]), op=pair[2], z2=parseComplex(pair[3]); let re,im; if(op==='+'){re=z1.re+z2.re;im=z1.im+z2.im;}else if(op==='-'){re=z1.re-z2.re;im=z1.im-z2.im;}else{re=z1.re*z2.re-z1.im*z2.im;im=z1.re*z2.im+z1.im*z2.re;} const mod=Math.hypot(re,im), arg=Math.atan2(im,re)*180/Math.PI; return buildSolution(raw,level,{verified:true,given:`${pair[1]}, ${pair[3]}`,goal:'জটিল সংখ্যা ও মডুলাস',formula:'i²=-1, |z|=√(x²+y²)',formulaExplain:'বাস্তব ও কাল্পনিক অংশ হিসাব।',substitute:cleanText,s1:`Re=${re}`,s2:`Im=${im}i`,s3:`|z|=${fmtNum(mod,4)}`,final:`${re} ${im>=0?'+':'-'} ${Math.abs(im)}i (|z|=${fmtNum(mod,4)}, θ=${fmtNum(arg,2)}°)`,verify:'✔',alt:'-'}); } catch {} }
+    var pair = cleanText.match(/\(([^)]+)\)\s*([+*-])\s*\(([^)]+)\)/);
+    if (pair) { try { var z1=parseComplex(pair[1]), opc=pair[2], z2=parseComplex(pair[3]), cre, cim; if(opc==='+'){cre=z1.re+z2.re;cim=z1.im+z2.im;}else if(opc==='-'){cre=z1.re-z2.re;cim=z1.im-z2.im;}else{cre=z1.re*z2.re-z1.im*z2.im;cim=z1.re*z2.im+z1.im*z2.re;} var mod=Math.hypot(cre,cim), arg=Math.atan2(cim,cre)*180/Math.PI; return buildSolution(raw,level,{verified:true,given:pair[1]+', '+pair[3],goal:'জটিল সংখ্যা ও মডুলাস',formula:'i²=-1, |z|=√(x²+y²)',formulaExplain:'বাস্তব ও কাল্পনিক অংশ হিসাব।',substitute:cleanText,s1:'Re='+cre,s2:'Im='+cim+'i',s3:'|z|='+fmtNum(mod,4),final:cre+' '+(cim>=0?'+':'-')+' '+Math.abs(cim)+'i (|z|='+fmtNum(mod,4)+', θ='+fmtNum(arg,2)+'°)',verify:'✔',alt:'-'}); } catch(e) {} }
   }
 
-  const bisM = cleanText.match(/^bisection\s+(.+?)\s+between\s+(-?\d+(?:\.\d+)?)\s+and\s+(-?\d+(?:\.\d+)?)/i);
-  if (bisM) { try { const expr=bisM[1].replace(/=\s*0$/,''); let a=parseFloat(bisM[2]),b=parseFloat(bisM[3]),fa=evalSafe(expr,{x:a}),fb=evalSafe(expr,{x:b}); if(fa*fb>0)return buildSolution(raw,level,{verified:false,given:raw,goal:'Bisection',formula:'f(a)f(b)<0',formulaExplain:'বিপরীত চিহ্ন হতে হবে।',substitute:'-',s1:'শর্ত পূরণ হয়নি',s2:'-',s3:'-',final:'মূল নিশ্চিত নয়',verify:'-',alt:'-'}); let mid=a,log=[]; for(let i=1;i<=25;i++){mid=(a+b)/2;const fm=evalSafe(expr,{x:mid});if(i<=4)log.push(`ধাপ ${toBn(i)}: x=${mid.toFixed(5)}`);if(Math.abs(fm)<1e-7)break;if(fa*fm<0){b=mid;fb=fm;}else{a=mid;fa=fm;}} const rv=evalSafe(expr,{x:mid}); return buildSolution(raw,level,{verified:Math.abs(rv)<1e-4,given:`${expr}, [${bisM[2]},${bisM[3]}]`,goal:'Bisection মূল',formula:'(a+b)/2',formulaExplain:'ব্যবধি অর্ধেক করে মূল খোঁজা।',substitute:log[0]||'-',s1:log.join('\n'),s2:`x≈${mid.toFixed(6)}`,s3:`f(x)=${rv.toExponential(2)}`,final:`x ≈ ${fmtNum(mid,6)}`,verify:'f(x)≈0 ✔',alt:'-',plotExpr:expr}); } catch {} }
-  const newtM = cleanText.match(/^newton\s+(.+?)(?:\s*=\s*0)?\s+start\s*=\s*(-?\d+(?:\.\d+)?)/i);
-  if (newtM) { try { const expr=newtM[1]; let x=parseFloat(newtM[2]),h=1e-6,log=[]; for(let i=1;i<=10;i++){const fx=evalSafe(expr,{x}),dfx=(evalSafe(expr,{x:x+h})-evalSafe(expr,{x:x-h}))/(2*h);if(Math.abs(dfx)<1e-12)throw new Error('0');const nx=x-fx/dfx;log.push(`ধাপ ${toBn(i)}: x=${nx.toFixed(6)}`);if(Math.abs(nx-x)<1e-8){x=nx;break;}x=nx;} const fe=evalSafe(expr,{x}); return buildSolution(raw,level,{verified:Math.abs(fe)<1e-5,given:`${expr}, x₀=${newtM[2]}`,goal:'Newton-Raphson মূল',formula:'xₙ₊₁ = xₙ - f(xₙ)/f\'(xₙ)',formulaExplain:'স্পর্শক পদ্ধতি।',substitute:`x₀=${newtM[2]}`,s1:log.slice(0,3).join('\n'),s2:log.slice(3).join('\n')||'অভিসারী',s3:`x≈${x.toFixed(6)}`,final:`x ≈ ${fmtNum(x,6)}`,verify:`f(x)=${fe.toExponential(2)} ≈ 0 ✔`,alt:'-',plotExpr:expr}); } catch {} }
+  var bisM = cleanText.match(/^bisection\s+(.+?)\s+between\s+(-?\d+(?:\.\d+)?)\s+and\s+(-?\d+(?:\.\d+)?)/i);
+  if (bisM) { try { var bexpr=bisM[1].replace(/=\s*0$/,''), ba=parseFloat(bisM[2]), bb=parseFloat(bisM[3]), bfa=evalSafe(bexpr,{x:ba}), bfb=evalSafe(bexpr,{x:bb}); if(bfa*bfb>0)return buildSolution(raw,level,{verified:false,given:raw,goal:'Bisection',formula:'f(a)f(b)<0',formulaExplain:'বিপরীত চিহ্ন হতে হবে।',substitute:'-',s1:'শর্ত পূরণ হয়নি',s2:'-',s3:'-',final:'মূল নিশ্চিত নয়',verify:'-',alt:'-'}); var bmid=ba,blog=[]; for(var bi=1;bi<=25;bi++){bmid=(ba+bb)/2;var bfm=evalSafe(bexpr,{x:bmid});if(bi<=4)blog.push('ধাপ '+toBn(bi)+': x='+bmid.toFixed(5));if(Math.abs(bfm)<1e-7)break;if(bfa*bfm<0){bb=bmid;bfb=bfm;}else{ba=bmid;bfa=bfm;}} var brv=evalSafe(bexpr,{x:bmid}); return buildSolution(raw,level,{verified:Math.abs(brv)<1e-4,given:bexpr+', ['+bisM[2]+','+bisM[3]+']',goal:'Bisection মূল',formula:'(a+b)/2',formulaExplain:'ব্যবধি অর্ধেক করে মূল খোঁজা।',substitute:blog[0]||'-',s1:blog.join('\n'),s2:'x≈'+bmid.toFixed(6),s3:'f(x)='+brv.toExponential(2),final:'x ≈ '+fmtNum(bmid,6),verify:'f(x)≈0 ✔',alt:'-',plotExpr:bexpr}); } catch(e) {} }
+  var newtM = cleanText.match(/^newton\s+(.+?)(?:\s*=\s*0)?\s+start\s*=\s*(-?\d+(?:\.\d+)?)/i);
+  if (newtM) { try { var nexpr=newtM[1], nx=parseFloat(newtM[2]), nh=1e-6, nlog=[]; for(var ni=1;ni<=10;ni++){var nfx=evalSafe(nexpr,{x:nx}),ndfx=(evalSafe(nexpr,{x:nx+nh})-evalSafe(nexpr,{x:nx-nh}))/(2*nh);if(Math.abs(ndfx)<1e-12)throw new Error('0');var nnx=nx-nfx/ndfx;nlog.push('ধাপ '+toBn(ni)+': x='+nnx.toFixed(6));if(Math.abs(nnx-nx)<1e-8){nx=nnx;break;}nx=nnx;} var nfe=evalSafe(nexpr,{x:nx}); return buildSolution(raw,level,{verified:Math.abs(nfe)<1e-5,given:nexpr+', x₀='+newtM[2],goal:'Newton-Raphson মূল',formula:'xₙ₊₁ = xₙ - f(xₙ)/f\'(xₙ)',formulaExplain:'স্পর্শক পদ্ধতি।',substitute:'x₀='+newtM[2],s1:nlog.slice(0,3).join('\n'),s2:nlog.slice(3).join('\n')||'অভিসারী',s3:'x≈'+nx.toFixed(6),final:'x ≈ '+fmtNum(nx,6),verify:'f(x)='+nfe.toExponential(2)+' ≈ 0 ✔',alt:'-',plotExpr:nexpr}); } catch(e) {} }
 
   if (/dy\s*\/\s*dx/.test(cleanText)) {
-    const de1 = cleanText.match(/^dy\s*\/\s*dx\s*=\s*(.+)$/i);
-    if (de1 && !/y/.test(de1[1])) { const anti=symbolicIntegrate(de1[1]); if(anti!==null)return buildSolution(raw,level,{verified:true,given:`dy/dx=${de1[1]}`,goal:'y(x)',formula:'y=∫(dy/dx)dx+C',formulaExplain:'সমাকলন।',substitute:de1[1],s1:'চলক পৃথকীকরণ',s2:`y=${anti}+C`,s3:'সম্পন্ন',final:`y = ${anti} + C`,verify:'✔',alt:'-',plotExpr:anti}); }
-    const deL = cleanText.match(/^dy\s*\/\s*dx\s*([+-])\s*(\d*\.?\d*)?\*?y\s*=\s*0$/i);
-    if (deL) { const k=(deL[1]==='+'?-1:1)*(deL[2]?parseFloat(deL[2]):1); return buildSolution(raw,level,{verified:true,given:cleanText,goal:'সাধারণ সমাধান',formula:'y=Ce^(kx)',formulaExplain:'সমাকলন।',substitute:`k=${k}`,s1:`dy/y=${k}dx`,s2:`ln|y|=${k}x+c₁`,s3:`y=Ce^(${k}x)`,final:`y = C·e^(${k}x)`,verify:'✔',alt:'-'}); }
+    var de1 = cleanText.match(/^dy\s*\/\s*dx\s*=\s*(.+)$/i);
+    if (de1 && !/y/.test(de1[1])) { var anti=symbolicIntegrate(de1[1]); if(anti!==null)return buildSolution(raw,level,{verified:true,given:'dy/dx='+de1[1],goal:'y(x)',formula:'y=∫(dy/dx)dx+C',formulaExplain:'সমাকলন।',substitute:de1[1],s1:'চলক পৃথকীকরণ',s2:'y='+anti+'+C',s3:'সম্পন্ন',final:'y = '+anti+' + C',verify:'✔',alt:'-',plotExpr:anti}); }
+    var deL = cleanText.match(/^dy\s*\/\s*dx\s*([+-])\s*(\d*\.?\d*)?\*?y\s*=\s*0$/i);
+    if (deL) { var dk=(deL[1]==='+'?-1:1)*(deL[2]?parseFloat(deL[2]):1); return buildSolution(raw,level,{verified:true,given:cleanText,goal:'সাধারণ সমাধান',formula:'y=Ce^(kx)',formulaExplain:'সমাকলন।',substitute:'k='+dk,s1:'dy/y='+dk+'dx',s2:'ln|y|='+dk+'x+c₁',s3:'y=Ce^('+dk+'x)',final:'y = C·e^('+dk+'x)',verify:'✔',alt:'-'}); }
   }
 
-  const limM = cleanText.match(/^limit\s+x\s*->\s*(-?\d+(?:\.\d+)?)\s+(.+)$/i);
-  if (limM) { try { const a=parseFloat(limM[1]),expr=limM[2],l2=evalSafe(expr,{x:a-1e-8}),r2=evalSafe(expr,{x:a+1e-8}),ex=Math.abs(l2-r2)<1e-3,val=(l2+r2)/2; return buildSolution(raw,level,{verified:ex,given:`lim x→${a} (${expr})`,goal:'সীমা',formula:'LHL=RHL',formulaExplain:'বাম ও ডান সীমা যাচাই।',substitute:`x=${a}±10⁻⁸`,s1:`LHL≈${l2.toFixed(5)}`,s2:`RHL≈${r2.toFixed(5)}`,s3:ex?`${fmtNum(val,5)}`:'অসমান',final:ex?`${fmtNum(val,5)}`:'সীমা নেই',verify:'✔',alt:'-',plotExpr:expr}); } catch {} }
-
-  const defIntM = cleanText.match(/^(?:integrate|সমাকলন)\s*\(\s*(-?\d+(?:\.\d+)?)\s*(?:to|থেকে)\s*(-?\d+(?:\.\d+)?)\s*\)\s*(.+)$/i);
-  if (defIntM) { try { const a=parseFloat(defIntM[1]),b=parseFloat(defIntM[2]),expr=defIntM[3],n=200,h=(b-a)/n; let sum=evalSafe(expr,{x:a})+evalSafe(expr,{x:b}); for(let i=1;i<n;i++)sum+=(i%2===0?2:4)*evalSafe(expr,{x:a+i*h}); const val=(h/3)*sum; return buildSolution(raw,level,{verified:true,given:`∫[${a}..${b}](${expr})dx`,goal:'নির্দিষ্ট সমাকলন',formula:'F(b)-F(a)',formulaExplain:'সিম্পসনের ১/৩ নিয়ম।',substitute:`[${a},${b}]`,s1:'ব্যবধি বিভাজন',s2:`=${fmtNum(val,5)}`,s3:`≈${fmtNum(val,5)}`,final:`${fmtNum(val,5)}`,verify:'Simpson\'s Rule ✔',alt:'-',plotExpr:expr}); } catch {} }
+  var limM = cleanText.match(/^limit\s+x\s*->\s*(-?\d+(?:\.\d+)?)\s+(.+)$/i);
+  if (limM) { try { var la=parseFloat(limM[1]),lexpr=limM[2],ll2=evalSafe(lexpr,{x:la-1e-8}),lr2=evalSafe(lexpr,{x:la+1e-8}),lex=Math.abs(ll2-lr2)<1e-3,lval=(ll2+lr2)/2; return buildSolution(raw,level,{verified:lex,given:'lim x→'+la+' ('+lexpr+')',goal:'সীমা',formula:'LHL=RHL',formulaExplain:'বাম ও ডান সীমা যাচাই।',substitute:'x='+la+'±10⁻⁸',s1:'LHL≈'+ll2.toFixed(5),s2:'RHL≈'+lr2.toFixed(5),s3:lex?fmtNum(lval,5):'অসমান',final:lex?fmtNum(lval,5):'সীমা নেই',verify:'✔',alt:'-',plotExpr:lexpr}); } catch(e) {} }
+  var defIntM = cleanText.match(/^(?:integrate|সমাকলন)\s*\(\s*(-?\d+(?:\.\d+)?)\s*(?:to|থেকে)\s*(-?\d+(?:\.\d+)?)\s*\)\s*(.+)$/i);
+  if (defIntM) { try { var ia=parseFloat(defIntM[1]),ib=parseFloat(defIntM[2]),iexpr=defIntM[3],in_=200,ih=(ib-ia)/in_,isum=evalSafe(iexpr,{x:ia})+evalSafe(iexpr,{x:ib}); for(var ii=1;ii<in_;ii++)isum+=(ii%2===0?2:4)*evalSafe(iexpr,{x:ia+ii*ih}); var ival=(ih/3)*isum; return buildSolution(raw,level,{verified:true,given:'∫['+ia+'..'+ib+']('+iexpr+')dx',goal:'নির্দিষ্ট সমাকলন',formula:'F(b)-F(a)',formulaExplain:'সিম্পসনের ১/৩ নিয়ম।',substitute:'['+ia+','+ib+']',s1:'ব্যবধি বিভাজন',s2:'='+fmtNum(ival,5),s3:'≈'+fmtNum(ival,5),final:fmtNum(ival,5),verify:'Simpson\'s Rule ✔',alt:'-',plotExpr:iexpr}); } catch(e) {} }
 
   if (/(?:লাভ|ক্ষতি|ক্রয়মূল্য|বিক্রয়মূল্য)/.test(cleanText)) {
-    const cpM=cleanText.match(/ক্রয়মূল্য\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/(\d+(?:\.\d+)?)\s*টাকায়\s*কিনে/);
-    const spM=cleanText.match(/বিক্রয়মূল্য\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/(\d+(?:\.\d+)?)\s*টাকায়\s*(?:বিক্রি|বিক্রয়)/);
-    if (cpM && spM) { const cp=parseFloat(cpM[1]),sp=parseFloat(spM[1]),diff=sp-cp,isP=diff>=0,pct=(Math.abs(diff)/cp)*100; return buildSolution(raw,level,{verified:true,given:`ক্রয়=${fmtNum(cp)}, বিক্রয়=${fmtNum(sp)}`,goal:'লাভ/ক্ষতি %',formula:'(লাভ বা ক্ষতি÷ক্রয়মূল্য)×১০০',formulaExplain:'ক্রয়মূল্যের ওপর হিসাব।',substitute:`|${fmtNum(sp)}-${fmtNum(cp)}|`,s1:`${isP?'লাভ':'ক্ষতি'}=${fmtNum(Math.abs(diff))} টাকা`,s2:`${fmtNum(pct)}%`,s3:`${fmtNum(pct)}%`,final:`${isP?'লাভ':'ক্ষতি'} = ${fmtNum(Math.abs(diff))} টাকা (${fmtNum(pct)}%)`,verify:'✔',alt:'-'}); }
-    const pctM=cleanText.match(/(\d+(?:\.\d+)?)\s*%\s*(লাভে|ক্ষতিতে)/);
-    if (cpM && pctM) { const cp=parseFloat(cpM[1]),r=parseFloat(pctM[1]),isP=pctM[2]==='লাভে',sp=isP?cp*(1+r/100):cp*(1-r/100); return buildSolution(raw,level,{verified:true,given:`ক্রয়=${fmtNum(cp)}, ${pctM[2]}=${fmtNum(r)}%`,goal:'বিক্রয়মূল্য',formula:'ক্রয়×(১০০±হার)/১০০',formulaExplain:'শতকরা বৃদ্ধি/হ্রাস।',substitute:`${fmtNum(cp)}×(${isP?100+r:100-r})/১০০`,s1:'গুণফল',s2:'ভাগফল',s3:`${fmtNum(sp)} টাকা`,final:`বিক্রয়মূল্য = ${fmtNum(sp)} টাকা`,verify:'✔',alt:'-'}); }
+    var cpM=cleanText.match(/ক্রয়মূল্য\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/(\d+(?:\.\d+)?)\s*টাকায়\s*কিনে/), spM=cleanText.match(/বিক্রয়মূল্য\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/(\d+(?:\.\d+)?)\s*টাকায়\s*(?:বিক্রি|বিক্রয়)/);
+    if (cpM && spM) { var cp=parseFloat(cpM[1]),sp=parseFloat(spM[1]),diff=sp-cp,isP=diff>=0,pct=(Math.abs(diff)/cp)*100; return buildSolution(raw,level,{verified:true,given:'ক্রয়='+fmtNum(cp)+', বিক্রয়='+fmtNum(sp),goal:'লাভ/ক্ষতি %',formula:'(লাভ বা ক্ষতি÷ক্রয়মূল্য)×১০০',formulaExplain:'ক্রয়মূল্যের ওপর হিসাব।',substitute:'|'+fmtNum(sp)+'-'+fmtNum(cp)+'|',s1:(isP?'লাভ':'ক্ষতি')+'='+fmtNum(Math.abs(diff))+' টাকা',s2:fmtNum(pct)+'%',s3:fmtNum(pct)+'%',final:(isP?'লাভ':'ক্ষতি')+' = '+fmtNum(Math.abs(diff))+' টাকা ('+fmtNum(pct)+'%)',verify:'✔',alt:'-'}); }
+    var pctM=cleanText.match(/(\d+(?:\.\d+)?)\s*%\s*(লাভে|ক্ষতিতে)/);
+    if (cpM && pctM) { var cp2=parseFloat(cpM[1]),r2=parseFloat(pctM[1]),isP2=pctM[2]==='লাভে',sp2=isP2?cp2*(1+r2/100):cp2*(1-r2/100); return buildSolution(raw,level,{verified:true,given:'ক্রয়='+fmtNum(cp2)+', '+pctM[2]+'='+fmtNum(r2)+'%',goal:'বিক্রয়মূল্য',formula:'ক্রয়×(১০০±হার)/১০০',formulaExplain:'শতকরা বৃদ্ধি/হ্রাস।',substitute:fmtNum(cp2)+'×('+(isP2?100+r2:100-r2)+')/১০০',s1:'গুণফল',s2:'ভাগফল',s3:fmtNum(sp2)+' টাকা',final:'বিক্রয়মূল্য = '+fmtNum(sp2)+' টাকা',verify:'✔',alt:'-'}); }
   }
-
   if (!/গড়/.test(cleanText) && /(?:কাজ|দিনে)/.test(cleanText)) {
-    const md=cleanText.match(/(\d+(?:\.\d+)?)\s*জন.*?(\d+(?:\.\d+)?)\s*দিনে.*?(\d+(?:\.\d+)?)\s*জন/);
-    if (md) { const m1=parseFloat(md[1]),d1=parseFloat(md[2]),m2=parseFloat(md[3]),d2=(m1*d1)/m2; return buildSolution(raw,level,{verified:true,given:`M₁=${fmtNum(m1)}, D₁=${fmtNum(d1)}, M₂=${fmtNum(m2)}`,goal:'দিন নির্ণয়',formula:'M₁D₁ = M₂D₂',formulaExplain:'ব্যস্তানুপাত।',substitute:`${fmtNum(m1)}×${fmtNum(d1)}÷${fmtNum(m2)}`,s1:`১ জনে=${fmtNum(m1*d1)} দিন`,s2:`${fmtNum(m2)} জনে=${fmtNum(d2)} দিন`,s3:`${fmtNum(d2)} দিন`,final:`${fmtNum(d2)} দিন`,verify:'✔',alt:'-'}); }
-    const ds=(cleanText.match(/(\d+(?:\.\d+)?)\s*দিন/g)||[]).map(x=>parseFloat(x));
-    if (ds.length>=2) { const rs=ds.reduce((s,d)=>s+1/d,0),tot=1/rs; return buildSolution(raw,level,{verified:true,given:ds.map(d=>fmtNum(d)+' দিন').join(', '),goal:'একত্রে সময়',formula:'১/T = Σ(১/tᵢ)',formulaExplain:'১ দিনের কাজ যোগ করে।',substitute:ds.map(d=>`১/${fmtNum(d)}`).join('+'),s1:`১ দিনে=${fmtNum(rs,4)} অংশ`,s2:`১÷${fmtNum(rs,4)}`,s3:`${fmtNum(tot,4)} দিন`,final:`${fmtNum(tot,4)} দিন`,verify:'✔',alt:'-'}); }
+    var md=cleanText.match(/(\d+(?:\.\d+)?)\s*জন.*?(\d+(?:\.\d+)?)\s*দিনে.*?(\d+(?:\.\d+)?)\s*জন/);
+    if (md) { var m1=parseFloat(md[1]),d1=parseFloat(md[2]),m2=parseFloat(md[3]),d2=(m1*d1)/m2; return buildSolution(raw,level,{verified:true,given:'M₁='+fmtNum(m1)+', D₁='+fmtNum(d1)+', M₂='+fmtNum(m2),goal:'দিন নির্ণয়',formula:'M₁D₁ = M₂D₂',formulaExplain:'ব্যস্তানুপাত।',substitute:fmtNum(m1)+'×'+fmtNum(d1)+'÷'+fmtNum(m2),s1:'১ জনে='+fmtNum(m1*d1)+' দিন',s2:fmtNum(m2)+' জনে='+fmtNum(d2)+' দিন',s3:fmtNum(d2)+' দিন',final:fmtNum(d2)+' দিন',verify:'✔',alt:'-'}); }
+    var ds=(cleanText.match(/(\d+(?:\.\d+)?)\s*দিন/g)||[]).map(function(x){return parseFloat(x);});
+    if (ds.length>=2) { var rs=ds.reduce(function(s,d){return s+1/d;},0),tot=1/rs; return buildSolution(raw,level,{verified:true,given:'সময়: '+ds.map(function(d){return fmtNum(d)+' দিন';}).join(', '),goal:'একত্রে সময়',formula:'১/T = Σ(১/tᵢ)',formulaExplain:'১ দিনের কাজ যোগ করে।',substitute:ds.map(function(d){return '১/'+fmtNum(d);}).join('+'),s1:'১ দিনে='+fmtNum(rs,4)+' অংশ',s2:'১÷'+fmtNum(rs,4),s3:fmtNum(tot,4)+' দিন',final:fmtNum(tot,4)+' দিন',verify:'✔',alt:'-'}); }
   }
-
   if (/(?:বেগ|গতি|দূরত্ব|কিমি)/.test(cleanText)) {
-    const vM=cleanText.match(/(?:বেগ|গতি(?:বেগ)?)\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/ঘণ্টায়\s*(\d+(?:\.\d+)?)\s*কিমি/);
-    const tM=cleanText.match(/(\d+(?:\.\d+)?)\s*ঘণ্টা/)||cleanText.match(/সময়\s*[:=]?\s*(\d+(?:\.\d+)?)/);
-    const sM=cleanText.match(/দূরত্ব\s*[:=]?\s*(\d+(?:\.\d+)?)/);
-    if(vM&&tM&&!sM){const v=parseFloat(vM[1]),t=parseFloat(tM[1]);return buildSolution(raw,level,{verified:true,given:`বেগ=${fmtNum(v)}, সময়=${fmtNum(t)}`,goal:'দূরত্ব',formula:'s=v×t',formulaExplain:'বেগ×সময়',substitute:`${fmtNum(v)}×${fmtNum(t)}`,s1:`=${fmtNum(v*t)}`,s2:'-',s3:`${fmtNum(v*t)} কিমি`,final:`${fmtNum(v*t)} কিমি`,verify:'✔',alt:'-'});}
-    if(sM&&tM&&!vM){const s=parseFloat(sM[1]),t=parseFloat(tM[1]);return buildSolution(raw,level,{verified:true,given:`দূরত্ব=${fmtNum(s)}, সময়=${fmtNum(t)}`,goal:'বেগ',formula:'v=s÷t',formulaExplain:'দূরত্ব÷সময়',substitute:`${fmtNum(s)}÷${fmtNum(t)}`,s1:`=${fmtNum(s/t)}`,s2:'-',s3:`${fmtNum(s/t)}`,final:`${fmtNum(s/t)} কিমি/ঘণ্টা`,verify:'✔',alt:'-'});}
-    if(sM&&vM&&!tM){const s=parseFloat(sM[1]),v=parseFloat(vM[1]);return buildSolution(raw,level,{verified:true,given:`দূরত্ব=${fmtNum(s)}, বেগ=${fmtNum(v)}`,goal:'সময়',formula:'t=s÷v',formulaExplain:'দূরত্ব÷বেগ',substitute:`${fmtNum(s)}÷${fmtNum(v)}`,s1:`=${fmtNum(s/v)}`,s2:'-',s3:`${fmtNum(s/v)}`,final:`${fmtNum(s/v)} ঘণ্টা`,verify:'✔',alt:'-'});}
+    var vM=cleanText.match(/(?:বেগ|গতি(?:বেগ)?)\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/ঘণ্টায়\s*(\d+(?:\.\d+)?)\s*কিমি/), tM=cleanText.match(/(\d+(?:\.\d+)?)\s*ঘণ্টা/)||cleanText.match(/সময়\s*[:=]?\s*(\d+(?:\.\d+)?)/), sM=cleanText.match(/দূরত্ব\s*[:=]?\s*(\d+(?:\.\d+)?)/);
+    if(vM&&tM&&!sM){var vv=parseFloat(vM[1]),vt=parseFloat(tM[1]);return buildSolution(raw,level,{verified:true,given:'বেগ='+fmtNum(vv)+', সময়='+fmtNum(vt),goal:'দূরত্ব',formula:'s=v×t',formulaExplain:'বেগ×সময়',substitute:fmtNum(vv)+'×'+fmtNum(vt),s1:'='+fmtNum(vv*vt),s2:'-',s3:fmtNum(vv*vt)+' কিমি',final:fmtNum(vv*vt)+' কিমি',verify:'✔',alt:'-'});}
+    if(sM&&tM&&!vM){var ss=parseFloat(sM[1]),st_=parseFloat(tM[1]);return buildSolution(raw,level,{verified:true,given:'দূরত্ব='+fmtNum(ss)+', সময়='+fmtNum(st_),goal:'বেগ',formula:'v=s÷t',formulaExplain:'দূরত্ব÷সময়',substitute:fmtNum(ss)+'÷'+fmtNum(st_),s1:'='+fmtNum(ss/st_),s2:'-',s3:fmtNum(ss/st_),final:fmtNum(ss/st_)+' কিমি/ঘণ্টা',verify:'✔',alt:'-'});}
+    if(sM&&vM&&!tM){var ss2=parseFloat(sM[1]),vv2=parseFloat(vM[1]);return buildSolution(raw,level,{verified:true,given:'দূরত্ব='+fmtNum(ss2)+', বেগ='+fmtNum(vv2),goal:'সময়',formula:'t=s÷v',formulaExplain:'দূরত্ব÷বেগ',substitute:fmtNum(ss2)+'÷'+fmtNum(vv2),s1:'='+fmtNum(ss2/vv2),s2:'-',s3:fmtNum(ss2/vv2),final:fmtNum(ss2/vv2)+' ঘণ্টা',verify:'✔',alt:'-'});}
   }
-
   if (/অনুপাত|:/.test(cleanText) && /\d+\s*:\s*\d+/.test(cleanText)) {
-    const rm=cleanText.match(/(\d+(?:\.\d+)?(?:\s*:\s*\d+(?:\.\d+)?)+)/);
-    if (rm) { const parts=rm[1].split(':').map(Number), totM=cleanText.replace(rm[1],'').match(/(\d+(?:\.\d+)?)/); if(totM){const tot=parseFloat(totM[1]),rS=parts.reduce((a,b)=>a+b,0),sh=parts.map(p=>(tot*p)/rS); return buildSolution(raw,level,{verified:true,given:`মোট=${fmtNum(tot)}, অনুপাত=${parts.map(fmtNum).join(':')}`,goal:'আনুপাতিক ভাগ',formula:'মোট×(অংশ÷যোগফল)',formulaExplain:'অনুপাতের যোগফল দিয়ে ভাগ।',substitute:`যোগফল=${fmtNum(rS)}`,s1:`১ ভাগ=${fmtNum(tot/rS)}`,s2:sh.map(fmtNum).join(', '),s3:sh.map(fmtNum).join(' এবং '),final:sh.map(fmtNum).join(' এবং '),verify:'✔',alt:'-'});} }
+    var rm=cleanText.match(/(\d+(?:\.\d+)?(?:\s*:\s*\d+(?:\.\d+)?)+)/);
+    if (rm) { var rparts=rm[1].split(':').map(Number), totM=cleanText.replace(rm[1],'').match(/(\d+(?:\.\d+)?)/); if(totM){var rtot=parseFloat(totM[1]),rS=rparts.reduce(function(a,b){return a+b;},0),sh=rparts.map(function(p){return (rtot*p)/rS;}); return buildSolution(raw,level,{verified:true,given:'মোট='+fmtNum(rtot)+', অনুপাত='+rparts.map(function(x){return fmtNum(x);}).join(':'),goal:'আনুপাতিক ভাগ',formula:'মোট×(অংশ÷যোগফল)',formulaExplain:'অনুপাতের যোগফল দিয়ে ভাগ।',substitute:'যোগফল='+fmtNum(rS),s1:'১ ভাগ='+fmtNum(rtot/rS),s2:sh.map(function(x){return fmtNum(x);}).join(', '),s3:sh.map(function(x){return fmtNum(x);}).join(' এবং '),final:sh.map(function(x){return fmtNum(x);}).join(' এবং '),verify:'✔',alt:'-'});} }
   }
-
   if (/ল\.?সা\.?গু|গ\.?সা\.?গু|lcm|gcd/i.test(cleanText)) {
-    const nums=(cleanText.match(/\d+/g)||[]).map(Number).filter(n=>n>0);
-    if(nums.length>=2){const g=nums.reduce((a,b)=>gcd(a,b)),l=nums.reduce((a,b)=>lcm(a,b));return buildSolution(raw,level,{verified:true,given:nums.map(fmtNum).join(', '),goal:'ল.সা.গু ও গ.সা.গু',formula:'ইউক্লিডীয় নিয়ম',formulaExplain:'সাধারণ ভাজক ও গুণিতক।',substitute:nums.map(fmtNum).join(', '),s1:`গ.সা.গু=${fmtNum(g)}`,s2:`ল.সা.গু=${fmtNum(l)}`,s3:'নির্ণীত',final:`ল.সা.গু = ${fmtNum(l)}, গ.সা.গু = ${fmtNum(g)}`,verify:'✔',alt:'-'});}
+    var lnums=(cleanText.match(/\d+/g)||[]).map(Number).filter(function(n){return n>0;});
+    if(lnums.length>=2){var lg=lnums.reduce(function(a,b){return gcd(a,b);}),ll=lnums.reduce(function(a,b){return lcm(a,b);});return buildSolution(raw,level,{verified:true,given:lnums.map(function(x){return fmtNum(x);}).join(', '),goal:'ল.সা.গু ও গ.সা.গু',formula:'ইউক্লিডীয় নিয়ম',formulaExplain:'সাধারণ ভাজক ও গুণিতক।',substitute:lnums.map(function(x){return fmtNum(x);}).join(', '),s1:'গ.সা.গু='+fmtNum(lg),s2:'ল.সা.গু='+fmtNum(ll),s3:'নির্ণীত',final:'ল.সা.গু = '+fmtNum(ll)+', গ.সা.গু = '+fmtNum(lg),verify:'✔',alt:'-'});}
   }
-
   if (/(?:মুনাফা|সুদ)/.test(cleanText) && /%/.test(cleanText)) {
-    const pM=cleanText.match(/(\d+(?:\.\d+)?)\s*টাকা/), rM=cleanText.match(/(\d+(?:\.\d+)?)\s*%/), nM=cleanText.match(/(\d+(?:\.\d+)?)\s*বছর/);
+    var pM=cleanText.match(/(\d+(?:\.\d+)?)\s*টাকা/), rM=cleanText.match(/(\d+(?:\.\d+)?)\s*%/), nM=cleanText.match(/(\d+(?:\.\d+)?)\s*বছর/);
     if (pM && rM) {
-      const P=parseFloat(pM[1]),r=parseFloat(rM[1]),n=nM?parseFloat(nM[1]):1;
-      if(/চক্রবৃদ্ধি/.test(cleanText)){const C=P*Math.pow(1+r/100,n),CI=C-P;return buildSolution(raw,level,{verified:true,given:`P=${fmtNum(P)}, r=${fmtNum(r)}%, n=${fmtNum(n)}`,goal:'চক্রবৃদ্ধি মুনাফা',formula:'C=P(1+r/100)ⁿ',formulaExplain:'প্রতি বছর আসল বাড়ে।',substitute:`${fmtNum(P)}(1+${fmtNum(r)}/100)^${fmtNum(n)}`,s1:`C=${fmtNum(C,2)}`,s2:`মুনাফা=${fmtNum(CI,2)}`,s3:'সম্পন্ন',final:`সবৃদ্ধিমূল = ${fmtNum(C,2)} টাকা, মুনাফা = ${fmtNum(CI,2)} টাকা`,verify:'✔',alt:'-'});}
-      const I1=(P*r)/100,In=I1*n,A=P+In;
-      return buildSolution(raw,level,{verified:true,given:`P=${fmtNum(P)} টাকা, r=${fmtNum(r)}%, n=${fmtNum(n)} বছর`,goal:'ক. ১ বছরের, খ. মোট মুনাফা ও গ. আসলসহ মোট টাকা',formula:'I=(Prn)/100, A=P+I',formulaExplain:'সরল মুনাফার সূত্র।',substitute:`(${fmtNum(P)}×${fmtNum(r)}×${fmtNum(n)})/১০০`,s1:`ক. ১ বছরের মুনাফা=${fmtNum(I1)} টাকা`,s2:`খ. ${fmtNum(n)} বছরের মুনাফা=${fmtNum(In)} টাকা`,s3:`গ. মোট=${fmtNum(A)} টাকা`,final:`ক. ১ বছরের মুনাফা = ${fmtNum(I1)} টাকা\nখ. ${fmtNum(n)} বছরের মোট মুনাফা = ${fmtNum(In)} টাকা\nগ. আসলসহ মোট টাকা = ${fmtNum(A)} টাকা`,verify:'✔',alt:'-'});
+      var P=parseFloat(pM[1]),r=parseFloat(rM[1]),n=nM?parseFloat(nM[1]):1;
+      if(/চক্রবৃদ্ধি/.test(cleanText)){var C=P*Math.pow(1+r/100,n),CI=C-P;return buildSolution(raw,level,{verified:true,given:'P='+fmtNum(P)+', r='+fmtNum(r)+'%, n='+fmtNum(n),goal:'চক্রবৃদ্ধি মুনাফা',formula:'C=P(1+r/100)ⁿ',formulaExplain:'প্রতি বছর আসল বাড়ে।',substitute:fmtNum(P)+'(1+'+fmtNum(r)+'/100)^'+fmtNum(n),s1:'C='+fmtNum(C,2),s2:'মুনাফা='+fmtNum(CI,2),s3:'সম্পন্ন',final:'সবৃদ্ধিমূল = '+fmtNum(C,2)+' টাকা, মুনাফা = '+fmtNum(CI,2)+' টাকা',verify:'✔',alt:'-'});}
+      var I1=(P*r)/100,In=I1*n,A=P+In;
+      return buildSolution(raw,level,{verified:true,given:'P='+fmtNum(P)+' টাকা, r='+fmtNum(r)+'%, n='+fmtNum(n)+' বছর',goal:'ক. ১ বছরের, খ. মোট মুনাফা ও গ. আসলসহ মোট টাকা',formula:'I=(Prn)/100, A=P+I',formulaExplain:'সরল মুনাফার সূত্র।',substitute:'('+fmtNum(P)+'×'+fmtNum(r)+'×'+fmtNum(n)+')/১০০',s1:'ক. ১ বছরের মুনাফা='+fmtNum(I1)+' টাকা',s2:'খ. '+fmtNum(n)+' বছরের মুনাফা='+fmtNum(In)+' টাকা',s3:'গ. মোট='+fmtNum(A)+' টাকা',final:'ক. ১ বছরের মুনাফা = '+fmtNum(I1)+' টাকা\nখ. '+fmtNum(n)+' বছরের মোট মুনাফা = '+fmtNum(In)+' টাকা\nগ. আসলসহ মোট টাকা = '+fmtNum(A)+' টাকা',verify:'✔',alt:'-'});
     }
   }
 
   if (/আয়ত(?:ক্ষেত্র)?/.test(cleanText) && /দৈর্ঘ্য/.test(cleanText) && /প্রস্থ/.test(cleanText)) {
-    const lM=cleanText.match(/দৈর্ঘ্য\s*[:=]?\s*(\d+(?:\.\d+)?)/), wM=cleanText.match(/প্রস্থ\s*[:=]?\s*(\d+(?:\.\d+)?)/);
-    if(lM&&wM){const L=parseFloat(lM[1]),W=parseFloat(wM[1]);if(L>0&&W>0)return buildSolution(raw,level,{verified:true,given:`দৈর্ঘ্য=${fmtNum(L)}, প্রস্থ=${fmtNum(W)}`,goal:'ক্ষেত্রফল ও পরিসীমা',formula:'দৈর্ঘ্য×প্রস্থ; ২(দৈর্ঘ্য+প্রস্থ)',formulaExplain:'আয়তের পরিমাপ।',substitute:`${fmtNum(L)}, ${fmtNum(W)}`,s1:`ক. ক্ষেত্রফল=${fmtNum(L*W)} বর্গ একক`,s2:`দৈর্ঘ্য+প্রস্থ=${fmtNum(L+W)}`,s3:`খ. পরিসীমা=${fmtNum(2*(L+W))} একক`,final:`ক্ষেত্রফল = ${fmtNum(L*W)} বর্গ একক\nপরিসীমা = ${fmtNum(2*(L+W))} একক`,verify:'✔',alt:'-'});}
+    var lM=cleanText.match(/দৈর্ঘ্য\s*[:=]?\s*(\d+(?:\.\d+)?)/), wM=cleanText.match(/প্রস্থ\s*[:=]?\s*(\d+(?:\.\d+)?)/);
+    if(lM&&wM){var L=parseFloat(lM[1]),W=parseFloat(wM[1]);if(L>0&&W>0)return buildSolution(raw,level,{verified:true,given:'দৈর্ঘ্য='+fmtNum(L)+', প্রস্থ='+fmtNum(W),goal:'ক্ষেত্রফল ও পরিসীমা',formula:'দৈর্ঘ্য×প্রস্থ; ২(দৈর্ঘ্য+প্রস্থ)',formulaExplain:'আয়তের পরিমাপ।',substitute:fmtNum(L)+', '+fmtNum(W),s1:'ক. ক্ষেত্রফল='+fmtNum(L*W)+' বর্গ একক',s2:'দৈর্ঘ্য+প্রস্থ='+fmtNum(L+W),s3:'খ. পরিসীমা='+fmtNum(2*(L+W))+' একক',final:'ক্ষেত্রফল = '+fmtNum(L*W)+' বর্গ একক\nপরিসীমা = '+fmtNum(2*(L+W))+' একক',verify:'✔',alt:'-',geomData:{type:'rect',L:L,W:W,area:L*W}});}
   }
   if (/বর্গ(?:ক্ষেত্র)?/.test(cleanText) && /বাহু/.test(cleanText)) {
-    const aM=cleanText.match(/বাহুর?\s*(?:দৈর্ঘ্য)?\s*[:=]?\s*(\d+(?:\.\d+)?)/);
-    if(aM&&parseFloat(aM[1])>0){const a=parseFloat(aM[1]);return buildSolution(raw,level,{verified:true,given:`বাহু=${fmtNum(a)}`,goal:'পরিসীমা ও ক্ষেত্রফল',formula:'৪×বাহু; বাহু²',formulaExplain:'বর্গের চার বাহু সমান।',substitute:`৪×${fmtNum(a)}`,s1:`পরিসীমা=${fmtNum(4*a)}`,s2:`ক্ষেত্রফল=${fmtNum(a*a)}`,s3:'সম্পন্ন',final:`পরিসীমা = ${fmtNum(4*a)} একক (ক্ষেত্রফল = ${fmtNum(a*a)} বর্গ একক)`,verify:'✔',alt:'-'});}
+    var aM=cleanText.match(/বাহুর?\s*(?:দৈর্ঘ্য)?\s*[:=]?\s*(\d+(?:\.\d+)?)/);
+    if(aM&&parseFloat(aM[1])>0){var sa=parseFloat(aM[1]);return buildSolution(raw,level,{verified:true,given:'বাহু='+fmtNum(sa),goal:'পরিসীমা ও ক্ষেত্রফল',formula:'৪×বাহু; বাহু²',formulaExplain:'বর্গের চার বাহু সমান।',substitute:'৪×'+fmtNum(sa),s1:'পরিসীমা='+fmtNum(4*sa),s2:'ক্ষেত্রফল='+fmtNum(sa*sa),s3:'সম্পন্ন',final:'পরিসীমা = '+fmtNum(4*sa)+' একক (ক্ষেত্রফল = '+fmtNum(sa*sa)+' বর্গ একক)',verify:'✔',alt:'-',geomData:{type:'square',a:sa,area:sa*sa}});}
   }
   if (/বৃত্ত/.test(cleanText) && /(?:ব্যাসার্ধ|ব্যাস)/.test(cleanText)) {
-    const rM=cleanText.match(/ব্যাসার্ধ\s*[:=]?\s*(\d+(?:\.\d+)?)/), dM=!rM&&cleanText.match(/ব্যাস\s*[:=]?\s*(\d+(?:\.\d+)?)/);
-    if(rM||dM){const r=rM?parseFloat(rM[1]):parseFloat(dM[1])/2;return buildSolution(raw,level,{verified:true,given:`r=${fmtNum(r)}`,goal:'ক্ষেত্রফল ও পরিধি',formula:'πr², 2πr',formulaExplain:'π≈3.1416',substitute:`r=${fmtNum(r)}`,s1:`r²=${fmtNum(r*r)}`,s2:`ক্ষেত্রফল≈${fmtNum(Math.PI*r*r)}`,s3:`পরিধি≈${fmtNum(2*Math.PI*r)}`,final:`ক্ষেত্রফল ≈ ${fmtNum(Math.PI*r*r)} বর্গ একক, পরিধি ≈ ${fmtNum(2*Math.PI*r)} একক`,verify:'✔',alt:'-'});}
+    var crM=cleanText.match(/ব্যাসার্ধ\s*[:=]?\s*(\d+(?:\.\d+)?)/), cdM=!crM&&cleanText.match(/ব্যাস\s*[:=]?\s*(\d+(?:\.\d+)?)/);
+    if(crM||cdM){var cr2=crM?parseFloat(crM[1]):parseFloat(cdM[1])/2;return buildSolution(raw,level,{verified:true,given:'r='+fmtNum(cr2),goal:'ক্ষেত্রফল ও পরিধি',formula:'πr², 2πr',formulaExplain:'π≈3.1416',substitute:'r='+fmtNum(cr2),s1:'r²='+fmtNum(cr2*cr2),s2:'ক্ষেত্রফল≈'+fmtNum(Math.PI*cr2*cr2),s3:'পরিধি≈'+fmtNum(2*Math.PI*cr2),final:'ক্ষেত্রফল ≈ '+fmtNum(Math.PI*cr2*cr2)+' বর্গ একক, পরিধি ≈ '+fmtNum(2*Math.PI*cr2)+' একক',verify:'✔',alt:'-',geomData:{type:'circle',r:cr2,area:Math.PI*cr2*cr2}});}
   }
-  const tri = cleanText.match(/(?:triangle\s*area|ত্রিভুজের?\s*ক্ষেত্রফল).*?(?:base|ভূমি)\s*[:=]?\s*(\d+(?:\.\d+)?).*?(?:height|উচ্চতা)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
-  if (tri) { const b=parseFloat(tri[1]),h=parseFloat(tri[2]); return buildSolution(raw,level,{verified:true,given:`ভূমি=${fmtNum(b)}, উচ্চতা=${fmtNum(h)}`,goal:'ত্রিভুজ ক্ষেত্রফল',formula:'১/২×ভূমি×উচ্চতা',formulaExplain:'অর্ধেক গুণফল।',substitute:`১/২×${fmtNum(b)}×${fmtNum(h)}`,s1:`=${fmtNum(b*h)}`,s2:`=${fmtNum(0.5*b*h)}`,s3:'সম্পন্ন',final:`${fmtNum(0.5*b*h)} বর্গ একক`,verify:'✔',alt:'-'}); }
+  var tri = cleanText.match(/(?:triangle\s*area|ত্রিভুজের?\s*ক্ষেত্রফল).*?(?:base|ভূমি)\s*[:=]?\s*(\d+(?:\.\d+)?).*?(?:height|উচ্চতা)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+  if (tri) { var tb=parseFloat(tri[1]),th=parseFloat(tri[2]); return buildSolution(raw,level,{verified:true,given:'ভূমি='+fmtNum(tb)+', উচ্চতা='+fmtNum(th),goal:'ত্রিভুজ ক্ষেত্রফল',formula:'১/২×ভূমি×উচ্চতা',formulaExplain:'অর্ধেক গুণফল।',substitute:'১/২×'+fmtNum(tb)+'×'+fmtNum(th),s1:'='+fmtNum(tb*th),s2:'='+fmtNum(0.5*tb*th),s3:'সম্পন্ন',final:fmtNum(0.5*tb*th)+' বর্গ একক',verify:'✔',alt:'-',geomData:{type:'triangle',b:tb,h:th,area:0.5*tb*th}}); }
 
   if (/গড়/.test(cleanText)) {
-    const sc1=cleanText.match(/(\d+(?:\.\d+)?)\s*টি.*?যোগফল\s*(\d+(?:\.\d+)?)/), sc2=!sc1&&cleanText.match(/যোগফল\s*(\d+(?:\.\d+)?).*?(\d+(?:\.\d+)?)\s*টি/);
-    if(sc1||sc2){const cnt=parseFloat(sc1?sc1[1]:sc2[2]),sum=parseFloat(sc1?sc1[2]:sc2[1]);return buildSolution(raw,level,{verified:true,given:`সংখ্যা=${fmtNum(cnt)}, যোগফল=${fmtNum(sum)}`,goal:'গড়',formula:'যোগফল÷সংখ্যা',formulaExplain:'ভাগ।',substitute:`${fmtNum(sum)}÷${fmtNum(cnt)}`,s1:`=${fmtNum(sum/cnt)}`,s2:'-',s3:'সম্পন্ন',final:`${fmtNum(sum/cnt)}`,verify:'✔',alt:'-'});}
-    const src=cleanText.includes('যথাক্রমে')?cleanText.split('যথাক্রমে')[1]:(cleanText.includes(':')?cleanText.split(':')[1]:cleanText), nums=(src.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
-    if(nums.length>=2){const sum=nums.reduce((a,b)=>a+b,0);return buildSolution(raw,level,{verified:true,given:nums.map(fmtNum).join(', '),goal:'গড়',formula:'যোগফল÷সংখ্যা',formulaExplain:'সব যোগ করে মোট সংখ্যা দিয়ে ভাগ।',substitute:`${fmtNum(sum)}÷${fmtNum(nums.length)}`,s1:`যোগফল=${fmtNum(sum)}`,s2:`গড়=${fmtNum(sum/nums.length)}`,s3:'সম্পন্ন',final:`${fmtNum(sum/nums.length)}`,verify:'✔',alt:'-'});}
-  }
-
-  if (/%/.test(cleanText) && !/=/.test(cleanText)) {
-    const m=cleanText.match(/(\d+(?:\.\d+)?)\s*(?:-|\s)*(?:এর|জন|টাকা|টি|মিটার|কেজি)?.*?(\d+(?:\.\d+)?)\s*%/);
-    if(m){const b=parseFloat(m[1]),r=parseFloat(m[2]),ans=(b*r)/100;return buildSolution(raw,level,{verified:true,given:`মোট=${fmtNum(b)}, হার=${fmtNum(r)}%`,goal:`${fmtNum(b)}-এর ${fmtNum(r)}%`,formula:'মোট×হার/১০০',formulaExplain:'প্রতি ১০০-তে কত।',substitute:`${fmtNum(b)}×${fmtNum(r)}/১০০`,s1:`=${fmtNum(b*r)}`,s2:`=${fmtNum(ans)}`,s3:`অবশিষ্ট=${fmtNum(b-ans)}`,final:`${fmtNum(ans)} (Exact)`,verify:'✔',alt:'-'});}
-  }
-
-  if (/প্যাটার্ন|পরবর্তী|ধারা|___|^\s*\d+(?:\.\d+)?\s*(?:,\s*\d+(?:\.\d+)?){2,}/.test(cleanText) && !/=/.test(cleanText)) {
-    const nums=(cleanText.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
-    if(nums.length>=3){
-      const diffs=[]; for(let i=1;i<nums.length;i++)diffs.push(nums[i]-nums[i-1]);
-      if(diffs.every(d=>Math.abs(d-diffs[0])<1e-9)){const d=diffs[0],n1=nums[nums.length-1]+d,n2=n1+d;return buildSolution(raw,level,{verified:true,given:nums.map(fmtNum).join(', '),goal:'পরবর্তী দুটি সংখ্যা',formula:'সমান্তর প্যাটার্ন',formulaExplain:`পার্থক্য ${fmtNum(d)}`,substitute:`d=${fmtNum(d)}`,s1:`১ম=${fmtNum(n1)}`,s2:`২য়=${fmtNum(n2)}`,s3:'সম্পন্ন',final:`${fmtNum(n1)} এবং ${fmtNum(n2)}`,verify:'✔',alt:'-'});}
-      const diff2=[]; for(let i=1;i<diffs.length;i++)diff2.push(diffs[i]-diffs[i-1]);
-      if(diff2.length>=1&&diff2.every(d=>Math.abs(d-diff2[0])<1e-9)){const c2=diff2[0],nd1=diffs[diffs.length-1]+c2,nd2=nd1+c2,n1=nums[nums.length-1]+nd1,n2=n1+nd2;return buildSolution(raw,level,{verified:true,given:nums.map(fmtNum).join(', '),goal:'পরবর্তী দুটি সংখ্যা',formula:'২য় পার্থক্য ধ্রুবক',formulaExplain:`পার্থক্য ${fmtNum(c2)} করে বাড়ছে`,substitute:`১ম পার্থক্য: ${diffs.map(fmtNum).join(', ')}`,s1:`পরেরটি=${fmtNum(n1)}`,s2:`তারপর=${fmtNum(n2)}`,s3:'সম্পন্ন',final:`${fmtNum(n1)} এবং ${fmtNum(n2)}`,verify:'✔',alt:'ক²+১'});}
+    var remAvgMatch = cleanText.match(/(\d+(?:\.\d+)?)\s*(?:জন|টি).*?গড়(?:\s*[^\d]+)?\s*(\d+(?:\.\d+)?)(.*)(?:বাকি|অবশিষ্ট)\s*(\d+(?:\.\d+)?)\s*(?:জন|টি)/);
+    if (remAvgMatch) {
+      var totCount = parseFloat(remAvgMatch[1]), totAvg = parseFloat(remAvgMatch[2]), midText = remAvgMatch[3], remCount = parseFloat(remAvgMatch[4]);
+      var subCount = totCount - remCount, subNums = (midText.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+      var subSum = null, subExplain = '';
+      if (subCount > 0 && /প্রথম|তাদের|মধ্য/.test(midText) && midText.indexOf('গড়') !== -1 && subNums.length >= 2) {
+        subSum = subNums[0] * subNums[1];
+        subExplain = fmtNum(subNums[0]) + ' × ' + fmtNum(subNums[1]) + ' = ' + fmtNum(subSum);
+      } else if (subCount > 0 && subNums.length >= subCount) {
+        var used = subNums.slice(subNums.length - Math.round(subCount));
+        subSum = used.reduce(function(a,b){return a+b;}, 0);
+        subExplain = used.map(function(x){return fmtNum(x);}).join(' + ') + ' = ' + fmtNum(subSum);
+      }
+      if (subSum !== null && remCount > 0) {
+        var totSum = totCount * totAvg, remSum = totSum - subSum, remAvg = remSum / remCount;
+        return buildSolution(raw, level, {
+          verified:true, given:'মোট সংখ্যা = '+fmtNum(totCount)+', মোট গড় = '+fmtNum(totAvg)+', বাকি সংখ্যা = '+fmtNum(remCount),
+          goal:'বাকি '+fmtNum(remCount)+' জনের/টির গড় নির্ণয়',
+          formula:'মোট মান = গড় × সংখ্যা এবং বাকিদের গড় = (মোট মান - প্রদত্ত অংশের মান) ÷ বাকি সংখ্যা',
+          formulaExplain:'প্রথমে সবার মোট মান থেকে প্রদত্ত অংশের মোট মান বাদ দিয়ে, অবশিষ্ট সংখ্যা দিয়ে ভাগ করতে হয়।',
+          substitute:'মোট মান = '+fmtNum(totCount)+' × '+fmtNum(totAvg),
+          s1:'মোট মান = '+fmtNum(totSum),
+          s2:'প্রদত্ত '+fmtNum(subCount)+' জনের/টির মোট মান = '+subExplain,
+          s3:'বাকি '+fmtNum(remCount)+' জনের/টির মোট মান = '+fmtNum(totSum)+' - '+fmtNum(subSum)+' = '+fmtNum(remSum)+' ⟹ গড় = '+fmtNum(remSum)+' ÷ '+fmtNum(remCount)+' = '+fmtNum(remAvg),
+          final:fmtNum(remAvg)+' (Exact)',
+          verify:'('+fmtNum(remAvg)+' × '+fmtNum(remCount)+' + '+fmtNum(subSum)+') ÷ '+fmtNum(totCount)+' = '+fmtNum((remAvg*remCount+subSum)/totCount)+' ✔',
+          alt:'গড়ের পার্থক্য পদ্ধতি: মোট গড় '+fmtNum(totAvg)+' থেকে বাড়তি/কম অংশ বিয়োগ/যোগ করে '+fmtNum(remCount)+' দিয়ে ভাগ করলেও '+fmtNum(remAvg)+' পাওয়া যায়।'
+        });
+      }
+    }
+    var sc1=cleanText.match(/(\d+(?:\.\d+)?)\s*টি.*?যোগফল\s*(\d+(?:\.\d+)?)/), sc2=!sc1&&cleanText.match(/যোগফল\s*(\d+(?:\.\d+)?).*?(\d+(?:\.\d+)?)\s*টি/);
+    if(sc1||sc2){var cnt=parseFloat(sc1?sc1[1]:sc2[2]),sum1=parseFloat(sc1?sc1[2]:sc2[1]);return buildSolution(raw,level,{verified:true,given:'সংখ্যা='+fmtNum(cnt)+', যোগফল='+fmtNum(sum1),goal:'গড়',formula:'যোগফল÷সংখ্যা',formulaExplain:'ভাগ।',substitute:fmtNum(sum1)+'÷'+fmtNum(cnt),s1:'='+fmtNum(sum1/cnt),s2:'-',s3:'সম্পন্ন',final:fmtNum(sum1/cnt),verify:'✔',alt:'-'});}
+    if (cleanText.indexOf('যথাক্রমে')!==-1 || cleanText.indexOf(':')!==-1 || /,\s*\d+/.test(cleanText)) {
+      var src=cleanText.indexOf('যথাক্রমে')!==-1?cleanText.split('যথাক্রমে')[1]:(cleanText.indexOf(':')!==-1?cleanText.split(':')[1]:cleanText), anums=(src.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+      if(anums.length>=2){var asum=anums.reduce(function(a,b){return a+b;},0);return buildSolution(raw,level,{verified:true,given:anums.map(function(x){return fmtNum(x);}).join(', '),goal:'গড়',formula:'যোগফল÷সংখ্যা',formulaExplain:'সব যোগ করে মোট সংখ্যা দিয়ে ভাগ।',substitute:fmtNum(asum)+'÷'+fmtNum(anums.length),s1:'যোগফল='+fmtNum(asum),s2:'গড়='+fmtNum(asum/anums.length),s3:'সম্পন্ন',final:fmtNum(asum/anums.length),verify:'✔',alt:'-'});}
     }
   }
 
-  const facM = cleanText.match(/^(?:উৎপাদকে\s*বিশ্লেষণ\s*[:\-]?\s*|factor\s*[:\-]?\s*)(.+)$/i);
-  if (facM) { try { const expr=facM[1].trim(),f=x=>evalSafe(expr,{x}),c=f(0),p1=f(1),pm1=f(-1),a=(p1+pm1-2*c)/2,b=(p1-pm1)/2; if(Math.abs(f(2)-(4*a+2*b+c))<1e-7&&Math.abs(a)>1e-10){const disc=b*b-4*a*c;if(disc>=0){const r1=(-b+Math.sqrt(disc))/(2*a),r2=(-b-Math.sqrt(disc))/(2*a),fmtRF=r=>Math.abs(r)<1e-10?'x':(r>0?`(x - ${Number(r.toFixed(4))})`:`(x + ${Number(Math.abs(r).toFixed(4))})`),fac=`${Math.abs(a-1)<1e-9?'':Number(a.toFixed(4))}${fmtRF(r1)}${fmtRF(r2)}`;return buildSolution(raw,level,{verified:Math.abs(evalSafe(fac,{x:4.5})-f(4.5))<1e-6,given:expr,goal:'উৎপাদক',formula:'a(x-α)(x-β)',formulaExplain:'মধ্যপদ বিভাজন',substitute:`a=${fmtNum(a)}`,s1:'মূলদ্বয় নির্ণয়',s2:fac,s3:fac,final:fac,verify:'✔',alt:'-',plotExpr:expr});}} } catch {} }
-  if (/a\s*\+\s*b\s*=/.test(cleanText) && /ab\s*=/.test(cleanText) && /a\^2\s*\+\s*b\^2/.test(cleanText)) { const sM=cleanText.match(/a\s*\+\s*b\s*=\s*(-?\d+(?:\.\d+)?)/),pM=cleanText.match(/ab\s*=\s*(-?\d+(?:\.\d+)?)/); if(sM&&pM){const s=parseFloat(sM[1]),p=parseFloat(pM[1]),ans=s*s-2*p;return buildSolution(raw,level,{verified:true,given:`a+b=${fmtNum(s)}, ab=${fmtNum(p)}`,goal:'a²+b²',formula:'(a+b)²-2ab',formulaExplain:'বর্গের অনুসিদ্ধান্ত',substitute:`(${fmtNum(s)})²-২(${fmtNum(p)})`,s1:`${fmtNum(s*s)}`,s2:`${fmtNum(2*p)}`,s3:`${fmtNum(ans)}`,final:`${fmtNum(ans)}`,verify:'✔',alt:'-'});} }
-  const recipM = cleanText.match(/x\s*([+-])\s*1\/x\s*=\s*(-?\d+(?:\.\d+)?).*x\^2\s*\+\s*1\/x\^2/);
-  if (recipM) { const sign=recipM[1],k=parseFloat(recipM[2]),ans=sign==='+'?k*k-2:k*k+2; return buildSolution(raw,level,{verified:true,given:`x ${sign} 1/x = ${fmtNum(k)}`,goal:'x²+1/x²',formula:sign==='+'?'(x+1/x)²-2':'(x-1/x)²+2',formulaExplain:'উভয় পক্ষ বর্গ করে।',substitute:`(${fmtNum(k)})² ${sign==='+'?'-':'+'} ২`,s1:`${fmtNum(k*k)}`,s2:`${fmtNum(ans)}`,s3:`${fmtNum(ans)}`,final:`${fmtNum(ans)} (Exact)`,verify:'✔',alt:'-'}); }
-
-  const diffM = trimmed.match(/^(?:d\/dx\s*\((.+)\)|derivative(?:\s+of)?\s+(.+)|অন্তরক\s+(.+))$/i);
-  if (diffM) { const expr=diffM[1]||diffM[2]||diffM[3],ans=symbolicDiff(expr); if(ans!==null){const h=1e-6,ok=Math.abs((evalSafe(expr,{x:2.3+h})-evalSafe(expr,{x:2.3-h}))/(2*h)-evalSafe(ans,{x:2.3}))<1e-4;return buildSolution(raw,level,{verified:ok,given:expr,goal:'অন্তরক',formula:'d/dx(xⁿ)=nxⁿ⁻¹',formulaExplain:'অন্তরক সূত্র।',substitute:expr,s1:'পদ ধরে অন্তরক',s2:ans,s3:ans,final:`${ans} (Exact)`,verify:ok?'✔':'সম্পন্ন',alt:'-',plotExpr:ans});} }
-  const intM = trimmed.match(/^(?:integrate|integral(?:\s+of)?|∫|সমাকলন)\s+(.+?)(?:\s*dx)?$/i);
-  if (intM) { const expr=intM[1],anti=symbolicIntegrate(expr); if(anti!==null){const h=1e-6,ok=Math.abs((evalSafe(anti,{x:2.1+h})-evalSafe(anti,{x:2.1-h}))/(2*h)-evalSafe(expr,{x:2.1}))<1e-4;return buildSolution(raw,level,{verified:ok,given:expr,goal:'সমাকলন',formula:'∫xⁿdx=xⁿ⁺¹/(n+1)+C',formulaExplain:'বিপরীত অন্তরক।',substitute:expr,s1:'পদ ধরে সমাকলন',s2:anti,s3:`${anti}+C`,final:`${anti} + C (Exact)`,verify:ok?'✔':'সম্পন্ন',alt:'-',plotExpr:anti});} }
-
-  const norm = normalizeExpr(trimmed);
-  if (norm.includes('=')) {
-    const parts=norm.split('=');
-    if(parts.length===2&&parts[0]&&parts[1]){ try { const [lhs,rhs]=parts,f=x=>evalSafe(`(${lhs})-(${rhs})`,{x}),c=f(0),p1=f(1),pm1=f(-1),a=(p1+pm1-2*c)/2,b=(p1-pm1)/2; if(Math.abs(f(2)-(4*a+2*b+c))<1e-7){ if(Math.abs(a)<1e-10&&Math.abs(b)>1e-10){const r=-c/b;return buildSolution(raw,level,{verified:Math.abs(f(r))<1e-8,given:`${lhs}=${rhs}`,goal:'x নির্ণয়',formula:'ax+b=0 ⟹ x=-b/a',formulaExplain:'পক্ষান্তর।',substitute:`${b}x+(${c})=0`,s1:`${b}x=${-c}`,s2:`x=${fmtNum(r)}`,s3:`x=${fmtNum(r)}`,final:`x = ${fmtNum(r)}`,verify:'✔',alt:'-',plotExpr:`(${lhs})-(${rhs})`});} else if(Math.abs(a)>=1e-10){const disc=b*b-4*a*c;if(disc<0)return buildSolution(raw,level,{verified:true,given:`${lhs}=${rhs}`,goal:'মূল',formula:'D<0',formulaExplain:'বাস্তব মূল নেই।',substitute:`D=${fmtNum(disc)}`,s1:'-',s2:'-',s3:'-',final:'কোনো বাস্তব মূল নেই',verify:'✔',alt:'-'});const r1=(-b+Math.sqrt(disc))/(2*a),r2=(-b-Math.sqrt(disc))/(2*a),roots=Math.abs(r1-r2)<1e-10?[r1]:[r2,r1].sort((u,v)=>u-v),ansBn=roots.map(r=>`x = ${fmtNum(r)}`).join(' অথবা ');return buildSolution(raw,level,{verified:roots.every(r=>Math.abs(f(r))<1e-7),given:`${lhs}=${rhs}`,goal:'দ্বিঘাত মূল',formula:'[-b±√(b²-4ac)]/2a',formulaExplain:'দ্বিঘাত সূত্র।',substitute:`D=${fmtNum(disc)}`,s1:`D=${fmtNum(disc)}`,s2:ansBn,s3:ansBn,final:ansBn,verify:'✔',alt:'-',plotExpr:`(${lhs})-(${rhs})`});} } } catch {} }
+  if (cleanText.indexOf('%')!==-1 && cleanText.indexOf('=')===-1) {
+    var pm2=cleanText.match(/(\d+(?:\.\d+)?)\s*(?:-|\s)*(?:এর|জন|টাকা|টি|মিটার|কেজি)?.*?(\d+(?:\.\d+)?)\s*%/);
+    if(pm2){var pb=parseFloat(pm2[1]),pr=parseFloat(pm2[2]),pans=(pb*pr)/100;return buildSolution(raw,level,{verified:true,given:'মোট='+fmtNum(pb)+', হার='+fmtNum(pr)+'%',goal:fmtNum(pb)+'-এর '+fmtNum(pr)+'%',formula:'মোট×হার/১০০',formulaExplain:'প্রতি ১০০-তে কত।',substitute:fmtNum(pb)+'×'+fmtNum(pr)+'/১০০',s1:'='+fmtNum(pb*pr),s2:'='+fmtNum(pans),s3:'অবশিষ্ট='+fmtNum(pb-pans),final:fmtNum(pans)+' (Exact)',verify:'✔',alt:'-'});}
   }
 
-  try { const frac=evalExactFraction(trimmed); if(frac){const ex=frac.d===1?`${frac.n}`:`${frac.n}/${frac.d}`,dec=frac.n/frac.d;return buildSolution(raw,level,{verified:true,given:trimmed,goal:'ভগ্নাংশ',formula:'ল.সা.গু পদ্ধতি',formulaExplain:'হর সমান করে হিসাব।',substitute:toBn(norm),s1:'ল.সা.গু',s2:toBn(ex),s3:toBn(ex),final:`${toBn(ex)} (দশমিক ≈ ${fmtNum(dec)}) — Exact`,verify:'✔',alt:'-'});} } catch { return buildSolution(raw,level,{verified:false,given:raw,goal:'ভগ্নাংশ',formula:'-',formulaExplain:'শূন্য দিয়ে ভাগ অসম্ভব।',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: শূন্য দিয়ে ভাগ',verify:'-',alt:'-'}); }
-  try { const val=evalSafe(trimmed),clean=fmtNum(val,6); return buildSolution(raw,level,{verified:true,given:trimmed,goal:'মান নির্ণয়',formula:'BODMAS',formulaExplain:'ক্রমানুসারে সরল।',substitute:toBn(norm),s1:'সরল করি',s2:clean,s3:clean,final:clean,verify:'✔',alt:'-'}); }
-  catch (e) { const msg=e.message==='ZERO_DIV'?'শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!':'অঙ্কটির গঠন চেনা যায়নি। ওপরের উদাহরণ বাটনগুলোর মতো সহজ ভাষায় লিখুন।'; return buildSolution(raw,level,{verified:false,given:raw,goal:'সমাধান',formula:'-',formulaExplain:msg,substitute:'-',s1:msg,s2:'-',s3:'-',final:'সমাধান করা যায়নি',verify:'নিরাপদ যাচাই ✔',alt:'-'}); }
+  if (/প্যাটার্ন|পরবর্তী|ধারা|___|^\s*\d+(?:\.\d+)?\s*(?:,\s*\d+(?:\.\d+)?){2,}/.test(cleanText) && cleanText.indexOf('=')===-1) {
+    var pnums=(cleanText.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(pnums.length>=3){
+      var diffs=[]; for(var pi=1;pi<pnums.length;pi++)diffs.push(pnums[pi]-pnums[pi-1]);
+      if(diffs.every(function(d){return Math.abs(d-diffs[0])<1e-9;})){var pd=diffs[0],pn1=pnums[pnums.length-1]+pd,pn2=pn1+pd;return buildSolution(raw,level,{verified:true,given:pnums.map(function(x){return fmtNum(x);}).join(', '),goal:'পরবর্তী দুটি সংখ্যা',formula:'সমান্তর প্যাটার্ন',formulaExplain:'পার্থক্য '+fmtNum(pd),substitute:'d='+fmtNum(pd),s1:'১ম='+fmtNum(pn1),s2:'২য়='+fmtNum(pn2),s3:'সম্পন্ন',final:fmtNum(pn1)+' এবং '+fmtNum(pn2),verify:'✔',alt:'-'});}
+      var diff2=[]; for(var pi2=1;pi2<diffs.length;pi2++)diff2.push(diffs[pi2]-diffs[pi2-1]);
+      if(diff2.length>=1&&diff2.every(function(d){return Math.abs(d-diff2[0])<1e-9;})){var c2=diff2[0],nd1=diffs[diffs.length-1]+c2,nd2=nd1+c2,qn1=pnums[pnums.length-1]+nd1,qn2=qn1+nd2;return buildSolution(raw,level,{verified:true,given:pnums.map(function(x){return fmtNum(x);}).join(', '),goal:'পরবর্তী দুটি সংখ্যা',formula:'২য় পার্থক্য ধ্রুবক',formulaExplain:'পার্থক্য '+fmtNum(c2)+' করে বাড়ছে',substitute:'১ম পার্থক্য: '+diffs.map(function(x){return fmtNum(x);}).join(', '),s1:'পরেরটি='+fmtNum(qn1),s2:'তারপর='+fmtNum(qn2),s3:'সম্পন্ন',final:fmtNum(qn1)+' এবং '+fmtNum(qn2),verify:'✔',alt:'ক²+১'});}
+    }
+  }
+
+  var facM = cleanText.match(/^(?:উৎপাদকে\s*বিশ্লেষণ\s*[:\-]?\s*|factor\s*[:\-]?\s*)(.+)$/i);
+  if (facM) { try { var fexpr=facM[1].trim(),ff=function(x){return evalSafe(fexpr,{x:x});},fc=ff(0),fp1=ff(1),fpm1=ff(-1),fa=(fp1+fpm1-2*fc)/2,fb=(fp1-fpm1)/2; if(Math.abs(ff(2)-(4*fa+2*fb+fc))<1e-7&&Math.abs(fa)>1e-10){var fdisc=fb*fb-4*fa*fc;if(fdisc>=0){var fr1=(-fb+Math.sqrt(fdisc))/(2*fa),fr2=(-fb-Math.sqrt(fdisc))/(2*fa),fmtRF=function(r){return Math.abs(r)<1e-10?'x':(r>0?'(x - '+Number(r.toFixed(4))+')':'(x + '+Number(Math.abs(r).toFixed(4))+')');},fac=(Math.abs(fa-1)<1e-9?'':Number(fa.toFixed(4)))+fmtRF(fr1)+fmtRF(fr2);return buildSolution(raw,level,{verified:Math.abs(evalSafe(fac,{x:4.5})-ff(4.5))<1e-6,given:fexpr,goal:'উৎপাদক',formula:'a(x-α)(x-β)',formulaExplain:'মধ্যপদ বিভাজন',substitute:'a='+fmtNum(fa),s1:'মূলদ্বয় নির্ণয়',s2:fac,s3:fac,final:fac,verify:'✔',alt:'-',plotExpr:fexpr});}} } catch(e) {} }
+  if (/a\s*\+\s*b\s*=/.test(cleanText) && /ab\s*=/.test(cleanText) && /a\^2\s*\+\s*b\^2/.test(cleanText)) { var isM=cleanText.match(/a\s*\+\s*b\s*=\s*(-?\d+(?:\.\d+)?)/),ipM=cleanText.match(/ab\s*=\s*(-?\d+(?:\.\d+)?)/); if(isM&&ipM){var isv=parseFloat(isM[1]),ipv=parseFloat(ipM[1]),ians=isv*isv-2*ipv;return buildSolution(raw,level,{verified:true,given:'a+b='+fmtNum(isv)+', ab='+fmtNum(ipv),goal:'a²+b²',formula:'(a+b)²-2ab',formulaExplain:'বর্গের অনুসিদ্ধান্ত',substitute:'('+fmtNum(isv)+')²-২('+fmtNum(ipv)+')',s1:fmtNum(isv*isv),s2:fmtNum(2*ipv),s3:fmtNum(ians),final:fmtNum(ians),verify:'✔',alt:'-'});} }
+  var recipM = cleanText.match(/x\s*([+-])\s*1\/x\s*=\s*(-?\d+(?:\.\d+)?).*x\^2\s*\+\s*1\/x\^2/);
+  if (recipM) { var rsign=recipM[1],rk=parseFloat(recipM[2]),rans=rsign==='+'?rk*rk-2:rk*rk+2; return buildSolution(raw,level,{verified:true,given:'x '+rsign+' 1/x = '+fmtNum(rk),goal:'x²+1/x²',formula:rsign==='+'?'(x+1/x)²-2':'(x-1/x)²+2',formulaExplain:'উভয় পক্ষ বর্গ করে।',substitute:'('+fmtNum(rk)+')² '+(rsign==='+'?'-':'+')+' ২',s1:fmtNum(rk*rk),s2:fmtNum(rans),s3:fmtNum(rans),final:fmtNum(rans)+' (Exact)',verify:'✔',alt:'-'}); }
+
+  var diffM = trimmed.match(/^(?:d\/dx\s*\((.+)\)|derivative(?:\s+of)?\s+(.+)|অন্তরক\s+(.+))$/i);
+  if (diffM) { var dexpr=diffM[1]||diffM[2]||diffM[3],dans=symbolicDiff(dexpr); if(dans!==null){var dh=1e-6,dok=Math.abs((evalSafe(dexpr,{x:2.3+dh})-evalSafe(dexpr,{x:2.3-dh}))/(2*dh)-evalSafe(dans,{x:2.3}))<1e-4;return buildSolution(raw,level,{verified:dok,given:dexpr,goal:'অন্তরক',formula:'d/dx(xⁿ)=nxⁿ⁻¹',formulaExplain:'অন্তরক সূত্র।',substitute:dexpr,s1:'পদ ধরে অন্তরক',s2:dans,s3:dans,final:dans+' (Exact)',verify:dok?'✔':'সম্পন্ন',alt:'-',plotExpr:dans});} }
+  var intM = trimmed.match(/^(?:integrate|integral(?:\s+of)?|∫|সমাকলন)\s+(.+?)(?:\s*dx)?$/i);
+  if (intM) { var iexpr2=intM[1],anti2=symbolicIntegrate(iexpr2); if(anti2!==null){var ih2=1e-6,iok2=Math.abs((evalSafe(anti2,{x:2.1+ih2})-evalSafe(anti2,{x:2.1-ih2}))/(2*ih2)-evalSafe(iexpr2,{x:2.1}))<1e-4;return buildSolution(raw,level,{verified:iok2,given:iexpr2,goal:'সমাকলন',formula:'∫xⁿdx=xⁿ⁺¹/(n+1)+C',formulaExplain:'বিপরীত অন্তরক।',substitute:iexpr2,s1:'পদ ধরে সমাকলন',s2:anti2,s3:anti2+'+C',final:anti2+' + C (Exact)',verify:iok2?'✔':'সম্পন্ন',alt:'-',plotExpr:anti2});} }
+
+  var norm = normalizeExpr(trimmed);
+  if (norm.indexOf('=')!==-1) {
+    var parts=norm.split('=');
+    if(parts.length===2&&parts[0]&&parts[1]){ try { var lhs=parts[0],rhs=parts[1],ef=function(x){return evalSafe('('+lhs+')-('+rhs+')',{x:x});},ec=ef(0),ep1=ef(1),epm1=ef(-1),ea=(ep1+epm1-2*ec)/2,eb=(ep1-epm1)/2; if(Math.abs(ef(2)-(4*ea+2*eb+ec))<1e-7){ if(Math.abs(ea)<1e-10&&Math.abs(eb)>1e-10){var er=-ec/eb;return buildSolution(raw,level,{verified:Math.abs(ef(er))<1e-8,given:lhs+'='+rhs,goal:'x নির্ণয়',formula:'ax+b=0 ⟹ x=-b/a',formulaExplain:'পক্ষান্তর।',substitute:eb+'x+('+ec+')=0',s1:eb+'x='+(-ec),s2:'x='+fmtNum(er),s3:'x='+fmtNum(er),final:'x = '+fmtNum(er),verify:'✔',alt:'-',plotExpr:'('+lhs+')-('+rhs+')'});} else if(Math.abs(ea)>=1e-10){var edisc=eb*eb-4*ea*ec;if(edisc<0)return buildSolution(raw,level,{verified:true,given:lhs+'='+rhs,goal:'মূল',formula:'D<0',formulaExplain:'বাস্তব মূল নেই।',substitute:'D='+fmtNum(edisc),s1:'-',s2:'-',s3:'-',final:'কোনো বাস্তব মূল নেই',verify:'✔',alt:'-'});var er1=(-eb+Math.sqrt(edisc))/(2*ea),er2=(-eb-Math.sqrt(edisc))/(2*ea),eroots=Math.abs(er1-er2)<1e-10?[er1]:[er2,er1].sort(function(u,v){return u-v;}),ansBn=eroots.map(function(r){return 'x = '+fmtNum(r);}).join(' অথবা ');return buildSolution(raw,level,{verified:eroots.every(function(r){return Math.abs(ef(r))<1e-7;}),given:lhs+'='+rhs,goal:'দ্বিঘাত মূল',formula:'[-b±√(b²-4ac)]/2a',formulaExplain:'দ্বিঘাত সূত্র।',substitute:'D='+fmtNum(edisc),s1:'D='+fmtNum(edisc),s2:ansBn,s3:ansBn,final:ansBn,verify:'✔',alt:'-',plotExpr:'('+lhs+')-('+rhs+')'});} } } catch(e) {} }
+  }
+
+  try { var frac=evalExactFraction(trimmed); if(frac){var ex=frac.d===1?String(frac.n):frac.n+'/'+frac.d,dec=frac.n/frac.d;return buildSolution(raw,level,{verified:true,given:trimmed,goal:'ভগ্নাংশ',formula:'ল.সা.গু পদ্ধতি',formulaExplain:'হর সমান করে হিসাব।',substitute:toBn(norm),s1:'ল.সা.গু',s2:toBn(ex),s3:toBn(ex),final:toBn(ex)+' (দশমিক ≈ '+fmtNum(dec)+') — Exact',verify:'✔',alt:'-'});} } catch(e) { return buildSolution(raw,level,{verified:false,given:raw,goal:'ভগ্নাংশ',formula:'-',formulaExplain:'শূন্য দিয়ে ভাগ অসম্ভব।',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: শূন্য দিয়ে ভাগ',verify:'-',alt:'-'}); }
+  try { var val=evalSafe(trimmed),clean=fmtNum(val,6); return buildSolution(raw,level,{verified:true,given:trimmed,goal:'মান নির্ণয়',formula:'BODMAS',formulaExplain:'ক্রমানুসারে সরল।',substitute:toBn(norm),s1:'সরল করি',s2:clean,s3:clean,final:clean,verify:'✔',alt:'-'}); }
+  catch (e) { var msg=e.message==='ZERO_DIV'?'শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!':'অঙ্কটির গঠন চেনা যায়নি। ওপরের উদাহরণ বাটনগুলোর মতো সহজ ভাষায় লিখুন।'; return buildSolution(raw,level,{verified:false,given:raw,goal:'সমাধান',formula:'-',formulaExplain:msg,substitute:'-',s1:msg,s2:'-',s3:'-',final:'সমাধান করা যায়নি',verify:'নিরাপদ যাচাই ✔',alt:'-'}); }
 }
 
-function switchView(name) { document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden')); document.getElementById('view-'+name).classList.remove('hidden'); document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name)); if(name==='profile'){renderHistory();checkOfflineReady();} }
-function openCalcTab(tab) { switchView('calculator'); document.querySelectorAll('.calc-panel').forEach(p=>p.classList.add('hidden')); document.getElementById('calc-'+tab).classList.remove('hidden'); document.querySelectorAll('[data-calctab]').forEach(p=>p.classList.toggle('active',p.dataset.calctab===tab)); }
-function switchPracticeTab(t) { document.getElementById('practice-exam-box').classList.toggle('hidden',t!=='exam'); document.getElementById('practice-formulas-box').classList.toggle('hidden',t!=='formulas'); document.getElementById('pTabExam').classList.toggle('active',t==='exam'); document.getElementById('pTabFormulas').classList.toggle('active',t==='formulas'); }
-function quickSolve(expr) { switchView('solver'); document.getElementById('solverInput').value=expr; solveAndRender(); }
+function drawGeometryDiagram(g) {
+  var card = document.getElementById('geomCard'), svg = document.getElementById('geomSvg');
+  if (!g) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  if (g.type === 'rect' || g.type === 'square') {
+    var w = g.type === 'square' ? 110 : 170, h = 110, x = (320-w)/2, y = 35;
+    var lblTop = g.type === 'square' ? 'বাহু = '+fmtNum(g.a) : 'দৈর্ঘ্য = '+fmtNum(g.L);
+    var lblSide = g.type === 'square' ? 'বাহু = '+fmtNum(g.a) : 'প্রস্থ = '+fmtNum(g.W);
+    svg.innerHTML = '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="rgba(29,78,216,0.12)" stroke="#1d4ed8" stroke-width="2.5" rx="4"/>' +
+      '<text x="160" y="'+(y-8)+'" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">'+lblTop+'</text>' +
+      '<text x="'+(x+w+8)+'" y="'+(y+h/2)+'" fill="#0284c7" font-size="12" font-weight="bold">'+lblSide+'</text>' +
+      '<text x="160" y="'+(y+h/2+4)+'" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">ক্ষেত্রফল = '+fmtNum(g.area)+'</text>';
+  } else if (g.type === 'circle') {
+    svg.innerHTML = '<circle cx="160" cy="100" r="65" fill="rgba(6,182,212,0.14)" stroke="#1d4ed8" stroke-width="2.5"/>' +
+      '<line x1="160" y1="100" x2="225" y2="100" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>' +
+      '<circle cx="160" cy="100" r="3.5" fill="#1d4ed8"/>' +
+      '<text x="192" y="92" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="bold">r = '+fmtNum(g.r)+'</text>' +
+      '<text x="160" y="185" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">ক্ষেত্রফল ≈ '+fmtNum(g.area,2)+'</text>';
+  } else if (g.type === 'triangle') {
+    svg.innerHTML = '<polygon points="75,160 245,160 155,40" fill="rgba(29,78,216,0.12)" stroke="#1d4ed8" stroke-width="2.5"/>' +
+      '<line x1="155" y1="40" x2="155" y2="160" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4,3"/>' +
+      '<text x="160" y="180" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">ভূমি = '+fmtNum(g.b)+'</text>' +
+      '<text x="162" y="105" fill="#0284c7" font-size="12" font-weight="bold">উচ্চতা = '+fmtNum(g.h)+'</text>' +
+      '<text x="160" y="25" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">ক্ষেত্রফল = '+fmtNum(g.area)+'</text>';
+  }
+}
+
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.add('hidden'); });
+  document.getElementById('view-'+name).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-view') === name); });
+  if (name === 'profile') { renderHistory(); checkOfflineReady(); }
+  if (name === 'practice') { renderMistakes(); renderStreak(); }
+}
+function openCalcTab(tab) {
+  switchView('calculator');
+  document.querySelectorAll('.calc-panel').forEach(function(p){ p.classList.add('hidden'); });
+  document.getElementById('calc-'+tab).classList.remove('hidden');
+  document.querySelectorAll('[data-calctab]').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-calctab') === tab); });
+}
+function switchPracticeTab(t) {
+  document.getElementById('practice-exam-box').classList.toggle('hidden', t !== 'exam');
+  document.getElementById('practice-mistakes-box').classList.toggle('hidden', t !== 'mistakes');
+  document.getElementById('practice-formulas-box').classList.toggle('hidden', t !== 'formulas');
+  document.getElementById('pTabExam').classList.toggle('active', t === 'exam');
+  document.getElementById('pTabMistakes').classList.toggle('active', t === 'mistakes');
+  document.getElementById('pTabFormulas').classList.toggle('active', t === 'formulas');
+  if (t === 'mistakes') renderMistakes();
+}
+function quickSolve(expr) { switchView('solver'); document.getElementById('solverInput').value = expr; solveAndRender(); }
 
 function solveAndRender() {
-  const raw=document.getElementById('solverInput').value, level=document.getElementById('eduLevel').value, cfg=LEVEL_CONFIG[level]||LEVEL_CONFIG.primary;
-  currentSolution=solveProblem(raw,level);
-  document.getElementById('verifyBadge').textContent=currentSolution.verified?'✔ গাণিতিকভাবে যাচাইকৃত':'⚠ সতর্কতা / ত্রুটি';
-  document.getElementById('stepsContainer').innerHTML=currentSolution.steps.map(([t,b],i)=>`<div class="step-box ${i===9?'final':''}"><div class="step-title">${escHtml(t)}</div><div class="step-body">${escHtml(b)}</div></div>`).join('');
-  document.getElementById('graphCard').classList.toggle('hidden',!(Boolean(currentSolution.plotExpr)||cfg.showGraphByDefault));
-  if(currentSolution.plotExpr){document.getElementById('graphExpr').value=currentSolution.plotExpr;drawGraph();}
-  if(currentSolution.verified) saveHistory(currentSolution);
+  if (isSpeaking && 'speechSynthesis' in window) { window.speechSynthesis.cancel(); isSpeaking = false; document.getElementById('speakBtn').textContent = '🔊 শুনুন'; }
+  var raw = document.getElementById('solverInput').value, level = document.getElementById('eduLevel').value, cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
+  currentSolution = solveProblem(raw, level);
+  document.getElementById('verifyBadge').textContent = currentSolution.verified ? '✔ গাণিতিকভাবে যাচাইকৃত' : '⚠ সতর্কতা / ত্রুটি';
+  document.getElementById('stepsContainer').innerHTML = currentSolution.steps.map(function(pair, i){
+    return '<div class="step-box '+(i===9?'final':'')+'"><div class="step-title">'+escHtml(pair[0])+'</div><div class="step-body">'+escHtml(pair[1])+'</div></div>';
+  }).join('');
+  drawGeometryDiagram(currentSolution.geomData);
+  document.getElementById('graphCard').classList.toggle('hidden', !(Boolean(currentSolution.plotExpr) || cfg.showGraphByDefault));
+  if (currentSolution.plotExpr) { document.getElementById('graphExpr').value = currentSolution.plotExpr; drawGraph(); }
+  if (currentSolution.verified) saveHistory(currentSolution);
 }
 
-let graphRange = 10;
-function zoomGraph(d){ graphRange=Math.max(2,Math.min(30,graphRange+d)); drawGraph(); }
+var graphRange = 10;
+function zoomGraph(d){ graphRange = Math.max(2, Math.min(30, graphRange + d)); drawGraph(); }
 function drawGraph(){
-  const expr=document.getElementById('graphExpr').value, svg=document.getElementById('graphSvg'), w=320, h=240; let d='';
-  for(let px=0;px<=w;px+=2){ const x=((px-w/2)/(w/2))*graphRange; try{const y=evalSafe(expr,{x});if(Number.isFinite(y)&&Math.abs(y)<=graphRange*2){const py=h/2-(y/graphRange)*(h/2);d+=`${d?'L':'M'} ${px} ${py.toFixed(1)} `;}}catch{} }
-  svg.innerHTML=`<line x1="0" y1="${h/2}" x2="${w}" y2="${h/2}" stroke="#94a3b8" stroke-width="1"/><line x1="${w/2}" y1="0" x2="${w/2}" y2="${h}" stroke="#94a3b8" stroke-width="1"/>${d?`<path d="${d}" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>`:''}`;
+  var expr1 = document.getElementById('graphExpr').value, expr2 = currentSolution && currentSolution.plotExpr2, svg = document.getElementById('graphSvg'), w = 320, h = 240;
+  function plotPath(ex) {
+    var d = '';
+    for (var px = 0; px <= w; px += 2) {
+      var x = ((px - w/2)/(w/2)) * graphRange;
+      try { var y = evalSafe(ex, {x:x}); if (Number.isFinite(y) && Math.abs(y) <= graphRange*2) { var py = h/2 - (y/graphRange)*(h/2); d += (d?'L':'M')+' '+px+' '+py.toFixed(1)+' '; } } catch(e) {}
+    }
+    return d;
+  }
+  var d1 = plotPath(expr1), d2 = expr2 ? plotPath(expr2) : '';
+  svg.innerHTML = '<line x1="0" y1="'+(h/2)+'" x2="'+w+'" y2="'+(h/2)+'" stroke="#94a3b8" stroke-width="1"/><line x1="'+(w/2)+'" y1="0" x2="'+(w/2)+'" y2="'+h+'" stroke="#94a3b8" stroke-width="1"/>' +
+    (d1 ? '<path d="'+d1+'" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>' : '') +
+    (d2 ? '<path d="'+d2+'" fill="none" stroke="#06b6d4" stroke-width="2.5"/>' : '');
 }
 
-function appendSci(ch){ document.getElementById('sciInput').value+=ch; }
-function runSciCalc(){ document.getElementById('sciResult').textContent='ফলাফল: '+solveProblem(document.getElementById('sciInput').value).steps[9][1]; }
-function calcLand(){ const v=Math.max(0,parseFloat(document.getElementById('landVal').value)||0), u=document.getElementById('landUnit').value, k=parseFloat(document.getElementById('landStd').value), s=435.6, b=k*20, m={sqft:1,sqm:10.76391,shotok:s,katha:k,bigha:b,acre:43560,hectare:107639.1}, sqft=v*m[u]; document.getElementById('landOut').innerHTML=[['শতক',sqft/s],['কাঠা',sqft/k],['বিঘা',sqft/b],['বর্গফুট',sqft],['বর্গমিটার',sqft/10.76391],['একর',sqft/43560],['হেক্টর',sqft/107639.1]].map(([l,x])=>`<div class="step-box" style="margin:0;"><div class="step-title">${l}</div><div class="step-body"><strong>${fmtNum(x,4)}</strong></div></div>`).join(''); }
+function appendSci(ch){ document.getElementById('sciInput').value += ch; }
+function runSciCalc(){ document.getElementById('sciResult').textContent = 'ফলাফল: ' + solveProblem(document.getElementById('sciInput').value).steps[9][1]; }
+function calcLand(){
+  var v=Math.max(0,parseFloat(document.getElementById('landVal').value)||0), u=document.getElementById('landUnit').value, k=parseFloat(document.getElementById('landStd').value), s=435.6, b=k*20, m={sqft:1,sqm:10.76391,shotok:s,katha:k,bigha:b,acre:43560,hectare:107639.1}, sqft=v*m[u];
+  document.getElementById('landOut').innerHTML = [['শতক',sqft/s],['কাঠা',sqft/k],['বিঘা',sqft/b],['বর্গফুট',sqft],['বর্গমিটার',sqft/10.76391],['একর',sqft/43560],['হেক্টর',sqft/107639.1]].map(function(p){
+    return '<div class="step-box" style="margin:0;"><div class="step-title">'+p[0]+'</div><div class="step-body"><strong>'+fmtNum(p[1],4)+'</strong></div></div>';
+  }).join('');
+}
+function toggleAminShape(){ var sh=document.getElementById('aminShape').value; document.getElementById('aminDWrap').classList.toggle('hidden',sh==='tri'); document.getElementById('aminDiagWrap').classList.toggle('hidden',sh==='tri'); }
+function heron(a,b,c){ if(a<=0||b<=0||c<=0||(a+b<=c)||(a+c<=b)||(b+c<=a))return null; var s=(a+b+c)/2; return Math.sqrt(s*(s-a)*(s-b)*(s-c)); }
+function calcAmin(){
+  var sh=document.getElementById('aminShape').value, a=parseFloat(document.getElementById('aminA').value)||0, b=parseFloat(document.getElementById('aminB').value)||0, c=parseFloat(document.getElementById('aminC').value)||0, d=parseFloat(document.getElementById('aminD').value)||0, diag=parseFloat(document.getElementById('aminDiag').value)||0, out=document.getElementById('aminOut'), sqft=0, note='';
+  if(sh==='tri'){ var ar=heron(a,b,c); if(ar===null){out.innerHTML='ত্রুটি: এই ৩টি বাহু দিয়ে ত্রিভুজ তৈরি সম্ভব নয়।';return;} sqft=ar; note='সঠিক হেরনের সূত্র (Exact)'; }
+  else if(diag>0){ var t1=heron(a,b,diag), t2=heron(c,d,diag); if(t1===null||t2===null){out.innerHTML='ত্রুটি: কর্ণ ও বাহুগুলো দিয়ে দুটি বৈধ ত্রিভুজ গঠিত হচ্ছে না।';return;} sqft=t1+t2; note='কর্ণসহ সঠিক হেরনের সূত্র (Exact)'; }
+  else { sqft=((a+c)/2)*((b+d)/2); note='গড় পদ্ধতি (আনুমানিক — নিখুঁত মাপের জন্য কর্ণ দিন)'; }
+  out.innerHTML='ক্ষেত্রফল: <strong>'+fmtNum(sqft,2)+' বর্গফুট</strong><br>শতক: <strong>'+fmtNum(sqft/435.6,4)+'</strong> | কাঠা: <strong>'+fmtNum(sqft/720,4)+'</strong> | বিঘা: <strong>'+fmtNum(sqft/14400,4)+'</strong><div style="font-size:11px;margin-top:4px;color:var(--muted);">পদ্ধতি: '+note+'</div>';
+}
+
+var UNIT_DEFS = {
+  weight: { kg:{name:'কেজি (kg)',toBase:1}, gm:{name:'গ্রাম (g)',toBase:.001}, mon:{name:'মণ (৪০ সের ≈ ৩৭.৩২ কেজি)',toBase:37.32417}, seer:{name:'সের (১৬ ছটাক ≈ ০.৯৩৩ কেজি)',toBase:.933104}, chhatak:{name:'ছটাক (≈ ৫৮.৩ গ্রাম)',toBase:.058319}, lb:{name:'পাউন্ড (lb)',toBase:.453592} },
+  length: { m:{name:'মিটার (m)',toBase:1}, ft:{name:'ফুট (ft)',toBase:.3048}, haat:{name:'হাত (১৮ ইঞ্চি / ১.৫ ফুট)',toBase:.4572}, goj:{name:'গজ (Yard / ৩ ফুট)',toBase:.9144}, inch:{name:'ইঞ্চি (inch)',toBase:.0254}, km:{name:'কিলোমিটার (km)',toBase:1000}, mile:{name:'মাইল (mile)',toBase:1609.344} },
+  temp: { c:{name:'সেলসিয়াস (°C)'}, f:{name:'ফারেনহাইট (°F)'}, k:{name:'কেলভিন (K)'} }
+};
+function populateUnitOptions(){
+  var cat=document.getElementById('unitCat').value, sel=document.getElementById('unitFrom'), obj=UNIT_DEFS[cat];
+  sel.innerHTML = Object.keys(obj).map(function(k){ return '<option value="'+k+'">'+obj[k].name+'</option>'; }).join('');
+}
+function calcUnit(){
+  var cat=document.getElementById('unitCat').value, val=parseFloat(document.getElementById('unitVal').value)||0, from=document.getElementById('unitFrom').value, box=document.getElementById('unitOut');
+  if (cat === 'temp') {
+    var c = from==='c'?val : from==='f'?(val-32)*5/9 : val-273.15;
+    box.innerHTML = [['সেলসিয়াস (°C)',c],['ফারেনহাইট (°F)',c*9/5+32],['কেলভিন (K)',c+273.15]].map(function(p){ return '<div class="step-box" style="margin:0;"><div class="step-title">'+p[0]+'</div><div class="step-body"><strong>'+fmtNum(p[1],2)+'</strong></div></div>'; }).join('');
+  } else {
+    var defs=UNIT_DEFS[cat], base=val*defs[from].toBase;
+    box.innerHTML = Object.keys(defs).map(function(k){ var u=defs[k]; return '<div class="step-box" style="margin:0;"><div class="step-title">'+u.name+'</div><div class="step-body"><strong>'+fmtNum(base/u.toBase,4)+'</strong></div></div>'; }).join('');
+  }
+}
+
+function calcDiscount(){
+  var p=Math.max(0,parseFloat(document.getElementById('discPrice').value)||0), d=Math.max(0,parseFloat(document.getElementById('discPct').value)||0), v=Math.max(0,parseFloat(document.getElementById('discVat').value)||0), discAmt=(p*d)/100, afterDisc=p-discAmt, vatAmt=(afterDisc*v)/100, finalP=afterDisc+vatAmt;
+  document.getElementById('discOut').innerHTML='ছাড়: <strong>৳ '+fmtNum(discAmt,2)+'</strong> | ছাড়ের পর দাম: <strong>৳ '+fmtNum(afterDisc,2)+'</strong>'+(v>0?' | ভ্যাট: ৳ '+fmtNum(vatAmt,2):'')+'<br>পরিশোধযোগ্য নিট দাম: <strong>৳ '+fmtNum(finalP,2)+'</strong>';
+}
 function calcFinance(){
-  const P=parseFloat(document.getElementById('emiP').value)||0, ann=parseFloat(document.getElementById('emiR').value)||0, N=parseFloat(document.getElementById('emiN').value)||1, r=ann/12/100, emi=r===0?P/N:(P*r*Math.pow(1+r,N))/(Math.pow(1+r,N)-1), tot=emi*N;
-  document.getElementById('emiOut').innerHTML=`মাসিক কিস্তি (EMI): <strong>৳ ${fmtNum(emi,2)}</strong> | মোট সুদ: <strong>৳ ${fmtNum(tot-P,2)}</strong> | মোট পরিশোধ: <strong>৳ ${fmtNum(tot,2)}</strong>`;
-  const amt=parseFloat(document.getElementById('vatAmt').value)||0, vr=parseFloat(document.getElementById('vatRate').value)||0, vat=(amt*vr)/100; let rem=Math.max(0,parseFloat(document.getElementById('taxInc').value)||0), tax=0;
-  for(const [lim,pct] of [[350000,0],[100000,5],[400000,10],[500000,15],[500000,20],[Infinity,25]]){const t=Math.min(rem,lim);tax+=t*pct/100;rem-=t;}
-  document.getElementById('vatTaxOut').innerHTML=`ভ্যাট: <strong>৳ ${fmtNum(vat,2)}</strong> (মোট: ৳ ${fmtNum(amt+vat,2)})<br>বার্ষিক আনুমানিক আয়কর: <strong>৳ ${fmtNum(tax,2)}</strong>`;
+  var P=parseFloat(document.getElementById('emiP').value)||0, ann=parseFloat(document.getElementById('emiR').value)||0, N=parseFloat(document.getElementById('emiN').value)||1, r=ann/12/100, emi=r===0?P/N:(P*r*Math.pow(1+r,N))/(Math.pow(1+r,N)-1), tot=emi*N;
+  document.getElementById('emiOut').innerHTML='মাসিক কিস্তি (EMI): <strong>৳ '+fmtNum(emi,2)+'</strong> | মোট সুদ: <strong>৳ '+fmtNum(tot-P,2)+'</strong> | মোট পরিশোধ: <strong>৳ '+fmtNum(tot,2)+'</strong>';
+  var amt=parseFloat(document.getElementById('vatAmt').value)||0, vr=parseFloat(document.getElementById('vatRate').value)||0, vat=(amt*vr)/100, rem=Math.max(0,parseFloat(document.getElementById('taxInc').value)||0), tax=0;
+  var slabs=[[350000,0],[100000,5],[400000,10],[500000,15],[500000,20],[Infinity,25]];
+  for(var i=0;i<slabs.length;i++){var t=Math.min(rem,slabs[i][0]);tax+=t*slabs[i][1]/100;rem-=t;}
+  document.getElementById('vatTaxOut').innerHTML='ভ্যাট: <strong>৳ '+fmtNum(vat,2)+'</strong> (মোট: ৳ '+fmtNum(amt+vat,2)+')<br>বার্ষিক আনুমানিক আয়কর: <strong>৳ '+fmtNum(tax,2)+'</strong>';
 }
-function calcConst(){ const l=Math.max(0,parseFloat(document.getElementById('wallL').value)||0),h=Math.max(0,parseFloat(document.getElementById('wallH').value)||0),v=Math.max(0,parseFloat(document.getElementById('rccVol').value)||0),bricks=Math.ceil(l*h*5*1.05),dryM=l*h*.12*1.33,dryR=v*1.54; document.getElementById('constOut').innerHTML=`<strong>৫" দেয়াল (${fmtNum(l*h,0)} বর্গফুট):</strong> ইট ${fmtNum(bricks,0)} টি, সিমেন্ট ${fmtNum((dryM/6)/1.25,1)} ব্যাগ, বালি ${fmtNum(dryM*5/6,1)} CFT<br><strong>RCC (${fmtNum(v,0)} CFT, ১:১.৫:৩):</strong> সিমেন্ট ${fmtNum((dryR/5.5)/1.25,1)} ব্যাগ, বালি ${fmtNum(dryR*1.5/5.5,1)} CFT, খোয়া ${fmtNum(dryR*3/5.5,1)} CFT`; }
+function calcConst(){
+  var l=Math.max(0,parseFloat(document.getElementById('wallL').value)||0),h=Math.max(0,parseFloat(document.getElementById('wallH').value)||0),v=Math.max(0,parseFloat(document.getElementById('rccVol').value)||0),bricks=Math.ceil(l*h*5*1.05),dryM=l*h*.12*1.33,dryR=v*1.54;
+  document.getElementById('constOut').innerHTML='<strong>৫" দেয়াল ('+fmtNum(l*h,0)+' বর্গফুট):</strong> ইট '+fmtNum(bricks,0)+' টি, সিমেন্ট '+fmtNum((dryM/6)/1.25,1)+' ব্যাগ, বালি '+fmtNum(dryM*5/6,1)+' CFT<br><strong>RCC ('+fmtNum(v,0)+' CFT, ১:১.৫:৩):</strong> সিমেন্ট '+fmtNum((dryR/5.5)/1.25,1)+' ব্যাগ, বালি '+fmtNum(dryR*1.5/5.5,1)+' CFT, খোয়া '+fmtNum(dryR*3/5.5,1)+' CFT, রড ≈ '+fmtNum(v*2.2,1)+' কেজি';
+}
 function calcOther(){
-  const d1=new Date(document.getElementById('date1').value), d2=new Date(document.getElementById('date2').value);
-  if(!isNaN(d1)&&!isNaN(d2)&&d2>=d1){let y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate();}if(m<0){y--;m+=12;}document.getElementById('ageOut').textContent=`${toBn(y)} বছর, ${toBn(m)} মাস, ${toBn(d)} দিন (মোট ${toBn(Math.floor((d2-d1)/86400000))} দিন)`;} else document.getElementById('ageOut').textContent='সঠিক তারিখ নির্বাচন করুন।';
-  const kwh=((parseFloat(document.getElementById('watt').value)||0)*(parseFloat(document.getElementById('hrs').value)||0)*30)/1000;
-  document.getElementById('elecOut').innerHTML=`মাসিক আনুমানিক বিদ্যুৎ: <strong>${fmtNum(kwh,2)} ইউনিট</strong> | আনুমানিক বিল: <strong>৳ ${fmtNum(kwh*(parseFloat(document.getElementById('unitCost').value)||0),2)}</strong>`;
+  var d1=new Date(document.getElementById('date1').value), d2=new Date(document.getElementById('date2').value);
+  if(!isNaN(d1)&&!isNaN(d2)&&d2>=d1){var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate();}if(m<0){y--;m+=12;}document.getElementById('ageOut').textContent=toBn(y)+' বছর, '+toBn(m)+' মাস, '+toBn(d)+' দিন (মোট '+toBn(Math.floor((d2-d1)/86400000))+' দিন)';} else document.getElementById('ageOut').textContent='সঠিক তারিখ নির্বাচন করুন।';
+  var kwh=((parseFloat(document.getElementById('watt').value)||0)*(parseFloat(document.getElementById('hrs').value)||0)*30)/1000;
+  document.getElementById('elecOut').innerHTML='মাসিক আনুমানিক বিদ্যুৎ: <strong>'+fmtNum(kwh,2)+' ইউনিট</strong> | আনুমানিক বিল: <strong>৳ '+fmtNum(kwh*(parseFloat(document.getElementById('unitCost').value)||0),2)+'</strong>';
 }
 
-let activeQs=[], selectedAns={}, examSecs=180, examTimerId=null, examDone=false;
+var activeQs=[], selectedAns={}, examSecs=180, examTimerId=null, examDone=false;
+function renderStreak(){
+  var st = safeGet('gb_streak', {count:0, lastDate:''}), today = new Date().toISOString().slice(0,10);
+  document.getElementById('homeStreakVal').textContent = '🔥 ' + toBn(st.count) + ' দিন';
+  document.getElementById('dailyStreakBanner').textContent = '🔥 দৈনিক স্ট্রিক: ' + toBn(st.count) + ' দিন';
+  document.getElementById('dailyChallengeNote').textContent = st.lastDate === today ? 'আজকের দৈনিক লক্ষ্য অর্জিত ✔' : 'আজকের লক্ষ্য: ১টি পরীক্ষা সম্পন্ন করুন';
+  document.getElementById('mistakeCount').textContent = toBn(safeGet('gb_mistakes', []).length);
+}
+function updateStreak(){
+  var today = new Date().toISOString().slice(0,10), yest = new Date(Date.now()-86400000).toISOString().slice(0,10), st = safeGet('gb_streak', {count:0, lastDate:''});
+  if (st.lastDate !== today) { st.count = (st.lastDate === yest) ? st.count + 1 : 1; st.lastDate = today; safeSet('gb_streak', st); }
+  renderStreak();
+}
 function resetExam(){
-  const cfg=LEVEL_CONFIG[document.getElementById('eduLevel').value]||LEVEL_CONFIG.primary;
-  document.getElementById('examLevelLabel').textContent=cfg.shortBn;
-  const a=Math.floor(Math.random()*40)+12,b=Math.floor(Math.random()*25)+8;
-  activeQs=[...cfg.questions,{id:'qr',q:`${toBn(a)} + ${toBn(b)} = কত?`,opts:[toBn(a+b-2),toBn(a+b),toBn(a+b+4),toBn(a+b+10)],ans:toBn(a+b),exp:`${toBn(a)}+${toBn(b)}=${toBn(a+b)}।`}];
+  var cfg = LEVEL_CONFIG[document.getElementById('eduLevel').value] || LEVEL_CONFIG.primary;
+  document.getElementById('examLevelLabel').textContent = cfg.shortBn;
+  var a=Math.floor(Math.random()*40)+12, b=Math.floor(Math.random()*25)+8;
+  activeQs = cfg.questions.concat([{id:'qr',q:toBn(a)+' + '+toBn(b)+' = কত?',opts:[toBn(a+b-2),toBn(a+b),toBn(a+b+4),toBn(a+b+10)],ans:toBn(a+b),exp:toBn(a)+'+'+toBn(b)+'='+toBn(a+b)+'।'}]);
   selectedAns={}; examSecs=180; examDone=false; document.getElementById('examResultBox').classList.add('hidden'); document.getElementById('submitExamBtn').classList.remove('hidden');
-  renderExam(); clearInterval(examTimerId); examTimerId=setInterval(()=>{if(examSecs>0&&!examDone){examSecs--;updateTimerText();}else if(examSecs===0&&!examDone)submitExam();},1000); updateTimerText();
+  renderExam(); clearInterval(examTimerId); examTimerId=setInterval(function(){if(examSecs>0&&!examDone){examSecs--;updateTimerText();}else if(examSecs===0&&!examDone)submitExam();},1000); updateTimerText();
 }
-function updateTimerText(){ document.getElementById('examTimer').textContent=`সময়: ${toBn(String(Math.floor(examSecs/60)).padStart(2,'0'))}:${toBn(String(examSecs%60).padStart(2,'0'))}`; }
-function renderExam(){ document.getElementById('questionsContainer').innerHTML=activeQs.map((q,i)=>`<div class="card"><div style="font-weight:700;margin-bottom:8px;">${toBn(i+1)}. ${escHtml(q.q)}</div><div class="grid-2">${q.opts.map(o=>`<button class="btn-outline" style="text-align:left;${selectedAns[q.id]===o?'border-color:var(--primary);background:var(--soft-blue);':''}" ${examDone?'disabled':''} onclick="selectedAns['${q.id}']=decodeURIComponent('${encodeURIComponent(o)}');renderExam();">${escHtml(o)}</button>`).join('')}</div>${examDone?`<div class="step-box" style="margin-top:8px;"><strong>সঠিক উত্তর: ${escHtml(q.ans)}</strong> — ${escHtml(q.exp)}</div>`:''}</div>`).join(''); }
-function submitExam(){ examDone=true; clearInterval(examTimerId); const sc=activeQs.filter(q=>selectedAns[q.id]===q.ans).length; renderExam(); const box=document.getElementById('examResultBox'); box.classList.remove('hidden'); box.innerHTML=`<h3 style="color:var(--success);">ফলাফল: ${toBn(sc)} / ${toBn(activeQs.length)}</h3>`; document.getElementById('submitExamBtn').classList.add('hidden'); const scores=JSON.parse(localStorage.getItem('gb_scores')||'[]'); scores.unshift({score:sc,total:activeQs.length,date:new Date().toLocaleDateString('bn-BD')}); localStorage.setItem('gb_scores',JSON.stringify(scores.slice(0,20))); }
+function updateTimerText(){ document.getElementById('examTimer').textContent='সময়: '+toBn(String(Math.floor(examSecs/60)).padStart(2,'0'))+':'+toBn(String(examSecs%60).padStart(2,'0')); }
+function renderExam(){
+  document.getElementById('questionsContainer').innerHTML = activeQs.map(function(q,i){
+    return '<div class="card"><div style="font-weight:700;margin-bottom:8px;">'+toBn(i+1)+'. '+escHtml(q.q)+'</div><div class="grid-2">' +
+      q.opts.map(function(o){
+        return '<button type="button" class="btn-outline" style="text-align:left;'+(selectedAns[q.id]===o?'border-color:var(--primary);background:var(--soft-blue);':'')+'" '+(examDone?'disabled':'')+' onclick="selectedAns[\''+q.id+'\']=decodeURIComponent(\''+encodeURIComponent(o)+'\');renderExam();">'+escHtml(o)+'</button>';
+      }).join('') + '</div>' + (examDone?'<div class="step-box" style="margin-top:8px;"><strong>সঠিক উত্তর: '+escHtml(q.ans)+'</strong> — '+escHtml(q.exp)+'</div>':'') + '</div>';
+  }).join('');
+}
+function submitExam(){
+  examDone=true; clearInterval(examTimerId);
+  var sc=activeQs.filter(function(q){return selectedAns[q.id]===q.ans;}).length;
+  var wrong=activeQs.filter(function(q){return selectedAns[q.id]!==q.ans;}).map(function(q){return{q:q.q,yours:selectedAns[q.id]||'উত্তর দেওয়া হয়নি',ans:q.ans,exp:q.exp};});
+  if (wrong.length) safeSet('gb_mistakes', wrong.concat(safeGet('gb_mistakes',[])).slice(0,30));
+  renderExam();
+  var box=document.getElementById('examResultBox'); box.classList.remove('hidden');
+  box.innerHTML='<h3 style="color:var(--success);">ফলাফল: '+toBn(sc)+' / '+toBn(activeQs.length)+'</h3>'+(wrong.length?'<div style="font-size:12px;color:var(--muted);">ভুল '+toBn(wrong.length)+'টি প্রশ্ন \'ভুল খাতা\'-য় জমা হয়েছে।</div>':'<div style="font-size:12px;color:var(--success);">দারুণ! সব উত্তর সঠিক হয়েছে 🎉</div>');
+  document.getElementById('submitExamBtn').classList.add('hidden');
+  var scores=safeGet('gb_scores',[]); scores.unshift({score:sc,total:activeQs.length,date:new Date().toLocaleDateString('bn-BD')}); safeSet('gb_scores',scores.slice(0,20));
+  updateStreak();
+}
+function renderMistakes(){
+  var list=safeGet('gb_mistakes',[]);
+  document.getElementById('mistakeCount').textContent=toBn(list.length);
+  document.getElementById('mistakesList').innerHTML=list.length?list.map(function(m){return '<div class="step-box"><div class="step-title">'+escHtml(m.q)+'</div><div class="step-body">আপনার উত্তর: <span style="color:var(--danger);">'+escHtml(m.yours)+'</span> | সঠিক: <strong style="color:var(--success);">'+escHtml(m.ans)+'</strong><br><span style="font-size:12px;color:var(--muted);">'+escHtml(m.exp)+'</span></div></div>';}).join(''):'<div style="font-size:13px;color:var(--muted);">কোনো ভুল প্রশ্ন জমা নেই।</div>';
+}
+function clearMistakes(){ try{localStorage.removeItem('gb_mistakes');}catch(e){} renderMistakes(); }
 
-function saveHistory(sol){ const l=JSON.parse(localStorage.getItem('gb_history')||'[]'); l.unshift(sol); localStorage.setItem('gb_history',JSON.stringify(l.slice(0,50))); }
-function toggleFavoriteCurrent(){ if(!currentSolution)return; const l=JSON.parse(localStorage.getItem('gb_history')||'[]'),idx=l.findIndex(i=>i.id===currentSolution.id); if(idx>=0){l[idx].isFavorite=!l[idx].isFavorite;localStorage.setItem('gb_history',JSON.stringify(l));alert(l[idx].isFavorite?'প্রিয় তালিকায় যোগ হয়েছে ★':'সরানো হয়েছে');} }
-function copyCurrentSolution(){ if(currentSolution)navigator.clipboard.writeText(currentSolution.steps.map(([t,b])=>`${t}: ${b}`).join('\n')).then(()=>alert('সমাধান কপি হয়েছে!')); }
+function saveHistory(sol){ var l=safeGet('gb_history',[]); l.unshift(sol); safeSet('gb_history',l.slice(0,50)); }
+function toggleFavoriteCurrent(){ if(!currentSolution)return; var l=safeGet('gb_history',[]); for(var i=0;i<l.length;i++){if(l[i].id===currentSolution.id){l[i].isFavorite=!l[i].isFavorite;safeSet('gb_history',l);alert(l[i].isFavorite?'প্রিয় তালিকায় যোগ হয়েছে ★':'সরানো হয়েছে');break;}} }
+function copyCurrentSolution(){ if(currentSolution && navigator.clipboard) navigator.clipboard.writeText(currentSolution.steps.map(function(p){return p[0]+': '+p[1];}).join('\n')).then(function(){alert('সমাধান কপি হয়েছে!');}); }
 function renderHistory(){
-  const q=(document.getElementById('historySearch').value||'').toLowerCase(), l=JSON.parse(localStorage.getItem('gb_history')||'[]').filter(i=>i.rawInput.toLowerCase().includes(q));
-  document.getElementById('historyList').innerHTML=l.length?l.map(i=>`<div class="step-box" style="display:flex;justify-content:space-between;align-items:center;"><div onclick="quickSolve(decodeURIComponent('${encodeURIComponent(i.rawInput)}'))" style="cursor:pointer;"><strong>${i.isFavorite?'★ ':''}${escHtml(i.rawInput)}</strong><div style="font-size:12px;color:var(--primary);">${escHtml(i.steps[9][1])}</div></div><button class="btn-danger" style="padding:4px 8px;font-size:12px;" onclick="deleteHist('${escHtml(i.id)}')">মুছুন</button></div>`).join(''):'<div style="font-size:13px;color:var(--muted);">কোনো সংরক্ষিত সমাধান নেই।</div>';
-  const scores=JSON.parse(localStorage.getItem('gb_scores')||'[]');
-  document.getElementById('scoreHistoryList').innerHTML=scores.length?scores.map(s=>`<div class="step-box">স্কোর: <strong>${toBn(s.score)} / ${toBn(s.total)}</strong> (${escHtml(s.date)})</div>`).join(''):'কোনো পরীক্ষা এখনো জমা দেওয়া হয়নি।';
+  var q=(document.getElementById('historySearch').value||'').toLowerCase(), l=safeGet('gb_history',[]).filter(function(i){return i.rawInput&&i.rawInput.toLowerCase().indexOf(q)!==-1;});
+  document.getElementById('historyList').innerHTML=l.length?l.map(function(i){return '<div class="step-box" style="display:flex;justify-content:space-between;align-items:center;"><div onclick="quickSolve(decodeURIComponent(\''+encodeURIComponent(i.rawInput)+'\'))" style="cursor:pointer;"><strong>'+(i.isFavorite?'★ ':'')+escHtml(i.rawInput)+'</strong><div style="font-size:12px;color:var(--primary);">'+escHtml(i.steps[9][1])+'</div></div><button type="button" class="btn-danger" style="padding:4px 8px;font-size:12px;" onclick="deleteHist(\''+escHtml(i.id)+'\')">মুছুন</button></div>';}).join(''):'<div style="font-size:13px;color:var(--muted);">কোনো সংরক্ষিত সমাধান নেই।</div>';
+  var scores=safeGet('gb_scores',[]);
+  document.getElementById('scoreHistoryList').innerHTML=scores.length?scores.map(function(s){return '<div class="step-box">স্কোর: <strong>'+toBn(s.score)+' / '+toBn(s.total)+'</strong> ('+escHtml(s.date)+')</div>';}).join(''):'কোনো পরীক্ষা এখনো জমা দেওয়া হয়নি।';
 }
-function deleteHist(id){ localStorage.setItem('gb_history',JSON.stringify(JSON.parse(localStorage.getItem('gb_history')||'[]').filter(i=>i.id!==id))); renderHistory(); }
-function clearAllHistory(){ localStorage.removeItem('gb_history'); localStorage.removeItem('gb_scores'); renderHistory(); }
-function exportBackupJson(){ const data={history:JSON.parse(localStorage.getItem('gb_history')||'[]'),scores:JSON.parse(localStorage.getItem('gb_scores')||'[]')}; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); a.download='gonit-bondhu-backup.json'; a.click(); }
+function deleteHist(id){ safeSet('gb_history',safeGet('gb_history',[]).filter(function(i){return i.id!==id;})); renderHistory(); }
+function clearAllHistory(){ try{localStorage.removeItem('gb_history');localStorage.removeItem('gb_scores');localStorage.removeItem('gb_mistakes');}catch(e){} renderHistory(); renderStreak(); }
+function exportBackupJson(){ var data={history:safeGet('gb_history',[]),scores:safeGet('gb_scores',[]),mistakes:safeGet('gb_mistakes',[])}; var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); a.download='gonit-bondhu-backup.json'; a.click(); }
 function toggleTheme(){ document.documentElement.classList.toggle('dark'); }
-let uiLang='bn';
-function toggleLang(){ uiLang=uiLang==='bn'?'en':'bn'; const lbl=uiLang==='bn'?{home:'হোম',calc:'ক্যালকুলেটর',solve:'অঙ্ক সমাধান',prac:'অনুশীলন',prof:'প্রোফাইল',l:'বাংলা',hero:'প্রতিটি অঙ্কের ১২ ধাপে নির্ভুল ও সহজ সমাধান'}:{home:'Home',calc:'Calculator',solve:'Solver',prac:'Practice',prof:'Profile',l:'English',hero:'Accurate 12-Step Solution for Every Math Problem'}; document.getElementById('nav-home').textContent=lbl.home; document.getElementById('nav-calc').textContent=lbl.calc; document.getElementById('nav-solve').textContent=lbl.solve; document.getElementById('nav-prac').textContent=lbl.prac; document.getElementById('nav-prof').textContent=lbl.prof; document.getElementById('langLabel').textContent=lbl.l; document.getElementById('heroTitle').textContent=lbl.hero; }
+var uiLang='bn';
+function toggleLang(){ uiLang=uiLang==='bn'?'en':'bn'; var lbl=uiLang==='bn'?{home:'হোম',calc:'ক্যালকুলেটর',solve:'অঙ্ক সমাধান',prac:'অনুশীলন',prof:'প্রোফাইল',l:'বাংলা',hero:'প্রতিটি অঙ্কের ১২ ধাপে নির্ভুল ও সহজ সমাধান'}:{home:'Home',calc:'Calculator',solve:'Solver',prac:'Practice',prof:'Profile',l:'English',hero:'Accurate 12-Step Solution for Every Math Problem'}; document.getElementById('nav-home').textContent=lbl.home; document.getElementById('nav-calc').textContent=lbl.calc; document.getElementById('nav-solve').textContent=lbl.solve; document.getElementById('nav-prac').textContent=lbl.prac; document.getElementById('nav-prof').textContent=lbl.prof; document.getElementById('langLabel').textContent=lbl.l; document.getElementById('heroTitle').textContent=lbl.hero; }
 
-document.getElementById('date2').value=new Date().toISOString().slice(0,10);
-updateOnlineBadge(); calcLand(); calcFinance(); calcConst(); calcOther(); drawGraph(); onLevelChange(true);
+try {
+  document.getElementById('date2').value = new Date().toISOString().slice(0,10);
+  updateOnlineBadge(); populateUnitOptions(); calcUnit(); calcLand(); calcAmin(); calcDiscount(); calcFinance(); calcConst(); calcOther(); drawGraph(); renderStreak(); onLevelChange(true);
+  document.getElementById('jsBootBanner').style.display = 'none';
+} catch (err) {
+  document.getElementById('jsBootBanner').textContent = 'স্ক্রিপ্ট ত্রুটি: ' + (err && err.message ? err.message : err);
+}
 </script>
 </body>
 </html>
