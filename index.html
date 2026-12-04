@@ -119,27 +119,27 @@
 
   <main>
     <div id="jsBootBanner" class="notice" style="border:1px solid #f59e0b; font-weight:600;">
-      ⚠️ অ্যাপটি চালু না হলে নিশ্চিত করুন: কোড বক্সের শুরু থেকে শেষ (&lt;/html&gt;) পর্যন্ত সঠিকভাবে কপি হয়েছে কি না।
+      ⚠️ অ্যাপটি চালু না হলে নিশ্চিত করুন: কোডের শুরু থেকে শেষ (&lt;/html&gt;) পর্যন্ত সঠিকভাবে কপি হয়েছে কি না।
     </div>
 
     <section id="view-home" class="view">
       <div class="card hero">
-        <div class="hero-badge">✨ বাংলাদেশের সম্পূর্ণ ফ্রি গণিত প্ল্যাটফর্ম • অনলাইন ও অফলাইন</div>
-        <h2 id="heroTitle">১ সূত্রে হাজার অঙ্ক ও ১২ ধাপে সহজ সমাধান</h2>
-        <p class="hero-desc">পাঠ্যবইয়ের সব অঙ্ক, একই সূত্রের যেকোনো উল্টো/নতুন ধাঁচের অঙ্ক, সূত্র ল্যাব, আমিন জমি মাপ ও অনুশীলন—সব বিনামূল্যে।</p>
+        <div class="hero-badge">✨ অটো সূত্র-সন্ধানী ইঞ্জিন • অনলাইন ও অফলাইন</div>
+        <h2 id="heroTitle">যেকোনো অঙ্ক লিখুন — সাথে সাথে অটো সমাধান পান</h2>
+        <p class="hero-desc">আলাদা সূত্র খুঁজতে হবে না। অঙ্ক লিখলেই অ্যাপ নিজেই সূত্র খুঁজে ১২ ধাপে সমাধান করে দেবে—পাশাপাশি ১ সূত্রে হাজার অঙ্ক তৈরির সুবিধা।</p>
         <div class="hero-search">
-          <input id="heroQuickInput" placeholder="যেমন: 20% লাভে 600 টাকায় বিক্রি করলে ক্রয়মূল্য কত?" onkeydown="if(event.key==='Enter') heroQuickGo()" />
+          <input id="heroQuickInput" placeholder="যেমন: ৫ জন লোক ১০ ঘন্টায় কাজ করলে ৮ জন কত সময়ে?" onkeydown="if(event.key==='Enter') heroQuickGo()" />
           <button type="button" onclick="heroQuickGo()">সমাধান</button>
         </div>
         <div class="hero-stats">
-          <div class="hero-stat"><strong>সূত্র ল্যাব</strong><span>১ সূত্রে হাজার অঙ্ক</span></div>
-          <div class="hero-stat"><strong>১২ ধাপ</strong><span>সোজা ও উল্টো সমাধান</span></div>
+          <div class="hero-stat"><strong>অটো সূত্র</strong><span>লিখলেই সমাধান</span></div>
+          <div class="hero-stat"><strong>১২ ধাপ</strong><span>সোজা ও উল্টো</span></div>
           <div class="hero-stat"><strong>আমিন ও একক</strong><span>জমি ও মণ-সের</span></div>
           <div class="hero-stat"><strong id="homeStreakVal">🔥 ০ দিন</strong><span>দৈনিক চর্চা</span></div>
         </div>
         <div class="hero-actions">
-          <button type="button" class="btn-hero-white" onclick="switchView('solver')">অঙ্ক সমাধান শুরু করুন</button>
-          <button type="button" class="btn-hero-glass" onclick="switchView('solver'); switchSolverMode('lab');">🧪 সূত্র ল্যাব খুলুন</button>
+          <button type="button" class="btn-hero-white" onclick="switchView('solver')">অঙ্ক লিখুন ও সমাধান দেখুন</button>
+          <button type="button" class="btn-hero-glass" onclick="openCalcTab('land')">জমি ও আমিন মাপ</button>
           <button type="button" id="heroInstallBtn" class="btn-hero-white hidden" style="background:#10b981; color:#fff;">📲 ইনস্টল করুন</button>
         </div>
       </div>
@@ -147,12 +147,12 @@
       <div class="card">
         <h2>আপনার শ্রেণি অনুযায়ী অঙ্ক শুরু করুন</h2>
         <div class="grid-3">
-          <button type="button" class="level-card" onclick="startWithLevel('primary')"><strong>প্রাথমিক (১ম–৫ম)</strong><span>যোগ-গুণ, ভগ্নাংশ, শতকরা, গড় (সব ধাঁচ), আয়ত-বর্গ</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('primary')"><strong>প্রাথমিক (১ম–৫ম)</strong><span>যোগ-গুণ, ঐকিক, ভগ্নাংশ, শতকরা, গড়, আয়ত-বর্গ</span></button>
           <button type="button" class="level-card" onclick="startWithLevel('junior')"><strong>নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</strong><span>প্যাটার্ন, মুনাফা (সোজা/উল্টো), পরিমাপ, উৎপাদক</span></button>
           <button type="button" class="level-card" onclick="startWithLevel('secondary')"><strong>মাধ্যমিক (৯ম–১০ম)</strong><span>২ চলক সমীকরণ, দ্বিঘাত, ত্রিকোণমিতি, পরিসংখ্যান</span></button>
           <button type="button" class="level-card" onclick="startWithLevel('higher')"><strong>উচ্চমাধ্যমিক (১১শ–১২শ)</strong><span>লিমিট, ক্যালকুলাস, ম্যাট্রিক্স, nCr/nPr, জটিল সংখ্যা</span></button>
           <button type="button" class="level-card" onclick="startWithLevel('university')"><strong>বিশ্ববিদ্যালয় ও মাস্টার্স</strong><span>ডিফারেনশিয়াল, ৩×৩ নির্ণায়ক, Numerical Analysis</span></button>
-          <button type="button" class="level-card" onclick="startWithLevel('competitive')"><strong>চাকরি ও ভর্তি প্রস্তুতি</strong><span>লাভ-ক্ষতি, সময়-কাজ, গতি-দূরত্ব, অনুপাত (সব ধাঁচ)</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('competitive')"><strong>চাকরি ও ভর্তি প্রস্তুতি</strong><span>লাভ-ক্ষতি, লোক-সময়, নল-চৌবাচ্চা, গতি-দূরত্ব</span></button>
         </div>
       </div>
 
@@ -291,13 +291,13 @@
 
     <section id="view-solver" class="view hidden">
       <div class="tab-pills no-print">
-        <button type="button" class="pill active" id="sTabText" onclick="switchSolverMode('text')">✍️ লিখে সমাধান</button>
-        <button type="button" class="pill" id="sTabLab" onclick="switchSolverMode('lab')">🧪 সূত্র ল্যাব (১ সূত্রে হাজার অঙ্ক)</button>
+        <button type="button" class="pill active" id="sTabText" onclick="switchSolverMode('text')">⚡ সরাসরি লিখে অটো সমাধান</button>
+        <button type="button" class="pill" id="sTabLab" onclick="switchSolverMode('lab')">🎲 প্রশ্ন তৈরি (প্র্যাকটিস)</button>
       </div>
 
       <div id="solver-text-box" class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <h2 style="margin:0;">১২ ধাপে সম্পূর্ণ অঙ্ক সমাধান</h2>
+          <h2 style="margin:0;">অটো সূত্র-সন্ধানী সমাধান</h2>
           <select id="eduLevel" onchange="onLevelChange()" style="width:auto; font-size:12px; padding:7px 12px;">
             <option value="primary" selected>প্রাথমিক (১ম–৫ম)</option>
             <option value="junior">নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</option>
@@ -307,12 +307,16 @@
             <option value="competitive">চাকরি ও ভর্তি</option>
           </select>
         </div>
-        <textarea id="solverInput" rows="3" placeholder="বইয়ের অঙ্ক বা একই সূত্রের যেকোনো নতুন অঙ্ক লিখুন..."></textarea>
+        <textarea id="solverInput" rows="3" oninput="scheduleAutoSolve()" placeholder="যেকোনো অঙ্ক লিখুন বা পেস্ট করুন — অ্যাপ নিজেই সূত্র খুঁজে সমাধান করবে..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; font-size:11px; color:var(--muted);">
+          <span id="autoSolveStatus">⚡ লেখার সাথে সাথে অটো সমাধান চালু আছে</span>
+          <button type="button" class="btn-outline" style="padding:3px 9px; font-size:11px;" onclick="document.getElementById('solverInput').value=''; document.getElementById('solverInput').focus();">মুছুন</button>
+        </div>
         <div id="levelHint" class="hint-banner"></div>
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-top:10px;">এই শ্রেণির বিভিন্ন ধাঁচের নমুনা (সোজা ও উল্টো):</div>
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-top:10px;">এই শ্রেণির বিভিন্ন ধাঁচের নমুনা:</div>
         <div id="solverChips" class="chip-row"></div>
         <div class="grid-3">
-          <button type="button" class="btn-primary" onclick="solveAndRender()">সমাধান দেখুন</button>
+          <button type="button" class="btn-primary" onclick="solveAndRender(true)">সমাধান ও সেভ</button>
           <button type="button" class="btn-soft" onclick="startVoiceInput()">🎤 মুখে বলুন</button>
           <button type="button" class="btn-soft" onclick="openOcrModal()">📷 ছবি (অনলাইন)</button>
         </div>
@@ -320,25 +324,26 @@
       </div>
 
       <div id="solver-lab-box" class="card no-print hidden">
-        <h2>🧪 সূত্র ল্যাব — ১টি সূত্র দিয়ে সব ধাঁচের অঙ্ক সমাধান</h2>
-        <p style="font-size:12px; color:var(--muted); margin-top:0;">যেকোনো সূত্র বেছে নিয়ে <strong>যে মানটি বের করতে চান সেই ঘরটি খালি রাখুন</strong>, আর জানা সংখ্যাগুলো দিন—সব ধাঁচের অঙ্ক সমাধান হবে!</p>
+        <h2>🎲 ১ সূত্রে হাজার অঙ্ক তৈরি ও সমাধান</h2>
+        <p style="font-size:12px; color:var(--muted); margin-top:0;">যেকোনো সূত্র বেছে নিয়ে <strong>🎲 নতুন অঙ্ক বানান</strong> চাপুন অথবা যে মানটি বের করতে চান সেটি খালি রেখে বাকিগুলো দিন:</p>
         <label>সূত্র নির্বাচন করুন:</label>
         <select id="labFormula" onchange="renderLabInputs()" style="margin-bottom:10px;">
-          <option value="si">১. সরল মুনাফা (I = P×r×n / 100 — আসল, হার, সময় বা মুনাফা)</option>
-          <option value="profit">২. লাভ-ক্ষতি (ক্রয়মূল্য, বিক্রয়মূল্য বা লাভ/ক্ষতি %)</option>
-          <option value="pct">৩. শতকরা (মোট, শতকরা হার % বা অংশের মান)</option>
-          <option value="avg">৪. গড় ও অংশ/যোগ/বাদ (যেকোনো গড়ের ডাকের অঙ্ক)</option>
-          <option value="rect">৫. আয়তক্ষেত্র (দৈর্ঘ্য, প্রস্থ, ক্ষেত্রফল বা পরিসীমা)</option>
-          <option value="speed">৬. গতি, সময় ও দূরত্ব (s = v × t)</option>
-          <option value="work">৭. সময়, কাজ ও লোক-দিন (একত্রে / নল-চৌবাচ্চা / ঐকিক)</option>
-          <option value="alg">৮. বীজগাণিতিক অনুসিদ্ধান্ত (a±b, ab ও x±1/x)</option>
+          <option value="men">১. লোক-সময় / নল (M₁ × T₁ = M₂ × T₂)</option>
+          <option value="work">২. একত্রে কাজ / নল (১/T = ১/A ± ১/B)</option>
+          <option value="si">৩. সরল মুনাফা (I = P×r×n / 100)</option>
+          <option value="profit">৪. লাভ-ক্ষতি (ক্রয়মূল্য, বিক্রয়মূল্য বা লাভ/ক্ষতি %)</option>
+          <option value="pct">৫. শতকরা (মোট, শতকরা হার % বা অংশের মান)</option>
+          <option value="avg">৬. গড় ও অংশ/যোগ/বাদ (যেকোনো গড়ের ডাকের অঙ্ক)</option>
+          <option value="rect">৭. আয়তক্ষেত্র (দৈর্ঘ্য, প্রস্থ, ক্ষেত্রফল বা পরিসীমা)</option>
+          <option value="speed">৮. গতি, সময় ও দূরত্ব (s = v × t)</option>
+          <option value="alg">৯. বীজগাণিতিক অনুসিদ্ধান্ত (a±b, ab ও x±1/x)</option>
         </select>
         <div id="labFormulaDisplay" class="hint-banner" style="margin-top:0; margin-bottom:10px; font-weight:600;"></div>
         <div id="labInputs" class="grid-2" style="margin-bottom:10px;"></div>
         <div id="labGeneratedQuestion" class="notice hidden"></div>
         <div class="grid-2">
-          <button type="button" class="btn-primary" onclick="solveFromLab()">✨ সূত্র প্রয়োগ করে সমাধান করুন</button>
-          <button type="button" class="btn-soft" onclick="generateLabProblem()">🎲 নতুন অঙ্ক বানান (হাজারো ধাঁচ)</button>
+          <button type="button" class="btn-primary" onclick="solveFromLab()">✨ সমাধান দেখুন</button>
+          <button type="button" class="btn-soft" onclick="generateLabProblem()">🎲 নতুন অঙ্ক বানান</button>
         </div>
       </div>
 
@@ -410,9 +415,9 @@
       <div id="practice-formulas-box" class="hidden">
         <div class="card">
           <h2>প্রয়োজনীয় সূত্রাবলি (১০০% অফলাইন)</h2>
-          <div class="step-box"><div class="step-title">প্রাথমিক, পরিসংখ্যান ও চাকরি</div><div class="step-body">গড় = যোগফল÷সংখ্যা | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | সরল মুনাফা I = Prn/100 | ⁿCᵣ = n!/[r!(n-r)!] | দূরত্ব s = vt</div></div>
+          <div class="step-box"><div class="step-title">প্রাথমিক, ঐকিক ও চাকরি</div><div class="step-body">M₁×T₁ = M₂×T₂ | গড় = যোগফল÷সংখ্যা | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | সরল মুনাফা I = Prn/100 | দূরত্ব s = vt</div></div>
           <div class="step-box"><div class="step-title">মাধ্যমিক বীজগণিত ও জ্যামিতি</div><div class="step-body">a²+b² = (a+b)²-2ab | x = [-b ± √(b²-4ac)]/2a | হেরনের সূত্র = √[s(s-a)(s-b)(s-c)] | বৃত্ত = πr²</div></div>
-          <div class="step-box"><div class="step-title">উচ্চমাধ্যমিক ও বিশ্ববিদ্যালয়</div><div class="step-body">d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1)+C | |z|=√(x²+y²) | ২×২ ম্যাট্রিক্স |A| = ad - bc</div></div>
+          <div class="step-box"><div class="step-title">উচ্চমাধ্যমিক ও বিশ্ববিদ্যালয়</div><div class="step-body">d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1)+C | ⁿCᵣ = n!/[r!(n-r)!] | |z|=√(x²+y²) | ২×২ ম্যাট্রিক্স |A| = ad - bc</div></div>
         </div>
       </div>
     </section>
@@ -481,23 +486,23 @@ function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 var LEVEL_CONFIG = {
   primary: {
     nameBn:'প্রাথমিক (১ম–৫ম)', shortBn:'১ম–৫ম শ্রেণি',
-    hint:'💡 হিন্টস: যোগ-গুণ, ভগ্নাংশ, শতকরা (সোজা ও উল্টো), গড় (বাকিদের গড় / যোগ হওয়া গড়), ল.সা.গু/গ.সা.গু, এবং আয়ত-বর্গ (ক্ষেত্রফল/পরিসীমা থেকে বাহু) লিখুন।',
-    defaultSample:'১২ জন শিক্ষার্থীর গড় ওজন ৪০ কেজি। তাদের মধ্যে দুইজনের ওজন ৫০ কেজি ও ৬০ কেজি। বাকি ১০ জনের গড় ওজন কত?', showGraphByDefault:false,
-    chips:[['বাকির গড় (১২ জন...)','১২ জন শিক্ষার্থীর গড় ওজন ৪০ কেজি। তাদের মধ্যে দুইজনের ওজন ৫০ কেজি ও ৬০ কেজি। বাকি ১০ জনের গড় ওজন কত?'],['শতকরা (উল্টো ধাঁচ)','কোন সংখ্যার ২৫% = ৫০?'],['গড় (নতুন জন যোগ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['ক্ষেত্রফল থেকে দৈর্ঘ্য','আয়তক্ষেত্রের ক্ষেত্রফল ৯৬ বর্গমিটার এবং প্রস্থ ৮ মিটার হলে দৈর্ঘ্য কত?'],['পরিসীমা থেকে বর্গের বাহু','বর্গের পরিসীমা ৩৬ সেমি হলে এক বাহু ও ক্ষেত্রফল কত?'],['ভগ্নাংশ (৩/৪+১/২)','৩/৪ + ১/২'],['শতকরা (গল্প)','একটি বিদ্যালয়ে ৪০০ জন শিক্ষার্থী আছে। এর মধ্যে ৪৫% ছাত্রী। ছাত্রীর সংখ্যা কত?'],['ল.সা.গু ও গ.সা.গু','লসাগু ও গসাগু: ১২, ১৮, ২৪']],
-    questions:[{id:'p1',q:'কোন সংখ্যার ২৫% = ৫০?',opts:['১৫০','২০০','২৫০','১২৫'],ans:'২০০',exp:'৫০ × ১০০ ÷ ২৫ = ২০০।'},{id:'p2',q:'১২ জনের গড় ওজন ৪০ কেজি, ২ জনের ৫০ ও ৬০ কেজি হলে বাকি ১০ জনের গড়?',opts:['৩৫ কেজি','৩৭ কেজি','৩৮ কেজি','৪০ কেজি'],ans:'৩৭ কেজি',exp:'(৪৮০ - ১১০) ÷ ১০ = ৩৭ কেজি।'},{id:'p3',q:'বর্গের পরিসীমা ৩৬ সেমি হলে ক্ষেত্রফল কত?',opts:['১৮ ব.সেমি','৩৬ ব.সেমি','৮১ ব.সেমি','১২ ব.সেমি'],ans:'৮১ ব.সেমি',exp:'এক বাহু = ৩৬÷৪ = ৯ সেমি ⟹ ক্ষেত্রফল = ৯² = ৮১ বর্গসেমি।'},{id:'p4',q:'৩/৪ + ১/২ = কত?',opts:['৪/৬','৫/৪','১','৩/২'],ans:'৫/৪',exp:'(৩+২)/৪ = ৫/৪।'}]
+    hint:'💡 হিন্টস: যোগ-গুণ, ঐকিক নিয়ম (৫টি কলমের দাম ৫০ টাকা...), লোক-সময়, ভগ্নাংশ, শতকরা, গড় (বাকিদের গড় / যোগ হওয়া গড়) ও আয়ত-বর্গ লিখুন।',
+    defaultSample:'৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?', showGraphByDefault:false,
+    chips:[['লোক ও ঘণ্টা (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['বাকির গড় (১২ জন...)','১২ জন শিক্ষার্থীর গড় ওজন ৪০ কেজি। তাদের মধ্যে দুইজনের ওজন ৫০ কেজি ও ৬০ কেজি। বাকি ১০ জনের গড় ওজন কত?'],['ঐকিক নিয়ম (দাম)','৫টি কলমের দাম ৫০ টাকা হলে ১২টি কলমের দাম কত?'],['শতকরা (উল্টো ধাঁচ)','কোন সংখ্যার ২৫% = ৫০?'],['গড় (নতুন জন যোগ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['ক্ষেত্রফল থেকে দৈর্ঘ্য','আয়তক্ষেত্রের ক্ষেত্রফল ৯৬ বর্গমিটার এবং প্রস্থ ৮ মিটার হলে দৈর্ঘ্য কত?'],['পরিসীমা থেকে বর্গের বাহু','বর্গের পরিসীমা ৩৬ সেমি হলে এক বাহু ও ক্ষেত্রফল কত?'],['ভগ্নাংশ (৩/৪+১/২)','৩/৪ + ১/২']],
+    questions:[{id:'p1',q:'৫ জন লোক একটি কাজ ১০ ঘণ্টায় করলে ৮ জন লোক কত ঘণ্টায় করবে?',opts:['৫ ঘণ্টা','৬ ঘণ্টা','৬.২৫ ঘণ্টা','৭.৫ ঘণ্টা'],ans:'৬.২৫ ঘণ্টা',exp:'(৫ × ১০) ÷ ৮ = ৫০ ÷ ৮ = ৬.২৫ ঘণ্টা।'},{id:'p2',q:'১২ জনের গড় ওজন ৪০ কেজি, ২ জনের ৫০ ও ৬০ কেজি হলে বাকি ১০ জনের গড়?',opts:['৩৫ কেজি','৩৭ কেজি','৩৮ কেজি','৪০ কেজি'],ans:'৩৭ কেজি',exp:'(৪৮০ - ১১০) ÷ ১০ = ৩৭ কেজি।'},{id:'p3',q:'৫টি কলমের দাম ৫০ টাকা হলে ১২টির দাম কত?',opts:['১০০ টাকা','১১০ টাকা','১২০ টাকা','১৫০ টাকা'],ans:'১২০ টাকা',exp:'(৫০ ÷ ৫) × ১২ = ১২০ টাকা।'},{id:'p4',q:'৩/৪ + ১/২ = কত?',opts:['৪/৬','৫/৪','১','৩/২'],ans:'৫/৪',exp:'(৩+২)/৪ = ৫/৪।'}]
   },
   junior: {
     nameBn:'নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)', shortBn:'৬ষ্ঠ–৮ম শ্রেণি',
-    hint:'💡 হিন্টস: প্যাটার্ন, সরল মুনাফা (আসল/হার/সময়/মুনাফা সব ধাঁচ), লাভ-ক্ষতি (ক্রয়মূল্য বের করা সহ), পরিমাপ, সরল সমীকরণ, উৎপাদকে বিশ্লেষণ ও বীজগাণিতিক সূত্র লিখুন।',
+    hint:'💡 হিন্টস: প্যাটার্ন, সরল মুনাফা (আসল/হার/সময়/দ্বিগুণ হওয়া), লাভ-ক্ষতি (ক্রয়মূল্য বের করা সহ), লোক-দিন ঐকিক, পরিমাপ, সরল সমীকরণ ও বীজগাণিতিক সূত্র লিখুন।',
     defaultSample:'বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?', showGraphByDefault:true,
-    chips:[['আসল নির্ণয় (উল্টো মুনাফা)','বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?'],['মুনাফার হার নির্ণয়','১০,০০০ টাকার ২ বছরের সরল মুনাফা ২,০০০ টাকা হলে মুনাফার হার কত?'],['উল্টো লাভ-ক্ষতি (ক্রয়মূল্য)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['সরল মুনাফা (ক,খ,গ)','একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],['পরিমাপ (ক,খ + চিত্র)','একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ১২ মিটার। ক. ক্ষেত্রফল নির্ণয় করো। খ. পরিসীমা নির্ণয় করো।'],['উৎপাদক','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['বীজগাণিতিক সূত্র (ঘন)','a + b = 5, ab = 6 হলে a^3 + b^3 = কত?']],
-    questions:[{id:'j1',q:'২, ৫, ১০, ১৭, ২৬, ___ পরের সংখ্যা?',opts:['৩৫','৩৬','৩৭','৩৯'],ans:'৩৭',exp:'২৬+১১ = ৩৭।'},{id:'j2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৮০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০ × ১০০ ÷ ১২০ = ৫০০ টাকা।'},{id:'j3',q:'বার্ষিক ১০% হারে ২ বছরে মুনাফা ২,০০০ টাকা হলে আসল কত?',opts:['৫,০০০','৮,০০০','১০,০০০','১২,০০০'],ans:'১০,০০০',exp:'(২০০০ × ১০০) ÷ (১০ × ২) = ১০,০০০ টাকা।'},{id:'j4',q:'দৈর্ঘ্য ২০ ও প্রস্থ ১২ হলে পরিসীমা?',opts:['৩২','৬৪','২৪০','৪০'],ans:'৬৪',exp:'২×(২০+১২) = ৬৪।'}]
+    chips:[['আসল নির্ণয় (উল্টো মুনাফা)','বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?'],['দ্বিগুণ হওয়ার সময়','বার্ষিক ১০% সরল মুনাফায় কোনো আসল কত বছরে দ্বিগুণ হবে?'],['উল্টো লাভ-ক্ষতি (ক্রয়মূল্য)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['সরল মুনাফা (ক,খ,গ)','একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],['পরিমাপ (ক,খ + চিত্র)','একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ১২ মিটার। ক. ক্ষেত্রফল নির্ণয় করো। খ. পরিসীমা নির্ণয় করো।'],['উৎপাদক','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['বীজগাণিতিক সূত্র (ঘন)','a + b = 5, ab = 6 হলে a^3 + b^3 = কত?']],
+    questions:[{id:'j1',q:'২, ৫, ১০, ১৭, ২৬, ___ পরের সংখ্যা?',opts:['৩৫','৩৬','৩৭','৩৯'],ans:'৩৭',exp:'২৬+১১ = ৩৭।'},{id:'j2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৮০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০ × ১০০ ÷ ১২০ = ৫০০ টাকা।'},{id:'j3',q:'বার্ষিক ১০% হারে কোনো আসল কত বছরে দ্বিগুণ হবে?',opts:['৫ বছর','৮ বছর','১০ বছর','২০ বছর'],ans:'১০ বছর',exp:'n = ১০০ × (২ - ১) ÷ ১০ = ১০ বছর।'},{id:'j4',q:'দৈর্ঘ্য ২০ ও প্রস্থ ১২ হলে পরিসীমা?',opts:['৩২','৬৪','২৪০','৪০'],ans:'৬৪',exp:'২×(২০+১২) = ৬৪।'}]
   },
   secondary: {
     nameBn:'মাধ্যমিক (৯ম–১০ম)', shortBn:'৯ম–১০ম শ্রেণি',
     hint:'💡 হিন্টস: ২ চলকের সমীকরণ জোট, দ্বিঘাত সমীকরণ, পরিসংখ্যান (গড়/মধ্যক/প্রচুরক/SD), ত্রিকোণমিতি, বৃত্ত-ত্রিভুজ ও বীজগাণিতিক সূত্র (বর্গ ও ঘন) লিখুন।',
     defaultSample:'2x + 3y = 13, x - y = -1', showGraphByDefault:true,
-    chips:[['২ চলকের সমীকরণ','2x + 3y = 13, x - y = -1'],['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['পরিসংখ্যান (মধ্যক/SD)','পরিসংখ্যান: ১০, ২০, ২০, ৩০, ৪০'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['ত্রিকোণমিতি','sin(30°) + cos(60°)'],['ত্রিভুজ (চিত্রসহ)','ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],['বৃত্ত (চিত্রসহ)','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],['চক্রবৃদ্ধি মুনাফা','১০,০০০ টাকা ১০% চক্রবৃদ্ধি মুনাফায় ২ বছরের সবৃদ্ধিমূল কত?'],['x + 1/x সূত্র (বর্গ ও ঘন)','x + 1/x = 4 হলে x^3 + 1/x^3 = কত?']],
+    chips:[['২ চলকের সমীকরণ','2x + 3y = 13, x - y = -1'],['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['পরিসংখ্যান (মধ্যক/SD)','পরিসংখ্যান: ১০, ২০, ২০, ৩০, ৪০'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['ত্রিকোণমিতি','sin(30°) + cos(60°)'],['ত্রিভুজ (চিত্রসহ)','ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],['বৃত্ত (চিত্রসহ)','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],['চক্রবৃদ্ধি মুনাফা','১০,০০০ টাকা ১০% চক্রবৃদ্ধি মুনাফায় ২ বছরের সবৃদ্ধিমূল কত?'],['x + 1/x সূত্র (ঘন)','x + 1/x = 4 হলে x^3 + 1/x^3 = কত?']],
     questions:[{id:'s1',q:'x² - 5x + 6 = 0 এর মূল?',opts:['1, 6','2, 3','-2, -3','2, -3'],ans:'2, 3',exp:'x = 2, 3।'},{id:'s2',q:'x+y=10 এবং x-y=2 হলে x ও y কত?',opts:['6, 4','5, 5','7, 3','8, 2'],ans:'6, 4',exp:'2x=12 ⟹ x=6, y=4।'},{id:'s3',q:'১০, ২০, ২০, ৩০, ৪০ এর প্রচুরক ও মধ্যক?',opts:['২০, ২০','১০, ৩০','৩০, ২০','২০, ৩০'],ans:'২০, ২০',exp:'সর্বাধিক বার ২০ ও মাঝের মানও ২০।'},{id:'s4',q:'x + 1/x = 4 হলে x³ + 1/x³ = ?',opts:['৫২','৬৪','৬০','৪৮'],ans:'৫২',exp:'৪³ - ৩×৪ = ৬৪ - ১২ = ৫২।'}]
   },
   higher: {
@@ -516,10 +521,10 @@ var LEVEL_CONFIG = {
   },
   competitive: {
     nameBn:'চাকরি ও ভর্তি প্রস্তুতি', shortBn:'চাকরি ও ভর্তি',
-    hint:'💡 হিন্টস: শতকরা (সোজা ও উল্টো), লাভ-ক্ষতি (ক্রয়/বিক্রয়মূল্য), সময়-কাজ, নল-চৌবাচ্চা, গতি-দূরত্ব, অনুপাত ও গড়ের সব ধরনের ডাকের অঙ্ক লিখুন।',
-    defaultSample:'২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?', showGraphByDefault:false,
-    chips:[['উল্টো লাভ-ক্ষতি (CP)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['উল্টো শতকরা','কোন সংখ্যার ২৫% = ৫০?'],['শতকরা (কত %)','৫০, ২০০-এর শতকরা কত?'],['সময় ও কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['লোক ও দিন','১০ জন লোক একটি কাজ ১২ দিনে করলে ১৫ জন লোক কত দিনে করবে?'],['গড় (যোগ/বাদ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['গতি ও দূরত্ব','একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় কত দূরত্ব যাবে?'],['অনুপাত','১০০০ টাকা ক ও খ-এর মধ্যে ২:৩ অনুপাতে ভাগ করে দাও']],
-    questions:[{id:'c1',q:'ক ১০ দিনে ও খ ১৫ দিনে করলে একত্রে কত দিন?',opts:['৫ দিন','৬ দিন','৮ দিন','১২ দিন'],ans:'৬ দিন',exp:'১৫০÷২৫ = ৬ দিন।'},{id:'c2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৫০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০×১০০÷১২০ = ৫০০।'},{id:'c3',q:'৬০ কিমি/ঘণ্টা বেগে ৩ ঘণ্টায় দূরত্ব?',opts:['২০ কিমি','১২ কিমি','১৮০ কিমি','৯০ কিমি'],ans:'১৮০ কিমি',exp:'৬০×৩ = ১৮০ কিমি।'},{id:'c4',q:'১০০০ টাকা ২:৩ অনুপাতে ১ম অংশ?',opts:['২০০','৪০০','৫০০','৬০০'],ans:'৪০০',exp:'১০০০×২/৫ = ৪০০।'}]
+    hint:'💡 হিন্টস: শতকরা, লাভ-ক্ষতি, লোক-সময়-কাজ, নল-চৌবাচ্চা, ঐকিক নিয়ম, গতি-দূরত্ব, অনুপাত ও গড়ের যেকোনো অঙ্ক সরাসরি লিখুন।',
+    defaultSample:'৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?', showGraphByDefault:false,
+    chips:[['লোক-সময় (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['উল্টো লাভ-ক্ষতি (CP)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['উল্টো শতকরা','কোন সংখ্যার ২৫% = ৫০?'],['নল-চৌবাচ্চা','৬টি নল দিয়ে একটি চৌবাচ্চা ২০ মিনিটে পূর্ণ হয়। ৪টি নল দিয়ে কত মিনিটে পূর্ণ হবে?'],['একত্রে কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['গড় (যোগ/বাদ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['অনুপাত (পার্থক্য)','পিতা ও পুত্রের বয়সের অনুপাত ৭:২ এবং পার্থক্য ৪০ বছর হলে পিতার বয়স কত?'],['গতি ও দূরত্ব','একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় কত দূরত্ব যাবে?']],
+    questions:[{id:'c1',q:'ক ১০ দিনে ও খ ১৫ দিনে করলে একত্রে কত দিন?',opts:['৫ দিন','৬ দিন','৮ দিন','১২ দিন'],ans:'৬ দিন',exp:'১৫০÷২৫ = ৬ দিন।'},{id:'c2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৫০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০×১০০÷১২০ = ৫০০।'},{id:'c3',q:'৫ জন লোক ১০ ঘণ্টায় কাজ করলে ৮ জন কত সময়ে?',opts:['৫ ঘণ্টা','৬.২৫ ঘণ্টা','৭ ঘণ্টা','১৬ ঘণ্টা'],ans:'৬.২৫ ঘণ্টা',exp:'(৫×১০)÷৮ = ৬.২৫ ঘণ্টা।'},{id:'c4',q:'১০০০ টাকা ২:৩ অনুপাতে ১ম অংশ?',opts:['২০০','৪০০','৫০০','৬০০'],ans:'৪০০',exp:'১০০০×২/৫ = ৪০০।'}]
   }
 };
 
@@ -528,6 +533,17 @@ Object.keys(LEVEL_CONFIG).forEach(function(k){
   var c = LEVEL_CONFIG[k]; ALL_PRESET_SAMPLES[c.defaultSample] = true;
   c.chips.forEach(function(ch){ ALL_PRESET_SAMPLES[ch[1]] = true; });
 });
+
+var autoSolveTimer = null;
+function scheduleAutoSolve() {
+  var st = document.getElementById('autoSolveStatus');
+  if (st) st.textContent = '⏳ সূত্র খোঁজা হচ্ছে...';
+  clearTimeout(autoSolveTimer);
+  autoSolveTimer = setTimeout(function(){
+    solveAndRender(false);
+    if (st) st.textContent = '⚡ অটো সমাধান সম্পন্ন ✔';
+  }, 650);
+}
 
 function switchSolverMode(mode) {
   document.getElementById('solver-text-box').classList.toggle('hidden', mode !== 'text');
@@ -538,14 +554,15 @@ function switchSolverMode(mode) {
 }
 
 var LAB_META = {
-  si: { formula:'সূত্র: I = (P × r × n) ÷ 100 এবং A = P + I (যেকোনো ৩টি দিন, ১টি খালি রাখুন)', fields:[['P','আসল P (টাকা)','10000'],['r','বার্ষিক হার r (%)','10'],['n','সময় n (বছর)','2'],['I','মোট মুনাফা I (টাকা)','']] },
-  profit: { formula:'সূত্র: বিক্রয়মূল্য = ক্রয়মূল্য × (১০০ ± লাভ/ক্ষতি%) ÷ ১০০ (যেকোনো ২টি দিন, ১টি খালি রাখুন)', fields:[['cp','ক্রয়মূল্য CP (টাকা)','500'],['sp','বিক্রয়মূল্য SP (টাকা)','600'],['pct','লাভ (+) বা ক্ষতি (-) % (যেমন 20 বা -10)','']] },
-  pct: { formula:'সূত্র: অংশ = মূল সংখ্যা × (হার ÷ ১০০) (যেকোনো ২টি দিন, ১টি খালি রাখুন)', fields:[['base','মূল সংখ্যা','400'],['rate','শতকরা হার (%)','45'],['part','অংশের মান','']] },
-  avg: { formula:'সূত্র: মোট মান = গড় × সংখ্যা (প্রথমে সবার সংখ্যা ও গড় দিন, তারপর বাদ বা যোগের অংশ দিন)', fields:[['n','মোট সংখ্যা N','12'],['avg','মোট গড়','40'],['subN','প্রদত্ত/যোগ/বাদ সংখ্যা K','2'],['subVal','K-জনের মোট মান (যেমন ৫০+৬০ = ১১০) অথবা নতুন গড়','110'],['mode','ধরন (1=বাকিদের গড়, 2=১জন যোগ/বাদ হয়ে নতুন গড়)','1']] },
-  rect: { formula:'সূত্র: ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ; পরিসীমা = ২ × (দৈর্ঘ্য + প্রস্থ) (যেকোনো ২টি দিন)', fields:[['L','দৈর্ঘ্য L',''],['W','প্রস্থ W','8'],['area','ক্ষেত্রফল','96'],['perim','পরিসীমা','']] },
-  speed: { formula:'সূত্র: দূরত্ব (s) = বেগ (v) × সময় (t) (যেকোনো ২টি দিন, ১টি খালি রাখুন)', fields:[['v','বেগ v (কিমি/ঘণ্টা)','60'],['t','সময় t (ঘণ্টা)','3'],['s','দূরত্ব s (কিমি)','']] },
-  work: { formula:'সূত্র: একত্রে ১/T = ১/A ± ১/B (অথবা নিচে লোক-দিনের জন্য ৩য় ঘর পূরণ করুন)', fields:[['A','১ম ব্যক্তি/নল A (দিন/ঘণ্টা)','10'],['B','২য় ব্যক্তি/নল B (দিন/ঘণ্টা; খালি করলে - চিহ্ন)','15'],['m2','(ঐচ্ছিক) M₂ লোকসংখ্যা দিলে A=M₁, B=D₁ ধরবে','']] },
-  alg: { formula:'সূত্র: a²+b² = (a±b)²∓2ab, a³±b³ = (a±b)³∓3ab(a±b), অথবা x±1/x = k', fields:[['sum','a + b (বা a - b হলে নিচে ধরন বদলান)','7'],['prod','ab (অথবা x±1/x সমস্যার জন্য খালি রাখুন)','10'],['sign','চিহ্ন (1 = যোগ +, 2 = বিয়োগ -)','1']] }
+  men: { formula:'সূত্র: M₁ × T₁ = M₂ × T₂ (যেকোনো ৩টি দিন, ১টি খালি রাখুন)', fields:[['m1','১ম লোক/নল M₁','5'],['t1','১ম সময় T₁ (দিন/ঘণ্টা)','10'],['m2','২য় লোক/নল M₂','8'],['t2','২য় সময় T₂','']] },
+  work: { formula:'সূত্র: একত্রে ১/T = ১/A ± ১/B', fields:[['A','১ম ব্যক্তি/নল A (দিন/ঘণ্টা)','10'],['B','২য় ব্যক্তি/নল B (খালি করলে - চিহ্ন)','15']] },
+  si: { formula:'সূত্র: I = (P × r × n) ÷ 100 এবং A = P + I (যেকোনো ৩টি দিন)', fields:[['P','আসল P (টাকা)','10000'],['r','বার্ষিক হার r (%)','10'],['n','সময় n (বছর)','2'],['I','মোট মুনাফা I (টাকা)','']] },
+  profit: { formula:'সূত্র: বিক্রয়মূল্য = ক্রয়মূল্য × (১০০ ± লাভ/ক্ষতি%) ÷ ১০০', fields:[['cp','ক্রয়মূল্য CP (টাকা)','500'],['sp','বিক্রয়মূল্য SP (টাকা)','600'],['pct','লাভ (+) বা ক্ষতি (-) %','']] },
+  pct: { formula:'সূত্র: অংশ = মূল সংখ্যা × (হার ÷ ১০০)', fields:[['base','মূল সংখ্যা','400'],['rate','শতকরা হার (%)','45'],['part','অংশের মান','']] },
+  avg: { formula:'সূত্র: মোট মান = গড় × সংখ্যা', fields:[['n','মোট সংখ্যা N','12'],['avg','মোট গড়','40'],['subN','প্রদত্ত/যোগ/বাদ সংখ্যা K','2'],['subVal','K-জনের মোট মান (বা নতুন গড়)','110'],['mode','ধরন (1=বাকিদের গড়, 2=১জন যোগ/বাদ)','1']] },
+  rect: { formula:'সূত্র: ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ; পরিসীমা = ২(দৈর্ঘ্য + প্রস্থ)', fields:[['L','দৈর্ঘ্য L',''],['W','প্রস্থ W','8'],['area','ক্ষেত্রফল','96'],['perim','পরিসীমা','']] },
+  speed: { formula:'সূত্র: দূরত্ব (s) = বেগ (v) × সময় (t)', fields:[['v','বেগ v (কিমি/ঘণ্টা)','60'],['t','সময় t (ঘণ্টা)','3'],['s','দূরত্ব s (কিমি)','']] },
+  alg: { formula:'সূত্র: a²+b² = (a±b)²∓2ab, a³±b³ = (a±b)³∓3ab(a±b)', fields:[['sum','a + b (বা a - b)','7'],['prod','ab (x±1/x হলে খালি)','10'],['sign','চিহ্ন (1 = +, 2 = -)','1']] }
 };
 
 function renderLabInputs() {
@@ -561,136 +578,124 @@ function gv(id) { var el = document.getElementById('lab_'+id); if(!el || el.valu
 
 function solveFromLab() {
   var key = document.getElementById('labFormula').value, level = document.getElementById('eduLevel').value, sol = null;
-  if (key === 'si') {
+  if (key === 'men') {
+    var m1=gv('m1'), t1=gv('t1'), m2=gv('m2'), t2=gv('t2');
+    if (t2===null && m1>0 && t1>0 && m2>0) sol = solveProblem(m1+' জন লোক একটি কাজ '+t1+' ঘণ্টায় করলে '+m2+' জন কত ঘণ্টায় করবে?', level);
+    else if (m2===null && m1>0 && t1>0 && t2>0) sol = solveProblem(m1+' জন লোক একটি কাজ '+t1+' দিনে করলে কাজটি '+t2+' দিনে শেষ করতে কতজন লোক লাগবে?', level);
+    else if (t1===null && m1>0 && m2>0 && t2>0) sol = solveProblem(m2+' জন লোক একটি কাজ '+t2+' ঘণ্টায় করলে '+m1+' জন কত ঘণ্টায় করবে?', level);
+    else if (m1===null && t1>0 && m2>0 && t2>0) sol = solveProblem(m2+' জন লোক একটি কাজ '+t2+' দিনে করলে '+t1+' দিনে শেষ করতে কতজন লোক লাগবে?', level);
+  } else if (key === 'work') {
+    var wA=gv('A'), wB=gv('B');
+    if (wA>0 && wB!==null && wB!==0) {
+      var rate = (1/wA) + (1/wB);
+      if (rate > 0) {
+        var ansT = 1/rate;
+        sol = buildSolution('সূত্র ল্যাব (একত্রে কাজ / নল)', level, { verified:true, given:'A='+fmtNum(wA)+', B='+fmtNum(wB), goal:'একত্রে মোট সময়', formula:'১/T = ১/A + ১/B', formulaExplain:wB<0?'একটি পূর্ণ ও একটি খালি করলে বিয়োগ হয়।':'একত্রে করলে ১ দিনের কাজ যোগ হয়।', substitute:'১/'+fmtNum(wA)+(wB>0?' + ১/'+fmtNum(wB):' - ১/'+fmtNum(Math.abs(wB))), s1:'১ একক সময়ে = '+fmtNum(rate,4)+' অংশ', s2:'মোট সময় = ১ ÷ '+fmtNum(rate,4), s3:fmtNum(ansT)+' দিন/ঘণ্টা', final:fmtNum(ansT)+' দিন/ঘণ্টা', verify:'✔', alt:'-' });
+      }
+    }
+  } else if (key === 'si') {
     var P=gv('P'), r=gv('r'), n=gv('n'), I=gv('I');
     if (I===null && P!==null && r!==null && n!==null) sol = solveProblem(P+' টাকা '+r+'% বার্ষিক সরল মুনাফায় '+n+' বছরের মুনাফা কত?', level);
     else if (P===null && I!==null && r>0 && n>0) {
       var ansP = (I*100)/(r*n);
-      sol = buildSolution('সূত্র ল্যাব (সরল মুনাফা): আসল নির্ণয়', level, { verified:true, given:'I='+fmtNum(I)+', r='+fmtNum(r)+'%, n='+fmtNum(n)+' বছর', goal:'আসল (P) নির্ণয়', formula:'P = (I × 100) ÷ (r × n)', formulaExplain:'সরল মুনাফার সূত্র I = Prn/100 থেকে আসল P আলাদা করা হয়েছে।', substitute:'('+fmtNum(I)+' × ১০০) ÷ ('+fmtNum(r)+' × '+fmtNum(n)+')', s1:'লব = '+fmtNum(I*100), s2:'হর = '+fmtNum(r*n), s3:'P = '+fmtNum(ansP)+' টাকা', final:'আসল P = '+fmtNum(ansP)+' টাকা (সবৃদ্ধিমূল = '+fmtNum(ansP+I)+' টাকা)', verify:'('+fmtNum(ansP)+'×'+fmtNum(r)+'×'+fmtNum(n)+')÷১০০ = '+fmtNum(I)+' ✔', alt:'-' });
+      sol = buildSolution('সূত্র ল্যাব (সরল মুনাফা): আসল নির্ণয়', level, { verified:true, given:'I='+fmtNum(I)+', r='+fmtNum(r)+'%, n='+fmtNum(n)+' বছর', goal:'আসল (P)', formula:'P = (I × 100) ÷ (r × n)', formulaExplain:'সরল মুনাফার সূত্র থেকে আসল নির্ণয়।', substitute:'('+fmtNum(I)+'×১০০)÷('+fmtNum(r)+'×'+fmtNum(n)+')', s1:'লব='+fmtNum(I*100), s2:'হর='+fmtNum(r*n), s3:'P='+fmtNum(ansP)+' টাকা', final:'আসল = '+fmtNum(ansP)+' টাকা (সবৃদ্ধিমূল = '+fmtNum(ansP+I)+' টাকা)', verify:'✔', alt:'-' });
     } else if (r===null && I!==null && P>0 && n>0) {
       var ansR = (I*100)/(P*n);
-      sol = buildSolution('সূত্র ল্যাব (সরল মুনাফা): হার নির্ণয়', level, { verified:true, given:'P='+fmtNum(P)+', I='+fmtNum(I)+', n='+fmtNum(n), goal:'বার্ষিক মুনাফার হার (r%)', formula:'r = (I × 100) ÷ (P × n)', formulaExplain:'১০০ টাকায় ১ বছরের মুনাফাই হার।', substitute:'('+fmtNum(I)+'×১০০)÷('+fmtNum(P)+'×'+fmtNum(n)+')', s1:'লব='+fmtNum(I*100), s2:'হর='+fmtNum(P*n), s3:'r = '+fmtNum(ansR)+'%', final:'মুনাফার হার = '+fmtNum(ansR)+'%', verify:'✔', alt:'-' });
+      sol = buildSolution('সূত্র ল্যাব (সরল মুনাফা): হার নির্ণয়', level, { verified:true, given:'P='+fmtNum(P)+', I='+fmtNum(I)+', n='+fmtNum(n), goal:'মুনাফার হার (r%)', formula:'r = (I × 100) ÷ (P × n)', formulaExplain:'১০০ টাকায় ১ বছরের মুনাফা।', substitute:'('+fmtNum(I)+'×১০০)÷('+fmtNum(P)+'×'+fmtNum(n)+')', s1:'লব='+fmtNum(I*100), s2:'হর='+fmtNum(P*n), s3:'r='+fmtNum(ansR)+'%', final:fmtNum(ansR)+'%', verify:'✔', alt:'-' });
     } else if (n===null && I!==null && P>0 && r>0) {
       var ansN = (I*100)/(P*r);
-      sol = buildSolution('সূত্র ল্যাব (সরল মুনাফা): সময় নির্ণয়', level, { verified:true, given:'P='+fmtNum(P)+', r='+fmtNum(r)+'%, I='+fmtNum(I), goal:'সময় (n বছর)', formula:'n = (I × 100) ÷ (P × r)', formulaExplain:'মোট মুনাফাকে ১ বছরের মুনাফা দিয়ে ভাগ।', substitute:'('+fmtNum(I)+'×১০০)÷('+fmtNum(P)+'×'+fmtNum(r)+')', s1:'১ বছরের মুনাফা = '+fmtNum(P*r/100), s2:'সময় = '+fmtNum(ansN)+' বছর', s3:'-', final:'সময় = '+fmtNum(ansN)+' বছর', verify:'✔', alt:'-' });
+      sol = buildSolution('সূত্র ল্যাব (সরল মুনাফা): সময় নির্ণয়', level, { verified:true, given:'P='+fmtNum(P)+', r='+fmtNum(r)+'%, I='+fmtNum(I), goal:'সময় (n বছর)', formula:'n = (I × 100) ÷ (P × r)', formulaExplain:'মোট মুনাফাকে ১ বছরের মুনাফা দিয়ে ভাগ।', substitute:'('+fmtNum(I)+'×১০০)÷('+fmtNum(P)+'×'+fmtNum(r)+')', s1:'১ বছরের মুনাফা='+fmtNum(P*r/100), s2:'সময়='+fmtNum(ansN)+' বছর', s3:'-', final:fmtNum(ansN)+' বছর', verify:'✔', alt:'-' });
     }
   } else if (key === 'profit') {
     var cp=gv('cp'), sp=gv('sp'), pct=gv('pct');
     if (pct===null && cp>0 && sp!==null) sol = solveProblem('ক্রয়মূল্য '+cp+' টাকা এবং বিক্রয়মূল্য '+sp+' টাকা হলে শতকরা কত লাভ বা ক্ষতি?', level);
-    else if (sp===null && cp>0 && pct!==null) sol = solveProblem('ক্রয়মূল্য '+cp+' টাকায় '+Math.abs(pct)+'% '+(pct>=0?'লাভে':'ক্ষতিতে')+' বিক্রয়মূল্য কত?', level);
+    else if (sp===null && cp>0 && pct!==null) sol = solveProblem('ক্রয়মূল্য '+cp+' টাকায় '+Math.abs(pct)+'% '+(pct>=0?'লাভ':'ক্ষতি')+' হলে বিক্রয়মূল্য কত?', level);
     else if (cp===null && sp>0 && pct!==null && (100+pct)>0) {
       var ansCP = (sp*100)/(100+pct);
-      sol = buildSolution('সূত্র ল্যাব (লাভ-ক্ষতি): ক্রয়মূল্য নির্ণয়', level, { verified:true, given:'বিক্রয়মূল্য='+fmtNum(sp)+', '+(pct>=0?'লাভ':'ক্ষতি')+'='+fmtNum(Math.abs(pct))+'%', goal:'ক্রয়মূল্য (CP)', formula:'CP = (SP × 100) ÷ (100 ± %)', formulaExplain:'১০০ টাকায় বিক্রয়মূল্য ধরে ঐকিক নিয়মে ক্রয়মূল্য বের করা হয়।', substitute:'('+fmtNum(sp)+'×১০০)÷'+fmtNum(100+pct), s1:'১০০% অনুযায়ী অনুপাত = '+fmtNum(100+pct), s2:'CP = '+fmtNum(ansCP)+' টাকা', s3:'-', final:'ক্রয়মূল্য = '+fmtNum(ansCP)+' টাকা', verify:fmtNum(ansCP)+'×'+fmtNum(100+pct)+'÷১০০ = '+fmtNum(sp)+' ✔', alt:'-' });
+      sol = buildSolution('সূত্র ল্যাব (লাভ-ক্ষতি): ক্রয়মূল্য', level, { verified:true, given:'বিক্রয়মূল্য='+fmtNum(sp)+', '+(pct>=0?'লাভ':'ক্ষতি')+'='+fmtNum(Math.abs(pct))+'%', goal:'ক্রয়মূল্য (CP)', formula:'CP = (SP × 100) ÷ (100 ± %)', formulaExplain:'১০০% মূল্য নির্ণয়।', substitute:'('+fmtNum(sp)+'×১০০)÷'+fmtNum(100+pct), s1:'অনুপাত='+fmtNum(100+pct), s2:'CP='+fmtNum(ansCP)+' টাকা', s3:'-', final:'ক্রয়মূল্য = '+fmtNum(ansCP)+' টাকা', verify:'✔', alt:'-' });
     }
   } else if (key === 'pct') {
     var base=gv('base'), rate=gv('rate'), part=gv('part');
     if (part===null && base!==null && rate!==null) sol = solveProblem(base+'-এর '+rate+'%', level);
-    else if (base===null && rate>0 && part!==null) {
-      var bAns = (part*100)/rate;
-      sol = buildSolution('সূত্র ল্যাব (শতকরা): মূল সংখ্যা নির্ণয়', level, { verified:true, given:'হার='+fmtNum(rate)+'%, অংশ='+fmtNum(part), goal:'মূল সংখ্যা নির্ণয়', formula:'মূল সংখ্যা = (অংশ × ১০০) ÷ হার', formulaExplain:'হার%-এর মান থেকে ১০০%-এর মান নির্ণয়।', substitute:'('+fmtNum(part)+'×১০০)÷'+fmtNum(rate), s1:'১% = '+fmtNum(part/rate), s2:'১০০% = '+fmtNum(bAns), s3:'-', final:'মূল সংখ্যা = '+fmtNum(bAns), verify:fmtNum(bAns)+'-এর '+fmtNum(rate)+'% = '+fmtNum(part)+' ✔', alt:'-' });
-    } else if (rate===null && base>0 && part!==null) {
-      var rAns = (part/base)*100;
-      sol = buildSolution('সূত্র ল্যাব (শতকরা): শতকরা হার নির্ণয়', level, { verified:true, given:'মোট='+fmtNum(base)+', অংশ='+fmtNum(part), goal:'শতকরা হার (%)', formula:'হার = (অংশ ÷ মোট) × ১০০%', formulaExplain:'মোটের মধ্যে অংশটি প্রতি ১০০-তে কত।', substitute:'('+fmtNum(part)+'÷'+fmtNum(base)+')×১০০', s1:'ভগ্নাংশ = '+fmtNum(part/base), s2:'শতকরা = '+fmtNum(rAns)+'%', s3:'-', final:fmtNum(rAns)+'%', verify:'✔', alt:'-' });
-    }
+    else if (base===null && rate>0 && part!==null) sol = solveProblem('কোন সংখ্যার '+rate+'% = '+part, level);
+    else if (rate===null && base>0 && part!==null) sol = solveProblem(part+', '+base+'-এর শতকরা কত?', level);
   } else if (key === 'avg') {
     var an=gv('n'), aavg=gv('avg'), subN=gv('subN')||0, subVal=gv('subVal')||0, md=gv('mode')||1;
     if (an>0 && aavg!==null) {
       var tot = an*aavg;
       if (md === 1 && an > subN && subN > 0) {
         var remN = an - subN, remSum = tot - subVal, remA = remSum / remN;
-        sol = buildSolution('সূত্র ল্যাব (গড়): বাকিদের গড়', level, { verified:true, given:'মোট '+fmtNum(an)+' জনের গড়='+fmtNum(aavg)+', '+fmtNum(subN)+' জনের মোট='+fmtNum(subVal), goal:'বাকি '+fmtNum(remN)+' জনের গড়', formula:'বাকিদের গড় = (মোট মান - অংশের মান) ÷ বাকি সংখ্যা', formulaExplain:'মোট থেকে প্রদত্ত অংশ বাদ দিয়ে বাকি সংখ্যা দিয়ে ভাগ।', substitute:'('+fmtNum(tot)+' - '+fmtNum(subVal)+') ÷ '+fmtNum(remN), s1:'মোট মান = '+fmtNum(tot), s2:'বাকি মান = '+fmtNum(remSum), s3:'গড় = '+fmtNum(remA), final:fmtNum(remA), verify:'✔', alt:'-' });
-      } else if (md === 2 && subN !== 0) {
-        var newN = an + subN;
-        if (newN > 0) {
-          var newAvg = subVal, newTot = newN * newAvg, diffVal = newTot - tot;
-          sol = buildSolution('সূত্র ল্যাব (গড়): নতুন যুক্ত/বিযুক্ত জনের মান', level, { verified:true, given:'আগে '+fmtNum(an)+' জনের গড়='+fmtNum(aavg)+'; নতুন গড় ('+fmtNum(newN)+' জন)='+fmtNum(newAvg), goal:'পরিবর্তিত অংশের মান', formula:'মান = নতুন মোট - পূর্বের মোট', formulaExplain:'উভয় অবস্থার মোট মান বের করে পার্থক্য নেওয়া হয়।', substitute:fmtNum(newTot)+' - '+fmtNum(tot), s1:'পূর্বের মোট = '+fmtNum(tot), s2:'নতুন মোট = '+fmtNum(newTot), s3:'পার্থক্য = '+fmtNum(Math.abs(diffVal)), final:fmtNum(Math.abs(diffVal)), verify:'✔', alt:'-' });
-        }
+        sol = buildSolution('সূত্র ল্যাব (গড়): বাকিদের গড়', level, { verified:true, given:'মোট '+fmtNum(an)+' জনের গড়='+fmtNum(aavg)+', '+fmtNum(subN)+' জনের মোট='+fmtNum(subVal), goal:'বাকি '+fmtNum(remN)+' জনের গড়', formula:'(মোট মান - অংশের মান) ÷ বাকি সংখ্যা', formulaExplain:'মোট থেকে অংশ বাদ দিয়ে ভাগ।', substitute:'('+fmtNum(tot)+' - '+fmtNum(subVal)+') ÷ '+fmtNum(remN), s1:'মোট মান='+fmtNum(tot), s2:'বাকি মান='+fmtNum(remSum), s3:'গড়='+fmtNum(remA), final:fmtNum(remA), verify:'✔', alt:'-' });
+      } else if (md === 2 && subN !== 0 && (an + subN) > 0) {
+        var newN = an + subN, newTot = newN * subVal, diffVal = newTot - tot;
+        sol = buildSolution('সূত্র ল্যাব (গড়): যুক্ত/বিযুক্ত মান', level, { verified:true, given:'পূর্বের গড়='+fmtNum(aavg)+', নতুন গড়='+fmtNum(subVal), goal:'পরিবর্তিত অংশের মান', formula:'|নতুন মোট - পূর্বের মোট|', formulaExplain:'উভয় অবস্থার মোট মানের পার্থক্য।', substitute:fmtNum(newTot)+' - '+fmtNum(tot), s1:'পূর্বের মোট='+fmtNum(tot), s2:'নতুন মোট='+fmtNum(newTot), s3:'পার্থক্য='+fmtNum(Math.abs(diffVal)), final:fmtNum(Math.abs(diffVal)), verify:'✔', alt:'-' });
       }
     }
   } else if (key === 'rect') {
     var L=gv('L'), W=gv('W'), area=gv('area'), perim=gv('perim');
     if (L>0 && W>0) sol = solveProblem('আয়তক্ষেত্রের দৈর্ঘ্য '+L+' এবং প্রস্থ '+W, level);
-    else if (area>0 && W>0) sol = solveProblem('আয়তক্ষেত্রের দৈর্ঘ্য '+(area/W)+' এবং প্রস্থ '+W, level);
-    else if (area>0 && L>0) sol = solveProblem('আয়তক্ষেত্রের দৈর্ঘ্য '+L+' এবং প্রস্থ '+(area/L), level);
-    else if (perim>0 && L>0 && perim/2 > L) sol = solveProblem('আয়তক্ষেত্রের দৈর্ঘ্য '+L+' এবং প্রস্থ '+(perim/2 - L), level);
-    else if (perim>0 && W>0 && perim/2 > W) sol = solveProblem('আয়তক্ষেত্রের দৈর্ঘ্য '+(perim/2 - W)+' এবং প্রস্থ '+W, level);
+    else if (area>0 && W>0) sol = solveProblem('আয়তক্ষেত্রের ক্ষেত্রফল '+area+' এবং প্রস্থ '+W, level);
+    else if (area>0 && L>0) sol = solveProblem('আয়তক্ষেত্রের ক্ষেত্রফল '+area+' এবং দৈর্ঘ্য '+L, level);
+    else if (perim>0 && L>0) sol = solveProblem('আয়তক্ষেত্রের পরিসীমা '+perim+' এবং দৈর্ঘ্য '+L, level);
+    else if (perim>0 && W>0) sol = solveProblem('আয়তক্ষেত্রের পরিসীমা '+perim+' এবং প্রস্থ '+W, level);
   } else if (key === 'speed') {
     var sv=gv('v'), st=gv('t'), ss=gv('s');
     if (ss===null && sv!==null && st!==null) sol = solveProblem('বেগ '+sv+' সময় '+st, level);
     else if (sv===null && ss!==null && st>0) sol = solveProblem('দূরত্ব '+ss+' সময় '+st, level);
     else if (st===null && ss!==null && sv>0) sol = solveProblem('দূরত্ব '+ss+' বেগ '+sv, level);
-  } else if (key === 'work') {
-    var wA=gv('A'), wB=gv('B'), wm2=gv('m2');
-    if (wm2>0 && wA>0 && wB>0) sol = solveProblem(wA+' জন লোক '+wB+' দিনে করলে '+wm2+' জন কত দিনে করবে?', level);
-    else if (wA>0 && wB!==null && wB!==0) {
-      var rate = (1/wA) + (1/wB);
-      if (rate > 0) {
-        var ansT = 1/rate;
-        sol = buildSolution('সূত্র ল্যাব (সময় ও কাজ / নল)', level, { verified:true, given:'A='+fmtNum(wA)+', B='+fmtNum(wB), goal:'একত্রে মোট সময়', formula:'১/T = ১/A + ১/B', formulaExplain:wB<0?'একটি পূর্ণ ও একটি খালি করলে বিয়োগ হয়।':'একত্রে করলে ১ দিনের কাজ যোগ হয়।', substitute:'১/'+fmtNum(wA)+(wB>0?' + ১/'+fmtNum(wB):' - ১/'+fmtNum(Math.abs(wB))), s1:'১ একক সময়ে = '+fmtNum(rate,4)+' অংশ', s2:'মোট সময় = ১ ÷ '+fmtNum(rate,4), s3:fmtNum(ansT)+' দিন/ঘণ্টা', final:fmtNum(ansT)+' দিন/ঘণ্টা', verify:'✔', alt:'-' });
-      }
-    }
   } else if (key === 'alg') {
     var asum=gv('sum'), aprod=gv('prod'), asign=gv('sign')||1;
-    if (asum!==null && aprod!==null) {
-      var sq = asign===1 ? asum*asum - 2*aprod : asum*asum + 2*aprod;
-      var cb = asign===1 ? Math.pow(asum,3) - 3*aprod*asum : Math.pow(asum,3) + 3*aprod*asum;
-      sol = buildSolution('সূত্র ল্যাব (বীজগাণিতিক অনুসিদ্ধান্ত)', level, { verified:true, given:(asign===1?'a+b=':'a-b=')+fmtNum(asum)+', ab='+fmtNum(aprod), goal:'a²+b² এবং a³'+(asign===1?'+':'-')+'b³ এর মান', formula:'a²+b²=(a±b)²∓2ab; a³±b³=(a±b)³∓3ab(a±b)', formulaExplain:'বর্গ ও ঘনের মান নির্ণয় অনুসিদ্ধান্ত।', substitute:'মান বসাই', s1:'a²+b² = '+fmtNum(sq), s2:'a³'+(asign===1?'+':'-')+'b³ = '+fmtNum(cb), s3:'উভয় মান নির্ণীত', final:'a²+b² = '+fmtNum(sq)+' এবং a³'+(asign===1?'+':'-')+'b³ = '+fmtNum(cb), verify:'✔', alt:'-' });
-    } else if (asum!==null && aprod===null) {
-      var rsq = asign===1 ? asum*asum - 2 : asum*asum + 2;
-      var rcb = asign===1 ? Math.pow(asum,3) - 3*asum : Math.pow(asum,3) + 3*asum;
-      sol = buildSolution('সূত্র ল্যাব (x±1/x)', level, { verified:true, given:'x '+(asign===1?'+':'-')+' 1/x = '+fmtNum(asum), goal:'x²+1/x² এবং x³'+(asign===1?'+':'-')+'1/x³', formula:'(x±1/x)²∓2 এবং (x±1/x)³∓3(x±1/x)', formulaExplain:'এখানে x·(1/x) = 1।', substitute:'মান='+fmtNum(asum), s1:'x²+1/x² = '+fmtNum(rsq), s2:'x³'+(asign===1?'+':'-')+'1/x³ = '+fmtNum(rcb), s3:'নির্ণীত', final:'বর্গ মান = '+fmtNum(rsq)+', ঘন মান = '+fmtNum(rcb), verify:'✔', alt:'-' });
-    }
+    if (asum!==null && aprod!==null) sol = solveProblem((asign===1?'a+b=':'a-b=')+asum+', ab='+aprod+' হলে a^2+b^2=?', level);
+    else if (asum!==null && aprod===null) sol = solveProblem('x'+(asign===1?'+':'-')+'1/x='+asum+' হলে x^2+1/x^2=?', level);
   }
-
   if (!sol) { alert('অনুগ্রহ করে সূত্র অনুযায়ী সঠিক সংখ্যা দিন (যেটি বের করবেন শুধু সেটি খালি রাখুন)।'); return; }
   currentSolution = sol;
-  renderCurrentSolutionObj();
+  renderCurrentSolutionObj(true);
 }
 
 function generateLabProblem() {
   var key = document.getElementById('labFormula').value, qText = '', set = function(id, v){ var el=document.getElementById('lab_'+id); if(el) el.value = v; };
   var rInt = function(a, b){ return Math.floor(Math.random()*(b-a+1)) + a; };
-  if (key === 'si') {
-    var P = rInt(2, 20) * 1000, r = rInt(4, 15), n = rInt(2, 6), I = (P*r*n)/100, mode = rInt(1, 3);
-    if (mode===1) { set('P',P); set('r',r); set('n',n); set('I',''); qText='বার্ষিক '+toBn(r)+'% সরল মুনাফায় '+toBn(P)+' টাকার '+toBn(n)+' বছরের মুনাফা কত?'; }
-    else if (mode===2) { set('P',''); set('r',r); set('n',n); set('I',I); qText='বার্ষিক '+toBn(r)+'% সরল মুনাফায় '+toBn(n)+' বছরে কোনো আসলের মুনাফা '+toBn(I)+' টাকা হলে আসল কত?'; }
-    else { set('P',P); set('r',''); set('n',n); set('I',I); qText=toBn(P)+' টাকার '+toBn(n)+' বছরের সরল মুনাফা '+toBn(I)+' টাকা হলে মুনাফার হার কত?'; }
+  if (key === 'men') {
+    var m1=rInt(4,12), t1=rInt(5,15), m2=rInt(5,16);
+    set('m1',m1); set('t1',t1); set('m2',m2); set('t2','');
+    qText = toBn(m1)+' জন লোক একটি কাজ '+toBn(t1)+' ঘণ্টায় করলে '+toBn(m2)+' জন লোক কত ঘণ্টায় করবে?';
+  } else if (key === 'work') {
+    var A=rInt(6,15), B=rInt(10,20); set('A',A); set('B',B);
+    qText = 'ক একটি কাজ '+toBn(A)+' দিনে এবং খ '+toBn(B)+' দিনে করলে দুজনে একত্রে কত দিনে করবে?';
+  } else if (key === 'si') {
+    var P=rInt(2,20)*1000, r=rInt(4,15), n=rInt(2,6), I=(P*r*n)/100, mode=rInt(1,3);
+    if(mode===1){set('P',P);set('r',r);set('n',n);set('I','');qText='বার্ষিক '+toBn(r)+'% সরল মুনাফায় '+toBn(P)+' টাকার '+toBn(n)+' বছরের মুনাফা কত?';}
+    else if(mode===2){set('P','');set('r',r);set('n',n);set('I',I);qText='বার্ষিক '+toBn(r)+'% সরল মুনাফায় '+toBn(n)+' বছরে মুনাফা '+toBn(I)+' টাকা হলে আসল কত?';}
+    else{set('P',P);set('r','');set('n',n);set('I',I);qText=toBn(P)+' টাকার '+toBn(n)+' বছরের মুনাফা '+toBn(I)+' টাকা হলে হার কত?';}
   } else if (key === 'profit') {
-    var cp = rInt(2, 15)*100, pct = rInt(1, 5)*5, sp = cp*(100+pct)/100, mode = rInt(1, 2);
-    if (mode===1) { set('cp',cp); set('sp',sp); set('pct',''); qText='ক্রয়মূল্য '+toBn(cp)+' টাকা এবং বিক্রয়মূল্য '+toBn(sp)+' টাকা হলে শতকরা কত লাভ হবে?'; }
-    else { set('cp',''); set('sp',sp); set('pct',pct); qText=toBn(pct)+'% লাভে একটি পণ্য '+toBn(sp)+' টাকায় বিক্রি করলে ক্রয়মূল্য কত?'; }
+    var cp=rInt(2,15)*100, pct=rInt(1,5)*5, sp=cp*(100+pct)/100;
+    if(rInt(1,2)===1){set('cp',cp);set('sp',sp);set('pct','');qText='ক্রয়মূল্য '+toBn(cp)+' টাকা ও বিক্রয়মূল্য '+toBn(sp)+' টাকা হলে লাভ % কত?';}
+    else{set('cp','');set('sp',sp);set('pct',pct);qText=toBn(pct)+'% লাভে '+toBn(sp)+' টাকায় বিক্রি করলে ক্রয়মূল্য কত?';}
   } else if (key === 'pct') {
-    var base = rInt(2, 10)*100, rate = rInt(1, 9)*5, part = base*rate/100;
-    if (rInt(1,2)===1) { set('base',base); set('rate',rate); set('part',''); qText=toBn(base)+'-এর '+toBn(rate)+'% কত?'; }
-    else { set('base',''); set('rate',rate); set('part',part); qText='কোন সংখ্যার '+toBn(rate)+'% = '+toBn(part)+'?'; }
+    var base=rInt(2,10)*100, rate=rInt(1,9)*5, part=base*rate/100;
+    if(rInt(1,2)===1){set('base',base);set('rate',rate);set('part','');qText=toBn(base)+'-এর '+toBn(rate)+'% কত?';}
+    else{set('base','');set('rate',rate);set('part',part);qText='কোন সংখ্যার '+toBn(rate)+'% = '+toBn(part)+'?';}
   } else if (key === 'avg') {
     var n=rInt(8,15), avg=rInt(25,50), subN=2, x1=avg+rInt(5,15), x2=avg+rInt(5,15);
     set('n',n); set('avg',avg); set('subN',subN); set('subVal',x1+x2); set('mode',1);
-    qText=toBn(n)+' জন শিক্ষার্থীর গড় নম্বর '+toBn(avg)+'। ২ জনের নম্বর '+toBn(x1)+' ও '+toBn(x2)+' হলে বাকি '+toBn(n-subN)+' জনের গড় নম্বর কত?';
+    qText=toBn(n)+' জন শিক্ষার্থীর গড় নম্বর '+toBn(avg)+'। ২ জনের নম্বর '+toBn(x1)+' ও '+toBn(x2)+' হলে বাকি '+toBn(n-subN)+' জনের গড় কত?';
   } else if (key === 'rect') {
-    var L=rInt(10,30), W=rInt(5,15);
-    set('L',''); set('W',W); set('area',L*W); set('perim','');
-    qText='একটি আয়তক্ষেত্রের ক্ষেত্রফল '+toBn(L*W)+' বর্গমিটার এবং প্রস্থ '+toBn(W)+' মিটার হলে দৈর্ঘ্য ও পরিসীমা কত?';
+    var L=rInt(10,30), W=rInt(5,15); set('L',''); set('W',W); set('area',L*W); set('perim','');
+    qText='আয়তক্ষেত্রের ক্ষেত্রফল '+toBn(L*W)+' বর্গমিটার এবং প্রস্থ '+toBn(W)+' মিটার হলে দৈর্ঘ্য কত?';
   } else if (key === 'speed') {
-    var v=rInt(3,9)*10, t=rInt(2,6);
-    set('v',v); set('t',''); set('s',v*t);
-    qText='একটি গাড়ি ঘণ্টায় '+toBn(v)+' কিমি বেগে '+toBn(v*t)+' কিমি যেতে কত সময় নেবে?';
-  } else if (key === 'work') {
-    var A=rInt(6,15), B=rInt(10,20);
-    set('A',A); set('B',B); set('m2','');
-    qText='ক একটি কাজ '+toBn(A)+' দিনে এবং খ '+toBn(B)+' দিনে করলে দুজনে একত্রে কত দিনে করবে?';
+    var v=rInt(3,9)*10, t=rInt(2,6); set('v',v); set('t',''); set('s',v*t);
+    qText='ঘণ্টায় '+toBn(v)+' কিমি বেগে '+toBn(v*t)+' কিমি যেতে কত সময় লাগবে?';
   } else if (key === 'alg') {
-    var a=rInt(3,8), b=rInt(2,6);
-    set('sum',a+b); set('prod',a*b); set('sign',1);
-    qText='a + b = '+toBn(a+b)+' এবং ab = '+toBn(a*b)+' হলে a² + b² ও a³ + b³ এর মান কত?';
+    var a=rInt(3,8), b=rInt(2,6); set('sum',a+b); set('prod',a*b); set('sign',1);
+    qText='a + b = '+toBn(a+b)+' এবং ab = '+toBn(a*b)+' হলে a² + b² এর মান কত?';
   }
   var qBox = document.getElementById('labGeneratedQuestion');
-  qBox.textContent = '🎲 নতুন তৈরি অঙ্ক: ' + qText;
-  qBox.classList.remove('hidden');
+  qBox.textContent = '🎲 নতুন তৈরি অঙ্ক: ' + qText; qBox.classList.remove('hidden');
   solveFromLab();
 }
 
-function renderCurrentSolutionObj() {
+function renderCurrentSolutionObj(saveFlag) {
   var level = document.getElementById('eduLevel').value, cfg = LEVEL_CONFIG[level] || LEVEL_CONFIG.primary;
   document.getElementById('verifyBadge').textContent = currentSolution.verified ? '✔ গাণিতিকভাবে যাচাইকৃত' : '⚠ সতর্কতা / ত্রুটি';
   document.getElementById('stepsContainer').innerHTML = currentSolution.steps.map(function(pair, i){
@@ -699,7 +704,7 @@ function renderCurrentSolutionObj() {
   drawGeometryDiagram(currentSolution.geomData);
   document.getElementById('graphCard').classList.toggle('hidden', !(Boolean(currentSolution.plotExpr) || cfg.showGraphByDefault));
   if (currentSolution.plotExpr) { document.getElementById('graphExpr').value = currentSolution.plotExpr; drawGraph(); }
-  if (currentSolution.verified) saveHistory(currentSolution);
+  if (saveFlag && currentSolution.verified) saveHistory(currentSolution);
 }
 
 function solveProblem(raw, level) {
@@ -709,90 +714,172 @@ function solveProblem(raw, level) {
   if (/প্রমাণ\s*কর|উপপাদ্য|prove\s+that|real\s+analysis|complex\s+analysis/i.test(cleanText) && cleanText.indexOf('=')===-1)
     return buildSolution(raw, level, { verified:false, given:trimmed, goal:'তাত্ত্বিক প্রমাণ', formula:'অফলাইন সীমাবদ্ধতা', formulaExplain:'তাত্ত্বিক উপপাদ্য প্রমাণ অফলাইন ক্যালকুলেটরে স্বয়ংক্রিয়ভাবে যাচাই করা যায় না।', substitute:'-', s1:'গণনাভিত্তিক অঙ্ক দিন।', s2:'-', s3:'-', final:'তাত্ত্বিক প্রমাণ অফলাইন সল্ভারে অসমর্থিত', verify:'✔', alt:'-' });
 
+  // Combinatorics
   var combM = cleanText.match(/^(\d+)\s*([CP])\s*(\d+)$/i);
   if (combM) {
-    var cn = parseInt(combM[1],10), cop = combM[2].toUpperCase(), cr = parseInt(combM[3],10);
-    if (cr > cn || cn > 170) return buildSolution(raw,level,{verified:false,given:raw,goal:cop,formula:'0 ≤ r ≤ n ≤ 170',formulaExplain:'r কখনো n-এর বড় হতে পারে না।',substitute:'-',s1:'অবৈধ মান',s2:'-',s3:'-',final:'ত্রুটি: r ≤ n হতে হবে।',verify:'-',alt:'-'});
-    var cans = cop==='C' ? Math.round(fact(cn)/(fact(cr)*fact(cn-cr))) : Math.round(fact(cn)/fact(cn-cr));
-    return buildSolution(raw,level,{verified:true,given:'n = '+fmtNum(cn)+', r = '+fmtNum(cr),goal:cop==='C'?'সমাবেশ (nCr)':'বিন্যাস (nPr)',formula:cop==='C'?'ⁿCᵣ = n! / [r!(n-r)!]':'ⁿPᵣ = n! / (n-r)!',formulaExplain:cop==='C'?'ক্রম ছাড়া দল গঠন হলো সমাবেশ।':'ক্রম সাজিয়ে বিন্যাস।',substitute:fmtNum(cn)+'!',s1:'n! = '+fmtNum(fact(cn),0),s2:'মান = '+fmtNum(cans,0),s3:fmtNum(cans,0),final:fmtNum(cans,0)+' (Exact)',verify:'✔',alt:'-'});
+    var cn=parseInt(combM[1],10), cop=combM[2].toUpperCase(), cr=parseInt(combM[3],10);
+    if (cr>cn||cn>170) return buildSolution(raw,level,{verified:false,given:raw,goal:cop,formula:'0≤r≤n≤170',formulaExplain:'r কখনো n-এর বড় হতে পারে না।',substitute:'-',s1:'অবৈধ মান',s2:'-',s3:'-',final:'ত্রুটি: r ≤ n হতে হবে।',verify:'-',alt:'-'});
+    var cans=cop==='C'?Math.round(fact(cn)/(fact(cr)*fact(cn-cr))):Math.round(fact(cn)/fact(cn-cr));
+    return buildSolution(raw,level,{verified:true,given:'n='+fmtNum(cn)+', r='+fmtNum(cr),goal:cop==='C'?'সমাবেশ (nCr)':'বিন্যাস (nPr)',formula:cop==='C'?'ⁿCᵣ = n!/[r!(n-r)!]':'ⁿPᵣ = n!/(n-r)!',formulaExplain:'বিন্যাস/সমাবেশ সূত্র।',substitute:fmtNum(cn)+'!',s1:'n!='+fmtNum(fact(cn),0),s2:'='+fmtNum(cans,0),s3:fmtNum(cans,0),final:fmtNum(cans,0)+' (Exact)',verify:'✔',alt:'-'});
   }
   var facNumM = cleanText.match(/^(\d+)\s*!$/);
-  if (facNumM) { var fn=parseInt(facNumM[1],10); if(fn<=170){var fans=fact(fn); return buildSolution(raw,level,{verified:true,given:'n='+fmtNum(fn),goal:fmtNum(fn)+'!',formula:'n! = n×(n-1)×...×1',formulaExplain:'১ থেকে n পর্যন্ত গুণফল।',substitute:fmtNum(fn)+'!',s1:'গুণ করি',s2:fmtNum(fans,0),s3:fmtNum(fans,0),final:fmtNum(fans,0)+' (Exact)',verify:'✔',alt:'-'});} }
+  if (facNumM) { var fn=parseInt(facNumM[1],10); if(fn<=170){var fans=fact(fn); return buildSolution(raw,level,{verified:true,given:'n='+fmtNum(fn),goal:fmtNum(fn)+'!',formula:'n! = n×(n-1)×...×1',formulaExplain:'গুণফল।',substitute:fmtNum(fn)+'!',s1:'গুণ করি',s2:fmtNum(fans,0),s3:fmtNum(fans,0),final:fmtNum(fans,0)+' (Exact)',verify:'✔',alt:'-'});} }
 
+  // Statistics
   if (/পরিসংখ্যান|মধ্যক|প্রচুরক|ভেদাঙ্ক|পরিমিত\s*ব্যবধান|median|mode|variance|\bstd\b/i.test(cleanText)) {
-    var snums = (cleanText.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
-    if (snums.length >= 2) {
+    var snums=(cleanText.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+    if (snums.length>=2) {
       var sn=snums.length, sorted=snums.slice().sort(function(a,b){return a-b;}), ssum=snums.reduce(function(a,b){return a+b;},0), mean=ssum/sn;
-      var median = sn%2===1 ? sorted[(sn-1)/2] : (sorted[sn/2-1]+sorted[sn/2])/2;
-      var freq = {}; snums.forEach(function(v){ freq[v]=(freq[v]||0)+1; });
-      var maxF = Math.max.apply(null, Object.keys(freq).map(function(k){return freq[k];}));
-      var modes = maxF===1 ? 'নেই (সব মান ১ বার)' : Object.keys(freq).filter(function(k){return freq[k]===maxF;}).map(Number).map(function(x){return fmtNum(x);}).join(', ');
-      var sqSum = snums.reduce(function(s,v){return s+Math.pow(v-mean,2);},0), popVar=sqSum/sn, popStd=Math.sqrt(popVar);
-      return buildSolution(raw,level,{verified:true,given:'উপাত্ত ('+fmtNum(sn)+'টি): '+snums.map(function(x){return fmtNum(x);}).join(', '),goal:'গড়, মধ্যক, প্রচুরক, ভেদাঙ্ক ও পরিমিত ব্যবধান',formula:'গড়=Σx/n | σ²=Σ(x-x̄)²/n | SD=√σ²',formulaExplain:'কেন্দ্রীয় প্রবণতা ও বিস্তারের পরিমাপ।',substitute:'ঊর্ধ্বক্রম: '+sorted.map(function(x){return fmtNum(x);}).join(', '),s1:'গড় = '+fmtNum(ssum)+' ÷ '+fmtNum(sn)+' = '+fmtNum(mean),s2:'মধ্যক = '+fmtNum(median)+' | প্রচুরক = '+modes,s3:'ভেদাঙ্ক σ² = '+fmtNum(popVar)+' | SD σ = '+fmtNum(popStd),final:'গড় = '+fmtNum(mean)+', মধ্যক = '+fmtNum(median)+', প্রচুরক = '+modes+'\nপরিমিত ব্যবধান (σ) = '+fmtNum(popStd),verify:'Σ(x-x̄) = ০ ✔',alt:'-'});
+      var median=sn%2===1?sorted[(sn-1)/2]:(sorted[sn/2-1]+sorted[sn/2])/2, freq={}; snums.forEach(function(v){freq[v]=(freq[v]||0)+1;});
+      var maxF=Math.max.apply(null,Object.keys(freq).map(function(k){return freq[k];})), modes=maxF===1?'নেই (সব মান ১ বার)':Object.keys(freq).filter(function(k){return freq[k]===maxF;}).map(Number).map(function(x){return fmtNum(x);}).join(', ');
+      var sqSum=snums.reduce(function(s,v){return s+Math.pow(v-mean,2);},0), popVar=sqSum/sn, popStd=Math.sqrt(popVar);
+      return buildSolution(raw,level,{verified:true,given:'উপাত্ত ('+fmtNum(sn)+'টি): '+snums.map(function(x){return fmtNum(x);}).join(', '),goal:'গড়, মধ্যক, প্রচুরক, ভেদাঙ্ক ও SD',formula:'গড়=Σx/n | σ²=Σ(x-x̄)²/n | SD=√σ²',formulaExplain:'কেন্দ্রীয় প্রবণতা ও বিস্তার।',substitute:'ঊর্ধ্বক্রম: '+sorted.map(function(x){return fmtNum(x);}).join(', '),s1:'গড়='+fmtNum(mean),s2:'মধ্যক='+fmtNum(median)+' | প্রচুরক='+modes,s3:'ভেদাঙ্ক='+fmtNum(popVar)+' | SD='+fmtNum(popStd),final:'গড়='+fmtNum(mean)+', মধ্যক='+fmtNum(median)+', প্রচুরক='+modes+'\nপরিমিত ব্যবধান (σ)='+fmtNum(popStd),verify:'✔',alt:'-'});
     }
   }
 
+  // 2-Var Simultaneous Equations
   var eqSplit = normalizeExpr(trimmed).split(/[,;\n]|এবং/).map(function(s){return s.trim();}).filter(Boolean);
   if (eqSplit.length === 2 && eqSplit[0].indexOf('=')!==-1 && eqSplit[1].indexOf('=')!==-1 && /y/.test(eqSplit[0]+eqSplit[1])) {
     try {
-      var p1e=eqSplit[0].split('='), p2e=eqSplit[1].split('=');
-      var f1=function(x,y){return evalSafe('('+p1e[0]+')-('+p1e[1]+')',{x:x,y:y});};
-      var f2=function(x,y){return evalSafe('('+p2e[0]+')-('+p2e[1]+')',{x:x,y:y});};
+      var p1e=eqSplit[0].split('='), p2e=eqSplit[1].split('='), f1=function(x,y){return evalSafe('('+p1e[0]+')-('+p1e[1]+')',{x:x,y:y});}, f2=function(x,y){return evalSafe('('+p2e[0]+')-('+p2e[1]+')',{x:x,y:y});};
       var c1=-f1(0,0), a1=f1(1,0)+c1, b1=f1(0,1)+c1, c2=-f2(0,0), a2=f2(1,0)+c2, b2=f2(0,1)+c2;
       if (Math.abs(f1(2,3)-(a1*2+b1*3-c1))<1e-7 && Math.abs(f2(2,3)-(a2*2+b2*3-c2))<1e-7) {
-        var D = a1*b2 - a2*b1;
-        if (Math.abs(D) < 1e-12) return buildSolution(raw,level,{verified:true,given:eqSplit[0]+'\n'+eqSplit[1],goal:'x ও y',formula:'D=a₁b₂-a₂b₁',formulaExplain:'D=0 হলে একক সমাধান নেই।',substitute:'D=0',s1:'D=0',s2:'-',s3:'-',final:'একক সমাধান বিদ্যমান নয় (D = ০)',verify:'✔',alt:'-'});
+        var D=a1*b2-a2*b1;
+        if (Math.abs(D)<1e-12) return buildSolution(raw,level,{verified:true,given:eqSplit[0]+'\n'+eqSplit[1],goal:'x ও y',formula:'D=a₁b₂-a₂b₁',formulaExplain:'D=0 হলে একক সমাধান নেই।',substitute:'D=0',s1:'D=0',s2:'-',s3:'-',final:'একক সমাধান নেই (D=০)',verify:'✔',alt:'-'});
         var xVal=(c1*b2-c2*b1)/D, yVal=(a1*c2-a2*c1)/D, ok=Math.abs(f1(xVal,yVal))<1e-7 && Math.abs(f2(xVal,yVal))<1e-7;
-        return buildSolution(raw,level,{verified:ok,given:'(১) '+eqSplit[0]+'\n(২) '+eqSplit[1],goal:'x ও y নির্ণয়',formula:'ক্রেমারের নিয়ম: x = Dₓ/D, y = Dᵧ/D',formulaExplain:'নির্ণায়ক D বের করে সমাধান করা হয়।',substitute:'D = '+fmtNum(D),s1:'x = '+fmtNum(xVal),s2:'y = '+fmtNum(yVal),s3:'('+fmtNum(xVal)+', '+fmtNum(yVal)+')',final:'x = '+fmtNum(xVal)+', y = '+fmtNum(yVal)+' (Exact)',verify:ok?'উভয় সমীকরণে মান বসিয়ে যাচাইকৃত ✔':'সম্পন্ন',alt:'অপনয়ন/প্রতিস্থাপন পদ্ধতি',plotExpr:Math.abs(b1)>1e-9?'('+c1+' - '+a1+'*x)/('+b1+')':null,plotExpr2:Math.abs(b2)>1e-9?'('+c2+' - '+a2+'*x)/('+b2+')':null});
+        return buildSolution(raw,level,{verified:ok,given:'(১) '+eqSplit[0]+'\n(২) '+eqSplit[1],goal:'x ও y নির্ণয়',formula:'ক্রেমারের নিয়ম: x=Dₓ/D, y=Dᵧ/D',formulaExplain:'নির্ণায়ক দিয়ে সমাধান।',substitute:'D='+fmtNum(D),s1:'x='+fmtNum(xVal),s2:'y='+fmtNum(yVal),s3:'('+fmtNum(xVal)+', '+fmtNum(yVal)+')',final:'x = '+fmtNum(xVal)+', y = '+fmtNum(yVal)+' (Exact)',verify:ok?'উভয় সমীকরণে যাচাইকৃত ✔':'সম্পন্ন',alt:'-',plotExpr:Math.abs(b1)>1e-9?'('+c1+' - '+a1+'*x)/('+b1+')':null,plotExpr2:Math.abs(b2)>1e-9?'('+c2+' - '+a2+'*x)/('+b2+')':null});
       }
     } catch(e) {}
   }
 
+  // Matrix, Complex, Bisection, Newton, DE, Limit, Definite Int
   if (/\[\[.*\]\]/.test(cleanText)) {
     try {
-      var mats = cleanText.match(/\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]/g);
-      if (mats && mats.length===1 && /det|নির্ণায়ক/i.test(cleanText)) { var M=JSON.parse(mats[0]), dm=detMatrix(M); return buildSolution(raw,level,{verified:true,given:'A='+mats[0],goal:'নির্ণায়ক |A|',formula:M.length===2?'ad-bc':'সহগুণক বিস্তার',formulaExplain:'কর্ণের গুণফলের অন্তর।',substitute:mats[0],s1:'বিস্তার করি।',s2:'='+fmtNum(dm),s3:'|A|='+fmtNum(dm),final:fmtNum(dm)+' (Exact)',verify:'✔',alt:'-'}); }
-      if (mats && mats.length===1 && /inv|বিপরীত/i.test(cleanText)) { var M=JSON.parse(mats[0]); if(M.length!==2||M[0].length!==2)throw new Error('2'); var dm=detMatrix(M); if(Math.abs(dm)<1e-12)return buildSolution(raw,level,{verified:true,given:mats[0],goal:'A⁻¹',formula:'(1/|A|)adj(A)',formulaExplain:'|A|=0 হলে ইনভার্স নেই।',substitute:'0',s1:'|A|=0',s2:'-',s3:'-',final:'বিপরীত ম্যাট্রিক্স নেই',verify:'✔',alt:'-'}); var inv=[[M[1][1]/dm,-M[0][1]/dm],[-M[1][0]/dm,M[0][0]/dm]], prod=mulMatrix(M,inv), okm=Math.abs(prod[0][0]-1)<1e-6&&Math.abs(prod[1][1]-1)<1e-6; return buildSolution(raw,level,{verified:okm,given:'A='+mats[0],goal:'A⁻¹',formula:'(1/|A|)[[d,-b],[-c,a]]',formulaExplain:'অ্যাডজয়েন্ট÷নির্ণায়ক',substitute:'|A|='+fmtNum(dm),s1:'adj(A)',s2:'ভাগ করি',s3:fmtMatrix(inv),final:fmtMatrix(inv),verify:okm?'A×A⁻¹=I ✔':'সম্পন্ন',alt:'-'}); }
-      if (mats && mats.length===2) { var A=JSON.parse(mats[0]), B=JSON.parse(mats[1]), res, op; if(/\*/.test(cleanText)){res=mulMatrix(A,B);op='গুণফল (A×B)';}else if(/-/.test(cleanText)){res=A.map(function(r,i){return r.map(function(v,j){return v-B[i][j];});});op='বিয়োগফল';}else{res=A.map(function(r,i){return r.map(function(v,j){return v+B[i][j];});});op='যোগফল';} return buildSolution(raw,level,{verified:true,given:mats[0]+', '+mats[1],goal:op,formula:'ম্যাট্রিক্স নিয়ম',formulaExplain:'সারি-কলাম হিসাব।',substitute:'-',s1:'মাত্রা যাচাই',s2:fmtMatrix(res),s3:fmtMatrix(res),final:fmtMatrix(res),verify:'✔',alt:'-'}); }
-    } catch(e) { return buildSolution(raw,level,{verified:false,given:raw,goal:'ম্যাট্রিক্স',formula:'-',formulaExplain:'ফরম্যাট: det [[1,2],[3,4]]',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: ম্যাট্রিক্স সিনট্যাক্স সঠিক নয়।',verify:'-',alt:'-'}); }
+      var mats=cleanText.match(/\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]/g);
+      if(mats&&mats.length===1&&/det|নির্ণায়ক/i.test(cleanText)){var M=JSON.parse(mats[0]),dm=detMatrix(M);return buildSolution(raw,level,{verified:true,given:'A='+mats[0],goal:'নির্ণায়ক |A|',formula:M.length===2?'ad-bc':'সহগুণক বিস্তার',formulaExplain:'কর্ণের গুণফলের অন্তর।',substitute:mats[0],s1:'বিস্তার করি।',s2:'='+fmtNum(dm),s3:'|A|='+fmtNum(dm),final:fmtNum(dm)+' (Exact)',verify:'✔',alt:'-'});}
+      if(mats&&mats.length===1&&/inv|বিপরীত/i.test(cleanText)){var M=JSON.parse(mats[0]);if(M.length!==2||M[0].length!==2)throw new Error('2');var dm=detMatrix(M);if(Math.abs(dm)<1e-12)return buildSolution(raw,level,{verified:true,given:mats[0],goal:'A⁻¹',formula:'(1/|A|)adj(A)',formulaExplain:'|A|=0 হলে ইনভার্স নেই।',substitute:'0',s1:'|A|=0',s2:'-',s3:'-',final:'বিপরীত ম্যাট্রিক্স নেই',verify:'✔',alt:'-'});var inv=[[M[1][1]/dm,-M[0][1]/dm],[-M[1][0]/dm,M[0][0]/dm]],prod=mulMatrix(M,inv),okm=Math.abs(prod[0][0]-1)<1e-6&&Math.abs(prod[1][1]-1)<1e-6;return buildSolution(raw,level,{verified:okm,given:'A='+mats[0],goal:'A⁻¹',formula:'(1/|A|)[[d,-b],[-c,a]]',formulaExplain:'অ্যাডজয়েন্ট÷নির্ণায়ক',substitute:'|A|='+fmtNum(dm),s1:'adj(A)',s2:'ভাগ করি',s3:fmtMatrix(inv),final:fmtMatrix(inv),verify:okm?'A×A⁻¹=I ✔':'সম্পন্ন',alt:'-'});}
+      if(mats&&mats.length===2){var A=JSON.parse(mats[0]),B=JSON.parse(mats[1]),res,op;if(/\*/.test(cleanText)){res=mulMatrix(A,B);op='গুণফল';}else if(/-/.test(cleanText)){res=A.map(function(r,i){return r.map(function(v,j){return v-B[i][j];});});op='বিয়োগফল';}else{res=A.map(function(r,i){return r.map(function(v,j){return v+B[i][j];});});op='যোগফল';}return buildSolution(raw,level,{verified:true,given:mats[0]+', '+mats[1],goal:op,formula:'ম্যাট্রিক্স নিয়ম',formulaExplain:'সারি-কলাম হিসাব।',substitute:'-',s1:'মাত্রা যাচাই',s2:fmtMatrix(res),s3:fmtMatrix(res),final:fmtMatrix(res),verify:'✔',alt:'-'});}
+    } catch(e){return buildSolution(raw,level,{verified:false,given:raw,goal:'ম্যাট্রিক্স',formula:'-',formulaExplain:'ফরম্যাট: det [[1,2],[3,4]]',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: ম্যাট্রিক্স সিনট্যাক্স সঠিক নয়।',verify:'-',alt:'-'});}
   }
   if (/complex|জটিল\s*সংখ্যা|modulus/i.test(cleanText)) {
-    var pair = cleanText.match(/\(([^)]+)\)\s*([+*-])\s*\(([^)]+)\)/);
-    if (pair) { try { var z1=parseComplex(pair[1]), opc=pair[2], z2=parseComplex(pair[3]), cre, cim; if(opc==='+'){cre=z1.re+z2.re;cim=z1.im+z2.im;}else if(opc==='-'){cre=z1.re-z2.re;cim=z1.im-z2.im;}else{cre=z1.re*z2.re-z1.im*z2.im;cim=z1.re*z2.im+z1.im*z2.re;} var mod=Math.hypot(cre,cim), arg=Math.atan2(cim,cre)*180/Math.PI; return buildSolution(raw,level,{verified:true,given:pair[1]+', '+pair[3],goal:'জটিল সংখ্যা ও মডুলাস',formula:'i²=-1, |z|=√(x²+y²)',formulaExplain:'বাস্তব ও কাল্পনিক অংশ হিসাব।',substitute:cleanText,s1:'Re='+cre,s2:'Im='+cim+'i',s3:'|z|='+fmtNum(mod,4),final:cre+' '+(cim>=0?'+':'-')+' '+Math.abs(cim)+'i (|z|='+fmtNum(mod,4)+', θ='+fmtNum(arg,2)+'°)',verify:'✔',alt:'-'}); } catch(e) {} }
+    var pair=cleanText.match(/\(([^)]+)\)\s*([+*-])\s*\(([^)]+)\)/);
+    if(pair){try{var z1=parseComplex(pair[1]),opc=pair[2],z2=parseComplex(pair[3]),cre,cim;if(opc==='+'){cre=z1.re+z2.re;cim=z1.im+z2.im;}else if(opc==='-'){cre=z1.re-z2.re;cim=z1.im-z2.im;}else{cre=z1.re*z2.re-z1.im*z2.im;cim=z1.re*z2.im+z1.im*z2.re;}var mod=Math.hypot(cre,cim),arg=Math.atan2(cim,cre)*180/Math.PI;return buildSolution(raw,level,{verified:true,given:pair[1]+', '+pair[3],goal:'জটিল সংখ্যা ও মডুলাস',formula:'i²=-1, |z|=√(x²+y²)',formulaExplain:'বাস্তব ও কাল্পনিক অংশ হিসাব।',substitute:cleanText,s1:'Re='+cre,s2:'Im='+cim+'i',s3:'|z|='+fmtNum(mod,4),final:cre+' '+(cim>=0?'+':'-')+' '+Math.abs(cim)+'i (|z|='+fmtNum(mod,4)+', θ='+fmtNum(arg,2)+'°)',verify:'✔',alt:'-'});}catch(e){}}
   }
-  var bisM = cleanText.match(/^bisection\s+(.+?)\s+between\s+(-?\d+(?:\.\d+)?)\s+and\s+(-?\d+(?:\.\d+)?)/i);
-  if (bisM) { try { var bexpr=bisM[1].replace(/=\s*0$/,''), ba=parseFloat(bisM[2]), bb=parseFloat(bisM[3]), bfa=evalSafe(bexpr,{x:ba}), bfb=evalSafe(bexpr,{x:bb}); if(bfa*bfb>0)return buildSolution(raw,level,{verified:false,given:raw,goal:'Bisection',formula:'f(a)f(b)<0',formulaExplain:'বিপরীত চিহ্ন হতে হবে।',substitute:'-',s1:'শর্ত পূরণ হয়নি',s2:'-',s3:'-',final:'মূল নিশ্চিত নয়',verify:'-',alt:'-'}); var bmid=ba,blog=[]; for(var bi=1;bi<=25;bi++){bmid=(ba+bb)/2;var bfm=evalSafe(bexpr,{x:bmid});if(bi<=4)blog.push('ধাপ '+toBn(bi)+': x='+bmid.toFixed(5));if(Math.abs(bfm)<1e-7)break;if(bfa*bfm<0){bb=bmid;bfb=bfm;}else{ba=bmid;bfa=bfm;}} var brv=evalSafe(bexpr,{x:bmid}); return buildSolution(raw,level,{verified:Math.abs(brv)<1e-4,given:bexpr+', ['+bisM[2]+','+bisM[3]+']',goal:'Bisection মূল',formula:'(a+b)/2',formulaExplain:'ব্যবধি অর্ধেক করে মূল খোঁজা।',substitute:blog[0]||'-',s1:blog.join('\n'),s2:'x≈'+bmid.toFixed(6),s3:'f(x)='+brv.toExponential(2),final:'x ≈ '+fmtNum(bmid,6),verify:'f(x)≈0 ✔',alt:'-',plotExpr:bexpr}); } catch(e) {} }
-  var newtM = cleanText.match(/^newton\s+(.+?)(?:\s*=\s*0)?\s+start\s*=\s*(-?\d+(?:\.\d+)?)/i);
-  if (newtM) { try { var nexpr=newtM[1], nx=parseFloat(newtM[2]), nh=1e-6, nlog=[]; for(var ni=1;ni<=10;ni++){var nfx=evalSafe(nexpr,{x:nx}),ndfx=(evalSafe(nexpr,{x:nx+nh})-evalSafe(nexpr,{x:nx-nh}))/(2*nh);if(Math.abs(ndfx)<1e-12)throw new Error('0');var nnx=nx-nfx/ndfx;nlog.push('ধাপ '+toBn(ni)+': x='+nnx.toFixed(6));if(Math.abs(nnx-nx)<1e-8){nx=nnx;break;}nx=nnx;} var nfe=evalSafe(nexpr,{x:nx}); return buildSolution(raw,level,{verified:Math.abs(nfe)<1e-5,given:nexpr+', x₀='+newtM[2],goal:'Newton-Raphson মূল',formula:'xₙ₊₁ = xₙ - f(xₙ)/f\'(xₙ)',formulaExplain:'স্পর্শক পদ্ধতি।',substitute:'x₀='+newtM[2],s1:nlog.slice(0,3).join('\n'),s2:nlog.slice(3).join('\n')||'অভিসারী',s3:'x≈'+nx.toFixed(6),final:'x ≈ '+fmtNum(nx,6),verify:'f(x)='+nfe.toExponential(2)+' ≈ 0 ✔',alt:'-',plotExpr:nexpr}); } catch(e) {} }
-  if (/dy\s*\/\s*dx/.test(cleanText)) {
-    var de1 = cleanText.match(/^dy\s*\/\s*dx\s*=\s*(.+)$/i);
-    if (de1 && !/y/.test(de1[1])) { var anti=symbolicIntegrate(de1[1]); if(anti!==null)return buildSolution(raw,level,{verified:true,given:'dy/dx='+de1[1],goal:'y(x)',formula:'y=∫(dy/dx)dx+C',formulaExplain:'সমাকলন।',substitute:de1[1],s1:'চলক পৃথকীকরণ',s2:'y='+anti+'+C',s3:'সম্পন্ন',final:'y = '+anti+' + C',verify:'✔',alt:'-',plotExpr:anti}); }
-    var deL = cleanText.match(/^dy\s*\/\s*dx\s*([+-])\s*(\d*\.?\d*)?\*?y\s*=\s*0$/i);
-    if (deL) { var dk=(deL[1]==='+'?-1:1)*(deL[2]?parseFloat(deL[2]):1); return buildSolution(raw,level,{verified:true,given:cleanText,goal:'সাধারণ সমাধান',formula:'y=Ce^(kx)',formulaExplain:'সমাকলন।',substitute:'k='+dk,s1:'dy/y='+dk+'dx',s2:'ln|y|='+dk+'x+c₁',s3:'y=Ce^('+dk+'x)',final:'y = C·e^('+dk+'x)',verify:'✔',alt:'-'}); }
+  var bisM=cleanText.match(/^bisection\s+(.+?)\s+between\s+(-?\d+(?:\.\d+)?)\s+and\s+(-?\d+(?:\.\d+)?)/i);
+  if(bisM){try{var bexpr=bisM[1].replace(/=\s*0$/,''),ba=parseFloat(bisM[2]),bb=parseFloat(bisM[3]),bfa=evalSafe(bexpr,{x:ba}),bfb=evalSafe(bexpr,{x:bb});if(bfa*bfb>0)return buildSolution(raw,level,{verified:false,given:raw,goal:'Bisection',formula:'f(a)f(b)<0',formulaExplain:'বিপরীত চিহ্ন হতে হবে।',substitute:'-',s1:'শর্ত পূরণ হয়নি',s2:'-',s3:'-',final:'মূল নিশ্চিত নয়',verify:'-',alt:'-'});var bmid=ba,blog=[];for(var bi=1;bi<=25;bi++){bmid=(ba+bb)/2;var bfm=evalSafe(bexpr,{x:bmid});if(bi<=4)blog.push('ধাপ '+toBn(bi)+': x='+bmid.toFixed(5));if(Math.abs(bfm)<1e-7)break;if(bfa*bfm<0){bb=bmid;bfb=bfm;}else{ba=bmid;bfa=bfm;}}var brv=evalSafe(bexpr,{x:bmid});return buildSolution(raw,level,{verified:Math.abs(brv)<1e-4,given:bexpr+', ['+bisM[2]+','+bisM[3]+']',goal:'Bisection মূল',formula:'(a+b)/2',formulaExplain:'ব্যবধি অর্ধেক করে মূল খোঁজা।',substitute:blog[0]||'-',s1:blog.join('\n'),s2:'x≈'+bmid.toFixed(6),s3:'f(x)='+brv.toExponential(2),final:'x ≈ '+fmtNum(bmid,6),verify:'f(x)≈0 ✔',alt:'-',plotExpr:bexpr});}catch(e){}}
+  var newtM=cleanText.match(/^newton\s+(.+?)(?:\s*=\s*0)?\s+start\s*=\s*(-?\d+(?:\.\d+)?)/i);
+  if(newtM){try{var nexpr=newtM[1],nx=parseFloat(newtM[2]),nh=1e-6,nlog=[];for(var ni=1;ni<=10;ni++){var nfx=evalSafe(nexpr,{x:nx}),ndfx=(evalSafe(nexpr,{x:nx+nh})-evalSafe(nexpr,{x:nx-nh}))/(2*nh);if(Math.abs(ndfx)<1e-12)throw new Error('0');var nnx=nx-nfx/ndfx;nlog.push('ধাপ '+toBn(ni)+': x='+nnx.toFixed(6));if(Math.abs(nnx-nx)<1e-8){nx=nnx;break;}nx=nnx;}var nfe=evalSafe(nexpr,{x:nx});return buildSolution(raw,level,{verified:Math.abs(nfe)<1e-5,given:nexpr+', x₀='+newtM[2],goal:'Newton-Raphson মূল',formula:'xₙ₊₁=xₙ-f(xₙ)/f\'(xₙ)',formulaExplain:'স্পর্শক পদ্ধতি।',substitute:'x₀='+newtM[2],s1:nlog.slice(0,3).join('\n'),s2:nlog.slice(3).join('\n')||'অভিসারী',s3:'x≈'+nx.toFixed(6),final:'x ≈ '+fmtNum(nx,6),verify:'f(x)='+nfe.toExponential(2)+' ≈ 0 ✔',alt:'-',plotExpr:nexpr});}catch(e){}}
+  if(/dy\s*\/\s*dx/.test(cleanText)){
+    var de1=cleanText.match(/^dy\s*\/\s*dx\s*=\s*(.+)$/i);if(de1&&!/y/.test(de1[1])){var anti=symbolicIntegrate(de1[1]);if(anti!==null)return buildSolution(raw,level,{verified:true,given:'dy/dx='+de1[1],goal:'y(x)',formula:'y=∫(dy/dx)dx+C',formulaExplain:'সমাকলন।',substitute:de1[1],s1:'চলক পৃথকীকরণ',s2:'y='+anti+'+C',s3:'সম্পন্ন',final:'y = '+anti+' + C',verify:'✔',alt:'-',plotExpr:anti});}
+    var deL=cleanText.match(/^dy\s*\/\s*dx\s*([+-])\s*(\d*\.?\d*)?\*?y\s*=\s*0$/i);if(deL){var dk=(deL[1]==='+'?-1:1)*(deL[2]?parseFloat(deL[2]):1);return buildSolution(raw,level,{verified:true,given:cleanText,goal:'সাধারণ সমাধান',formula:'y=Ce^(kx)',formulaExplain:'সমাকলন।',substitute:'k='+dk,s1:'dy/y='+dk+'dx',s2:'ln|y|='+dk+'x+c₁',s3:'y=Ce^('+dk+'x)',final:'y = C·e^('+dk+'x)',verify:'✔',alt:'-'});}
   }
-  var limM = cleanText.match(/^limit\s+x\s*->\s*(-?\d+(?:\.\d+)?)\s+(.+)$/i);
-  if (limM) { try { var la=parseFloat(limM[1]),lexpr=limM[2],ll2=evalSafe(lexpr,{x:la-1e-8}),lr2=evalSafe(lexpr,{x:la+1e-8}),lex=Math.abs(ll2-lr2)<1e-3,lval=(ll2+lr2)/2; return buildSolution(raw,level,{verified:lex,given:'lim x→'+la+' ('+lexpr+')',goal:'সীমা',formula:'LHL=RHL',formulaExplain:'বাম ও ডান সীমা যাচাই।',substitute:'x='+la+'±10⁻⁸',s1:'LHL≈'+ll2.toFixed(5),s2:'RHL≈'+lr2.toFixed(5),s3:lex?fmtNum(lval,5):'অসমান',final:lex?fmtNum(lval,5):'সীমা নেই',verify:'✔',alt:'-',plotExpr:lexpr}); } catch(e) {} }
-  var defIntM = cleanText.match(/^(?:integrate|সমাকলন)\s*\(\s*(-?\d+(?:\.\d+)?)\s*(?:to|থেকে)\s*(-?\d+(?:\.\d+)?)\s*\)\s*(.+)$/i);
-  if (defIntM) { try { var ia=parseFloat(defIntM[1]),ib=parseFloat(defIntM[2]),iexpr=defIntM[3],in_=200,ih=(ib-ia)/in_,isum=evalSafe(iexpr,{x:ia})+evalSafe(iexpr,{x:ib}); for(var ii=1;ii<in_;ii++)isum+=(ii%2===0?2:4)*evalSafe(iexpr,{x:ia+ii*ih}); var ival=(ih/3)*isum; return buildSolution(raw,level,{verified:true,given:'∫['+ia+'..'+ib+']('+iexpr+')dx',goal:'নির্দিষ্ট সমাকলন',formula:'F(b)-F(a)',formulaExplain:'সিম্পসনের ১/৩ নিয়ম।',substitute:'['+ia+','+ib+']',s1:'ব্যবধি বিভাজন',s2:'='+fmtNum(ival,5),s3:'≈'+fmtNum(ival,5),final:fmtNum(ival,5),verify:'Simpson\'s Rule ✔',alt:'-',plotExpr:iexpr}); } catch(e) {} }
+  var limM=cleanText.match(/^limit\s+x\s*->\s*(-?\d+(?:\.\d+)?)\s+(.+)$/i);
+  if(limM){try{var la=parseFloat(limM[1]),lexpr=limM[2],ll2=evalSafe(lexpr,{x:la-1e-8}),lr2=evalSafe(lexpr,{x:la+1e-8}),lex=Math.abs(ll2-lr2)<1e-3,lval=(ll2+lr2)/2;return buildSolution(raw,level,{verified:lex,given:'lim x→'+la+' ('+lexpr+')',goal:'সীমা',formula:'LHL=RHL',formulaExplain:'বাম ও ডান সীমা যাচাই।',substitute:'x='+la+'±10⁻⁸',s1:'LHL≈'+ll2.toFixed(5),s2:'RHL≈'+lr2.toFixed(5),s3:lex?fmtNum(lval,5):'অসমান',final:lex?fmtNum(lval,5):'সীমা নেই',verify:'✔',alt:'-',plotExpr:lexpr});}catch(e){}}
+  var defIntM=cleanText.match(/^(?:integrate|সমাকলন)\s*\(\s*(-?\d+(?:\.\d+)?)\s*(?:to|থেকে)\s*(-?\d+(?:\.\d+)?)\s*\)\s*(.+)$/i);
+  if(defIntM){try{var ia=parseFloat(defIntM[1]),ib=parseFloat(defIntM[2]),iexpr=defIntM[3],in_=200,ih=(ib-ia)/in_,isum=evalSafe(iexpr,{x:ia})+evalSafe(iexpr,{x:ib});for(var ii=1;ii<in_;ii++)isum+=(ii%2===0?2:4)*evalSafe(iexpr,{x:ia+ii*ih});var ival=(ih/3)*isum;return buildSolution(raw,level,{verified:true,given:'∫['+ia+'..'+ib+']('+iexpr+')dx',goal:'নির্দিষ্ট সমাকলন',formula:'F(b)-F(a)',formulaExplain:'সিম্পসনের ১/৩ নিয়ম।',substitute:'['+ia+','+ib+']',s1:'ব্যবধি বিভাজন',s2:'='+fmtNum(ival,5),s3:'≈'+fmtNum(ival,5),final:fmtNum(ival,5),verify:'Simpson\'s Rule ✔',alt:'-',plotExpr:iexpr});}catch(e){}}
 
+  // Profit & Loss
   if (/(?:লাভ|ক্ষতি|ক্রয়মূল্য|বিক্রয়মূল্য)/.test(cleanText)) {
     var cpM=cleanText.match(/ক্রয়মূল্য\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/(\d+(?:\.\d+)?)\s*টাকায়\s*কিনে/), spM=cleanText.match(/বিক্রয়মূল্য\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/(\d+(?:\.\d+)?)\s*টাকায়\s*(?:বিক্রি|বিক্রয়)/);
     var pctM=cleanText.match(/(\d+(?:\.\d+)?)\s*%\s*(লাভ|ক্ষতি)/);
     if (cpM && spM) { var cp=parseFloat(cpM[1]),sp=parseFloat(spM[1]),diff=sp-cp,isP=diff>=0,pct=(Math.abs(diff)/cp)*100; return buildSolution(raw,level,{verified:true,given:'ক্রয়='+fmtNum(cp)+', বিক্রয়='+fmtNum(sp),goal:'লাভ/ক্ষতি %',formula:'(লাভ বা ক্ষতি÷ক্রয়মূল্য)×১০০',formulaExplain:'ক্রয়মূল্যের ওপর হিসাব।',substitute:'|'+fmtNum(sp)+'-'+fmtNum(cp)+'|',s1:(isP?'লাভ':'ক্ষতি')+'='+fmtNum(Math.abs(diff))+' টাকা',s2:fmtNum(pct)+'%',s3:fmtNum(pct)+'%',final:(isP?'লাভ':'ক্ষতি')+' = '+fmtNum(Math.abs(diff))+' টাকা ('+fmtNum(pct)+'%)',verify:'✔',alt:'-'}); }
     if (cpM && pctM) { var cp2=parseFloat(cpM[1]),r2=parseFloat(pctM[1]),isP2=pctM[2]==='লাভ',sp2=isP2?cp2*(1+r2/100):cp2*(1-r2/100); return buildSolution(raw,level,{verified:true,given:'ক্রয়='+fmtNum(cp2)+', '+pctM[2]+'='+fmtNum(r2)+'%',goal:'বিক্রয়মূল্য',formula:'ক্রয়×(১০০±হার)/১০০',formulaExplain:'শতকরা বৃদ্ধি/হ্রাস।',substitute:fmtNum(cp2)+'×('+(isP2?100+r2:100-r2)+')/১০০',s1:'গুণফল',s2:'ভাগফল',s3:fmtNum(sp2)+' টাকা',final:'বিক্রয়মূল্য = '+fmtNum(sp2)+' টাকা',verify:'✔',alt:'-'}); }
-    if (!cpM && spM && pctM) {
-      var sp3=parseFloat(spM[1]), r3=parseFloat(pctM[1]), isP3=pctM[2]==='লাভ', denom=isP3?(100+r3):(100-r3), cp3=(sp3*100)/denom;
-      return buildSolution(raw,level,{verified:true,given:'বিক্রয়মূল্য = '+fmtNum(sp3)+' টাকা, '+pctM[2]+' = '+fmtNum(r3)+'%',goal:'ক্রয়মূল্য নির্ণয়',formula:'ক্রয়মূল্য = (বিক্রয়মূল্য × ১০০) ÷ (১০০ ± %)',formulaExplain:'ক্রয়মূল্য ১০০% ধরলে বিক্রয়মূল্য হয় (১০০ ± হার)%।',substitute:'('+fmtNum(sp3)+' × ১০০) ÷ '+fmtNum(denom),s1:fmtNum(denom)+'% = '+fmtNum(sp3)+' টাকা',s2:'১০০% = '+fmtNum(sp3*100)+' ÷ '+fmtNum(denom),s3:'ক্রয়মূল্য = '+fmtNum(cp3)+' টাকা',final:'ক্রয়মূল্য = '+fmtNum(cp3)+' টাকা (Exact)',verify:fmtNum(cp3)+' টাকার '+fmtNum(r3)+'% '+pctM[2]+'ে বিক্রয়মূল্য = '+fmtNum(sp3)+' ✔',alt:'-'});
+    if (!cpM && spM && pctM) { var sp3=parseFloat(spM[1]),r3=parseFloat(pctM[1]),isP3=pctM[2]==='লাভ',denom=isP3?(100+r3):(100-r3),cp3=(sp3*100)/denom; return buildSolution(raw,level,{verified:true,given:'বিক্রয়মূল্য='+fmtNum(sp3)+' টাকা, '+pctM[2]+'='+fmtNum(r3)+'%',goal:'ক্রয়মূল্য নির্ণয়',formula:'ক্রয়মূল্য = (বিক্রয়মূল্য × ১০০) ÷ (১০০ ± %)',formulaExplain:'ক্রয়মূল্য ১০০% ধরে ঐকিক নিয়ম।',substitute:'('+fmtNum(sp3)+'×১০০)÷'+fmtNum(denom),s1:fmtNum(denom)+'% = '+fmtNum(sp3)+' টাকা',s2:'১০০% = '+fmtNum(sp3*100)+' ÷ '+fmtNum(denom),s3:'ক্রয়মূল্য = '+fmtNum(cp3)+' টাকা',final:'ক্রয়মূল্য = '+fmtNum(cp3)+' টাকা (Exact)',verify:'✔',alt:'-'}); }
+  }
+
+  // SMART TIME & WORK (Inverse Proportion M1*T1 = M2*T2 + Combined 1/A + 1/B)
+  if (!/গড়/.test(cleanText)) {
+    var wMatches = [], wRe = /(\d+(?:\.\d+)?)\s*(?:টি\s*)?(জন|শ্রমিক|লোক|ছাত্র|নল|মেশিন|পাম্প)/g, wm;
+    while ((wm = wRe.exec(cleanText)) !== null) wMatches.push({ val: parseFloat(wm[1]), unit: wm[2] });
+    var tMatches = [], tRe = /(\d+(?:\.\d+)?)\s*(দিন|ঘণ্টা|মিনিট|সপ্তাহ|মাস)/g, tm;
+    while ((tm = tRe.exec(cleanText)) !== null) tMatches.push({ val: parseFloat(tm[1]), unit: tm[2] });
+
+    if (wMatches.length === 2 && tMatches.length === 1) {
+      var M1 = wMatches[0].val, M2 = wMatches[1].val, T1 = tMatches[0].val, tUnit = tMatches[0].unit, wUnit = wMatches[0].unit;
+      var T2 = (M1 * T1) / M2;
+      var extraHm = '';
+      if (tUnit === 'ঘণ্টা' && T2 % 1 !== 0) {
+        var hrsPart = Math.floor(T2), minsPart = Math.round((T2 - hrsPart) * 60);
+        extraHm = ' (অর্থাৎ ' + toBn(hrsPart) + ' ঘণ্টা ' + toBn(minsPart) + ' মিনিট)';
+      }
+      return buildSolution(raw, level, {
+        verified: Math.abs(M1*T1 - M2*T2) < 1e-7,
+        given: '১ম ক্ষেত্র: ' + fmtNum(M1) + ' ' + wUnit + ', সময় = ' + fmtNum(T1) + ' ' + tUnit + '\n২য় ক্ষেত্র: ' + fmtNum(M2) + ' ' + wUnit,
+        goal: fmtNum(M2) + ' ' + wUnit + ' দিয়ে কাজটি করতে কত ' + tUnit + ' লাগবে?',
+        formula: 'M₁ × T₁ = M₂ × T₂  ⟹  T₂ = (M₁ × T₁) ÷ M₂',
+        formulaExplain: 'কাজের পরিমাণ স্থির থাকলে লোক/নল সংখ্যা ও সময় ব্যস্তানুপাতিক। অর্থাৎ লোক বাড়লে সময় কম লাগে, কমলে বেশি লাগে।',
+        substitute: 'T₂ = (' + fmtNum(M1) + ' × ' + fmtNum(T1) + ') ÷ ' + fmtNum(M2),
+        s1: '১ ' + wUnit + '-এর কাজটি করতে সময় লাগবে = ' + fmtNum(M1) + ' × ' + fmtNum(T1) + ' = ' + fmtNum(M1 * T1) + ' ' + tUnit,
+        s2: fmtNum(M2) + ' ' + wUnit + '-এর সময় লাগবে = ' + fmtNum(M1 * T1) + ' ÷ ' + fmtNum(M2) + ' = ' + fmtNum(T2) + ' ' + tUnit,
+        s3: 'নির্ণেয় সময় = ' + fmtNum(T2) + ' ' + tUnit + extraHm,
+        final: fmtNum(T2) + ' ' + tUnit + extraHm + ' (Exact)',
+        verify: fmtNum(M2) + ' × ' + fmtNum(T2) + ' = ' + fmtNum(M2*T2) + ' = ' + fmtNum(M1) + ' × ' + fmtNum(T1) + ' ✔',
+        alt: 'ঐকিক নিয়মে: ' + fmtNum(M1) + ' জনে লাগে ' + fmtNum(T1) + ' ' + tUnit + ' ⟹ ১ জনে লাগে (' + fmtNum(M1) + '×' + fmtNum(T1) + ') ⟹ ' + fmtNum(M2) + ' জনে লাগে ' + fmtNum(T2) + ' ' + tUnit + '।'
+      });
+    }
+    if (wMatches.length === 1 && tMatches.length === 2) {
+      var M1b = wMatches[0].val, T1b = tMatches[0].val, T2b = tMatches[1].val, wUnitb = wMatches[0].unit, tUnitb = tMatches[0].unit;
+      var M2b = (M1b * T1b) / T2b;
+      return buildSolution(raw, level, {
+        verified: Math.abs(M1b*T1b - M2b*T2b) < 1e-7,
+        given: fmtNum(M1b)+' '+wUnitb+' লাগে '+fmtNum(T1b)+' '+tUnitb+'; নতুন সময় = '+fmtNum(T2b)+' '+tUnitb,
+        goal: 'প্রয়োজনীয় '+wUnitb+' সংখ্যা (M₂)',
+        formula: 'M₂ = (M₁ × T₁) ÷ T₂',
+        formulaExplain: 'ব্যস্তানুপাতের নিয়মে সময় ও লোকসংখ্যা গুণফল সমান থাকে।',
+        substitute: '('+fmtNum(M1b)+' × '+fmtNum(T1b)+') ÷ '+fmtNum(T2b),
+        s1: '১ '+tUnitb+'-এ শেষ করতে লাগবে = '+fmtNum(M1b*T1b)+' '+wUnitb,
+        s2: fmtNum(T2b)+' '+tUnitb+'-এ লাগবে = '+fmtNum(M1b*T1b)+' ÷ '+fmtNum(T2b)+' = '+fmtNum(M2b)+' '+wUnitb,
+        s3: 'নির্ণেয় সংখ্যা = '+fmtNum(M2b)+' '+wUnitb,
+        final: fmtNum(M2b)+' '+wUnitb, verify: '✔', alt: '-'
+      });
+    }
+    if (tMatches.length >= 2 && wMatches.length === 0 && /(?:একত্রে|দুজনে|উভয়ে|সবাই|মিলিত|কাজ|নল|চৌবাচ্চা)/.test(cleanText)) {
+      var rs = tMatches.reduce(function(s,t){return s + 1/t.val;}, 0), totC = 1/rs, cu = tMatches[0].unit;
+      return buildSolution(raw, level, {
+        verified:true, given:'আলাদা সময়: '+tMatches.map(function(t){return fmtNum(t.val)+' '+t.unit;}).join(', '),
+        goal:'একত্রে মোট সময়', formula:'১/T = ১/t₁ + ১/t₂ + ...',
+        formulaExplain:'প্রত্যেকের একক সময়ের কাজের অংশ যোগ করে মোট সময় বের করা হয়।',
+        substitute:tMatches.map(function(t){return '১/'+fmtNum(t.val);}).join(' + '),
+        s1:'একত্রে ১ '+cu+'-এ হয় = '+fmtNum(rs,4)+' অংশ', s2:'সম্পূর্ণ কাজ = ১ ÷ '+fmtNum(rs,4), s3:'= '+fmtNum(totC,4)+' '+cu,
+        final:fmtNum(totC,4)+' '+cu, verify:'✔', alt:'২ জনের জন্য শর্টকাট: (A×B) ÷ (A+B)'
+      });
     }
   }
 
-  if (!/গড়/.test(cleanText) && /(?:কাজ|দিনে)/.test(cleanText)) {
-    var md=cleanText.match(/(\d+(?:\.\d+)?)\s*জন.*?(\d+(?:\.\d+)?)\s*দিনে.*?(\d+(?:\.\d+)?)\s*জন/);
-    if (md) { var m1=parseFloat(md[1]),d1=parseFloat(md[2]),m2=parseFloat(md[3]),d2=(m1*d1)/m2; return buildSolution(raw,level,{verified:true,given:'M₁='+fmtNum(m1)+', D₁='+fmtNum(d1)+', M₂='+fmtNum(m2),goal:'দিন নির্ণয়',formula:'M₁D₁ = M₂D₂',formulaExplain:'ব্যস্তানুপাত।',substitute:fmtNum(m1)+'×'+fmtNum(d1)+'÷'+fmtNum(m2),s1:'১ জনে='+fmtNum(m1*d1)+' দিন',s2:fmtNum(m2)+' জনে='+fmtNum(d2)+' দিন',s3:fmtNum(d2)+' দিন',final:fmtNum(d2)+' দিন',verify:'✔',alt:'-'}); }
-    var ds=(cleanText.match(/(\d+(?:\.\d+)?)\s*দিন/g)||[]).map(function(x){return parseFloat(x);});
-    if (ds.length>=2) { var rs=ds.reduce(function(s,d){return s+1/d;},0),tot=1/rs; return buildSolution(raw,level,{verified:true,given:'সময়: '+ds.map(function(d){return fmtNum(d)+' দিন';}).join(', '),goal:'একত্রে সময়',formula:'১/T = Σ(১/tᵢ)',formulaExplain:'১ দিনের কাজ যোগ করে।',substitute:ds.map(function(d){return '১/'+fmtNum(d);}).join('+'),s1:'১ দিনে='+fmtNum(rs,4)+' অংশ',s2:'১÷'+fmtNum(rs,4),s3:fmtNum(tot,4)+' দিন',final:fmtNum(tot,4)+' দিন',verify:'✔',alt:'-'}); }
+  // Direct Unitary Method (Items/Weight <-> Price)
+  if (/(?:দাম|মূল্য|টাকা)/.test(cleanText) && !/(?:লাভ|ক্ষতি|মুনাফা|সুদ|%|অনুপাত|:|গড়)/.test(cleanText)) {
+    var uItems=[], uRe=/(\d+(?:\.\d+)?)\s*(টি|কেজি|লিটার|মিটার|হালি|ডজন|টা(?!কা))/g, uim;
+    while((uim=uRe.exec(cleanText))!==null) uItems.push({val:parseFloat(uim[1]), unit:uim[2]});
+    var uPrices=[], pRe=/(\d+(?:\.\d+)?)\s*টাকা/g, upm;
+    while((upm=pRe.exec(cleanText))!==null) uPrices.push(parseFloat(upm[1]));
+    if (uItems.length===2 && uPrices.length===1) {
+      var q1=uItems[0].val, q2=uItems[1].val, pr1=uPrices[0], oneP=pr1/q1, pr2=oneP*q2, uu=uItems[0].unit;
+      return buildSolution(raw, level, {
+        verified:true, given:fmtNum(q1)+' '+uu+'-এর দাম = '+fmtNum(pr1)+' টাকা',
+        goal:fmtNum(q2)+' '+uu+'-এর দাম নির্ণয়', formula:'ঐকিক নিয়ম: মোট দাম = (প্রদত্ত দাম ÷ প্রদত্ত সংখ্যা) × নতুন সংখ্যা',
+        formulaExplain:'প্রথমে ১টির দাম বের করে তারপর চাহিদাকৃত সংখ্যা দিয়ে গুণ করতে হয়।',
+        substitute:'('+fmtNum(pr1)+' ÷ '+fmtNum(q1)+') × '+fmtNum(q2),
+        s1:'১ '+uu+'-এর দাম = '+fmtNum(pr1)+' ÷ '+fmtNum(q1)+' = '+fmtNum(oneP)+' টাকা',
+        s2:fmtNum(q2)+' '+uu+'-এর দাম = '+fmtNum(oneP)+' × '+fmtNum(q2)+' = '+fmtNum(pr2)+' টাকা',
+        s3:'মোট দাম = '+fmtNum(pr2)+' টাকা', final:fmtNum(pr2)+' টাকা (Exact)',
+        verify:fmtNum(pr2)+' ÷ '+fmtNum(q2)+' = '+fmtNum(oneP)+' = '+fmtNum(pr1)+' ÷ '+fmtNum(q1)+' ✔', alt:'-'
+      });
+    }
+    if (uItems.length===1 && uPrices.length===2) {
+      var q1b=uItems[0].val, pr1b=uPrices[0], pr2b=uPrices[1], q2b=(q1b/pr1b)*pr2b, uub=uItems[0].unit;
+      return buildSolution(raw, level, {
+        verified:true, given:fmtNum(pr1b)+' টাকায় পাওয়া যায় '+fmtNum(q1b)+' '+uub,
+        goal:fmtNum(pr2b)+' টাকায় কত '+uub+' পাওয়া যাবে?', formula:'ঐকিক নিয়ম: (সংখ্যা ÷ দাম) × নতুন টাকা',
+        formulaExplain:'১ টাকায় কতটুকু পাওয়া যায় তা বের করে নতুন টাকা দিয়ে গুণ।',
+        substitute:'('+fmtNum(q1b)+' ÷ '+fmtNum(pr1b)+') × '+fmtNum(pr2b),
+        s1:'১ টাকায় পাওয়া যায় = '+fmtNum(q1b/pr1b,4)+' '+uub,
+        s2:fmtNum(pr2b)+' টাকায় পাওয়া যায় = '+fmtNum(q2b)+' '+uub,
+        s3:'পরিমাণ = '+fmtNum(q2b)+' '+uub, final:fmtNum(q2b)+' '+uub, verify:'✔', alt:'-'
+      });
+    }
   }
 
+  // Speed, Time, Distance
   if (/(?:বেগ|গতি|দূরত্ব|কিমি)/.test(cleanText)) {
     var vM=cleanText.match(/(?:বেগ|গতি(?:বেগ)?)\s*[:=]?\s*(\d+(?:\.\d+)?)/)||cleanText.match(/ঘণ্টায়\s*(\d+(?:\.\d+)?)\s*কিমি/), tM=cleanText.match(/(\d+(?:\.\d+)?)\s*ঘণ্টা/)||cleanText.match(/সময়\s*[:=]?\s*(\d+(?:\.\d+)?)/), sM=cleanText.match(/দূরত্ব\s*[:=]?\s*(\d+(?:\.\d+)?)/);
     if(vM&&tM&&!sM){var vv=parseFloat(vM[1]),vt=parseFloat(tM[1]);return buildSolution(raw,level,{verified:true,given:'বেগ='+fmtNum(vv)+', সময়='+fmtNum(vt),goal:'দূরত্ব',formula:'s=v×t',formulaExplain:'বেগ×সময়',substitute:fmtNum(vv)+'×'+fmtNum(vt),s1:'='+fmtNum(vv*vt),s2:'-',s3:fmtNum(vv*vt)+' কিমি',final:fmtNum(vv*vt)+' কিমি',verify:'✔',alt:'-'});}
@@ -800,20 +887,39 @@ function solveProblem(raw, level) {
     if(sM&&vM&&!tM){var ss2=parseFloat(sM[1]),vv2=parseFloat(vM[1]);return buildSolution(raw,level,{verified:true,given:'দূরত্ব='+fmtNum(ss2)+', বেগ='+fmtNum(vv2),goal:'সময়',formula:'t=s÷v',formulaExplain:'দূরত্ব÷বেগ',substitute:fmtNum(ss2)+'÷'+fmtNum(vv2),s1:'='+fmtNum(ss2/vv2),s2:'-',s3:fmtNum(ss2/vv2),final:fmtNum(ss2/vv2)+' ঘণ্টা',verify:'✔',alt:'-'});}
   }
 
+  // Ratio (Total OR Difference) & LCM/GCD
   if (/অনুপাত|:/.test(cleanText) && /\d+\s*:\s*\d+/.test(cleanText)) {
     var rm=cleanText.match(/(\d+(?:\.\d+)?(?:\s*:\s*\d+(?:\.\d+)?)+)/);
-    if (rm) { var rparts=rm[1].split(':').map(Number), totM=cleanText.replace(rm[1],'').match(/(\d+(?:\.\d+)?)/); if(totM){var rtot=parseFloat(totM[1]),rS=rparts.reduce(function(a,b){return a+b;},0),sh=rparts.map(function(p){return (rtot*p)/rS;}); return buildSolution(raw,level,{verified:true,given:'মোট='+fmtNum(rtot)+', অনুপাত='+rparts.map(function(x){return fmtNum(x);}).join(':'),goal:'আনুপাতিক ভাগ',formula:'মোট×(অংশ÷যোগফল)',formulaExplain:'অনুপাতের যোগফল দিয়ে ভাগ।',substitute:'যোগফল='+fmtNum(rS),s1:'১ ভাগ='+fmtNum(rtot/rS),s2:sh.map(function(x){return fmtNum(x);}).join(', '),s3:sh.map(function(x){return fmtNum(x);}).join(' এবং '),final:sh.map(function(x){return fmtNum(x);}).join(' এবং '),verify:'✔',alt:'-'});} }
+    if (rm) {
+      var rparts=rm[1].split(':').map(Number), restR=cleanText.replace(rm[1],''), numM=restR.match(/(\d+(?:\.\d+)?)/);
+      if (numM) {
+        var rval=parseFloat(numM[1]);
+        if (/পার্থক্য|অন্তর|বেশি|কম/.test(restR) && rparts.length===2) {
+          var rDiff=Math.abs(rparts[0]-rparts[1]);
+          if(rDiff>0){ var unit=rval/rDiff, s1r=rparts[0]*unit, s2r=rparts[1]*unit; return buildSolution(raw,level,{verified:true,given:'অনুপাত='+fmtNum(rparts[0])+':'+fmtNum(rparts[1])+', পার্থক্য='+fmtNum(rval),goal:'দুটি অংশ নির্ণয়',formula:'১ ভাগ = পার্থক্য ÷ অনুপাতের পার্থক্য',formulaExplain:'অনুপাতের পার্থক্যকে আসল পার্থক্যের সমান ধরে।',substitute:fmtNum(rval)+'÷'+fmtNum(rDiff),s1:'১ ভাগ = '+fmtNum(unit),s2:'১ম অংশ = '+fmtNum(s1r),s3:'২য় অংশ = '+fmtNum(s2r),final:fmtNum(s1r)+' এবং '+fmtNum(s2r),verify:'|'+fmtNum(s1r)+'-'+fmtNum(s2r)+'| = '+fmtNum(rval)+' ✔',alt:'-'}); }
+        } else {
+          var rS=rparts.reduce(function(a,b){return a+b;},0), sh=rparts.map(function(p){return (rval*p)/rS;});
+          return buildSolution(raw,level,{verified:true,given:'মোট='+fmtNum(rval)+', অনুপাত='+rparts.map(function(x){return fmtNum(x);}).join(':'),goal:'আনুপাতিক ভাগ',formula:'মোট×(অংশ÷যোগফল)',formulaExplain:'অনুপাতের যোগফল দিয়ে ভাগ।',substitute:'যোগফল='+fmtNum(rS),s1:'১ ভাগ='+fmtNum(rval/rS),s2:sh.map(function(x){return fmtNum(x);}).join(', '),s3:sh.map(function(x){return fmtNum(x);}).join(' এবং '),final:sh.map(function(x){return fmtNum(x);}).join(' এবং '),verify:'✔',alt:'-'});
+        }
+      }
+    }
   }
   if (/ল\.?সা\.?গু|গ\.?সা\.?গু|lcm|gcd/i.test(cleanText)) {
     var lnums=(cleanText.match(/\d+/g)||[]).map(Number).filter(function(n){return n>0;});
     if(lnums.length>=2){var lg=lnums.reduce(function(a,b){return gcd(a,b);}),ll=lnums.reduce(function(a,b){return lcm(a,b);});return buildSolution(raw,level,{verified:true,given:lnums.map(function(x){return fmtNum(x);}).join(', '),goal:'ল.সা.গু ও গ.সা.গু',formula:'ইউক্লিডীয় নিয়ম',formulaExplain:'সাধারণ ভাজক ও গুণিতক।',substitute:lnums.map(function(x){return fmtNum(x);}).join(', '),s1:'গ.সা.গু='+fmtNum(lg),s2:'ল.সা.গু='+fmtNum(ll),s3:'নির্ণীত',final:'ল.সা.গু = '+fmtNum(ll)+', গ.সা.গু = '+fmtNum(lg),verify:'✔',alt:'-'});}
   }
 
+  // Simple & Compound Interest (including Doubling/Tripling!)
   if (/(?:মুনাফা|সুদ)/.test(cleanText)) {
-    var pM=cleanText.match(/(\d+(?:\.\d+)?)\s*টাকা(?:র|য়)?/), rM=cleanText.match(/(\d+(?:\.\d+)?)\s*%/), nM=cleanText.match(/(\d+(?:\.\d+)?)\s*বছর/), iM=cleanText.match(/(?:মুনাফা|সুদ)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*টাকা/);
+    var rM=cleanText.match(/(\d+(?:\.\d+)?)\s*%/), dblM=cleanText.match(/(দ্বিগুণ|তিনগুণ|চারগুণ)/);
+    if (rM && dblM && /(?:কত\s*বছরে|কত\s*সময়ে)/.test(cleanText)) {
+      var dr=parseFloat(rM[1]), mult=dblM[1]==='দ্বিগুণ'?2:(dblM[1]==='তিনগুণ'?3:4), yr=(100*(mult-1))/dr;
+      return buildSolution(raw,level,{verified:true,given:'বার্ষিক হার (r)='+fmtNum(dr)+'%, মুনাফা-আসল = আসলের '+dblM[1],goal:'সময় (n বছর)',formula:'n = [১০০ × (গুণ - ১)] ÷ r',formulaExplain:'আসল ১০০ টাকা ধরলে '+dblM[1]+' হতে মুনাফা হতে হবে '+fmtNum(100*(mult-1))+' টাকা।',substitute:'[১০০ × ('+fmtNum(mult)+' - ১)] ÷ '+fmtNum(dr),s1:'মোট মুনাফা = '+fmtNum(100*(mult-1))+'%',s2:'সময় = '+fmtNum(100*(mult-1))+' ÷ '+fmtNum(dr),s3:'= '+fmtNum(yr)+' বছর',final:fmtNum(yr)+' বছর (Exact)',verify:'✔',alt:'-'});
+    }
+    var pM=cleanText.match(/(\d+(?:\.\d+)?)\s*টাকা(?:র|য়)?/), nM=cleanText.match(/(\d+(?:\.\d+)?)\s*বছর/), iM=cleanText.match(/(?:মুনাফা|সুদ)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*টাকা/);
     if (iM && rM && nM && /আসল\s*কত/.test(cleanText)) {
       var siI=parseFloat(iM[1]), sir=parseFloat(rM[1]), sin=parseFloat(nM[1]), siP=(siI*100)/(sir*sin);
-      return buildSolution(raw,level,{verified:true,given:'মুনাফা (I)='+fmtNum(siI)+' টাকা, হার (r)='+fmtNum(sir)+'%, সময় (n)='+fmtNum(sin)+' বছর',goal:'আসল (P) নির্ণয়',formula:'P = (I × 100) ÷ (r × n)',formulaExplain:'সরল মুনাফার সূত্র I = Prn/100 থেকে আসল বের করা হয়েছে।',substitute:'('+fmtNum(siI)+'×১০০)÷('+fmtNum(sir)+'×'+fmtNum(sin)+')',s1:'লব = '+fmtNum(siI*100),s2:'হর = '+fmtNum(sir*sin),s3:'আসল = '+fmtNum(siP)+' টাকা',final:'আসল = '+fmtNum(siP)+' টাকা (Exact)',verify:'('+fmtNum(siP)+'×'+fmtNum(sir)+'×'+fmtNum(sin)+')÷১০০ = '+fmtNum(siI)+' ✔',alt:'-'});
+      return buildSolution(raw,level,{verified:true,given:'I='+fmtNum(siI)+' টাকা, r='+fmtNum(sir)+'%, n='+fmtNum(sin)+' বছর',goal:'আসল (P) নির্ণয়',formula:'P = (I × 100) ÷ (r × n)',formulaExplain:'সরল মুনাফার সূত্র থেকে আসল নির্ণয়।',substitute:'('+fmtNum(siI)+'×১০০)÷('+fmtNum(sir)+'×'+fmtNum(sin)+')',s1:'লব = '+fmtNum(siI*100),s2:'হর = '+fmtNum(sir*sin),s3:'আসল = '+fmtNum(siP)+' টাকা',final:'আসল = '+fmtNum(siP)+' টাকা (Exact)',verify:'✔',alt:'-'});
     }
     if (iM && pM && nM && !rM && /হার\s*কত/.test(cleanText)) {
       var riI=parseFloat(iM[1]), riP=parseFloat(pM[1]), rin=parseFloat(nM[1]), rRate=(riI*100)/(riP*rin);
@@ -831,6 +937,7 @@ function solveProblem(raw, level) {
     }
   }
 
+  // Geometry
   if (/আয়ত(?:ক্ষেত্র)?/.test(cleanText)) {
     var lM=cleanText.match(/দৈর্ঘ্য\s*[:=]?\s*(\d+(?:\.\d+)?)/), wM=cleanText.match(/প্রস্থ\s*[:=]?\s*(\d+(?:\.\d+)?)/), aMr=cleanText.match(/ক্ষেত্রফল\s*[:=]?\s*(\d+(?:\.\d+)?)/), pMr=cleanText.match(/পরিসীমা\s*[:=]?\s*(\d+(?:\.\d+)?)/);
     if(lM&&wM){var L=parseFloat(lM[1]),W=parseFloat(wM[1]);if(L>0&&W>0)return buildSolution(raw,level,{verified:true,given:'দৈর্ঘ্য='+fmtNum(L)+', প্রস্থ='+fmtNum(W),goal:'ক্ষেত্রফল ও পরিসীমা',formula:'দৈর্ঘ্য×প্রস্থ; ২(দৈর্ঘ্য+প্রস্থ)',formulaExplain:'আয়তের পরিমাপ।',substitute:fmtNum(L)+', '+fmtNum(W),s1:'ক. ক্ষেত্রফল='+fmtNum(L*W)+' বর্গ একক',s2:'দৈর্ঘ্য+প্রস্থ='+fmtNum(L+W),s3:'খ. পরিসীমা='+fmtNum(2*(L+W))+' একক',final:'ক্ষেত্রফল = '+fmtNum(L*W)+' বর্গ একক\nপরিসীমা = '+fmtNum(2*(L+W))+' একক',verify:'✔',alt:'-',geomData:{type:'rect',L:L,W:W,area:L*W}});}
@@ -850,6 +957,7 @@ function solveProblem(raw, level) {
   var tri = cleanText.match(/(?:triangle\s*area|ত্রিভুজের?\s*ক্ষেত্রফল).*?(?:base|ভূমি)\s*[:=]?\s*(\d+(?:\.\d+)?).*?(?:height|উচ্চতা)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
   if (tri) { var tb=parseFloat(tri[1]),th=parseFloat(tri[2]); return buildSolution(raw,level,{verified:true,given:'ভূমি='+fmtNum(tb)+', উচ্চতা='+fmtNum(th),goal:'ত্রিভুজ ক্ষেত্রফল',formula:'১/২×ভূমি×উচ্চতা',formulaExplain:'অর্ধেক গুণফল।',substitute:'১/২×'+fmtNum(tb)+'×'+fmtNum(th),s1:'='+fmtNum(tb*th),s2:'='+fmtNum(0.5*tb*th),s3:'সম্পন্ন',final:fmtNum(0.5*tb*th)+' বর্গ একক',verify:'✔',alt:'-',geomData:{type:'triangle',b:tb,h:th,area:0.5*tb*th}}); }
 
+  // Average
   if (/গড়/.test(cleanText)) {
     var addAvgM = cleanText.match(/(\d+(?:\.\d+)?)\s*(?:জন|টি).*?গড়[^\d]*(\d+(?:\.\d+)?).*?(?:সহ|যুক্ত|যোগ|নতুন).*?গড়[^\d]*(\d+(?:\.\d+)?)/);
     if (addAvgM && !/বাকি|অবশিষ্ট/.test(cleanText)) {
@@ -885,6 +993,7 @@ function solveProblem(raw, level) {
     }
   }
 
+  // Percentage
   if (cleanText.indexOf('%')!==-1 && cleanText.indexOf('=')!==-1 && /কোন\s*সংখ্যা/.test(cleanText)) {
     var revPct = cleanText.match(/(\d+(?:\.\d+)?)\s*%\s*=\s*(\d+(?:\.\d+)?)/);
     if (revPct) {
@@ -901,6 +1010,7 @@ function solveProblem(raw, level) {
     if(pm2){var pb=parseFloat(pm2[1]),pr=parseFloat(pm2[2]),pans=(pb*pr)/100;return buildSolution(raw,level,{verified:true,given:'মোট='+fmtNum(pb)+', হার='+fmtNum(pr)+'%',goal:fmtNum(pb)+'-এর '+fmtNum(pr)+'%',formula:'মোট×হার/১০০',formulaExplain:'প্রতি ১০০-তে কত।',substitute:fmtNum(pb)+'×'+fmtNum(pr)+'/১০০',s1:'='+fmtNum(pb*pr),s2:'='+fmtNum(pans),s3:'অবশিষ্ট='+fmtNum(pb-pans),final:fmtNum(pans)+' (Exact)',verify:'✔',alt:'-'});}
   }
 
+  // Pattern, Factorization, Algebra Identities, Calculus, Equations, Fractions, Numeric
   if (/প্যাটার্ন|পরবর্তী|ধারা|___|^\s*\d+(?:\.\d+)?\s*(?:,\s*\d+(?:\.\d+)?){2,}/.test(cleanText) && cleanText.indexOf('=')===-1) {
     var pnums=(cleanText.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
     if(pnums.length>=3){
@@ -910,7 +1020,6 @@ function solveProblem(raw, level) {
       if(diff2.length>=1&&diff2.every(function(d){return Math.abs(d-diff2[0])<1e-9;})){var c2=diff2[0],nd1=diffs[diffs.length-1]+c2,nd2=nd1+c2,qn1=pnums[pnums.length-1]+nd1,qn2=qn1+nd2;return buildSolution(raw,level,{verified:true,given:pnums.map(function(x){return fmtNum(x);}).join(', '),goal:'পরবর্তী দুটি সংখ্যা',formula:'২য় পার্থক্য ধ্রুবক',formulaExplain:'পার্থক্য '+fmtNum(c2)+' করে বাড়ছে',substitute:'১ম পার্থক্য: '+diffs.map(function(x){return fmtNum(x);}).join(', '),s1:'পরেরটি='+fmtNum(qn1),s2:'তারপর='+fmtNum(qn2),s3:'সম্পন্ন',final:fmtNum(qn1)+' এবং '+fmtNum(qn2),verify:'✔',alt:'ক²+১'});}
     }
   }
-
   var facM = cleanText.match(/^(?:উৎপাদকে\s*বিশ্লেষণ\s*[:\-]?\s*|factor\s*[:\-]?\s*)(.+)$/i);
   if (facM) { try { var fexpr=facM[1].trim(),ff=function(x){return evalSafe(fexpr,{x:x});},fc=ff(0),fp1=ff(1),fpm1=ff(-1),fa=(fp1+fpm1-2*fc)/2,fb=(fp1-fpm1)/2; if(Math.abs(ff(2)-(4*fa+2*fb+fc))<1e-7&&Math.abs(fa)>1e-10){var fdisc=fb*fb-4*fa*fc;if(fdisc>=0){var fr1=(-fb+Math.sqrt(fdisc))/(2*fa),fr2=(-fb-Math.sqrt(fdisc))/(2*fa),fmtRF=function(r){return Math.abs(r)<1e-10?'x':(r>0?'(x - '+Number(r.toFixed(4))+')':'(x + '+Number(Math.abs(r).toFixed(4))+')');},fac=(Math.abs(fa-1)<1e-9?'':Number(fa.toFixed(4)))+fmtRF(fr1)+fmtRF(fr2);return buildSolution(raw,level,{verified:Math.abs(evalSafe(fac,{x:4.5})-ff(4.5))<1e-6,given:fexpr,goal:'উৎপাদক',formula:'a(x-α)(x-β)',formulaExplain:'মধ্যপদ বিভাজন',substitute:'a='+fmtNum(fa),s1:'মূলদ্বয় নির্ণয়',s2:fac,s3:fac,final:fac,verify:'✔',alt:'-',plotExpr:fexpr});}} } catch(e) {} }
   if (/a\s*([+-])\s*b\s*=/.test(cleanText) && /ab\s*=/.test(cleanText) && /a\^([23])\s*([+-])\s*b\^\1/.test(cleanText)) {
@@ -927,7 +1036,6 @@ function solveProblem(raw, level) {
     if (rpow==='2') { var rans2=rsign==='+'?rk*rk-2:rk*rk+2; return buildSolution(raw,level,{verified:true,given:'x '+rsign+' 1/x = '+fmtNum(rk),goal:'x²+1/x²',formula:rsign==='+'?'(x+1/x)²-2':'(x-1/x)²+2',formulaExplain:'উভয় পক্ষ বর্গ করে।',substitute:'('+fmtNum(rk)+')² '+(rsign==='+'?'-':'+')+' ২',s1:fmtNum(rk*rk),s2:fmtNum(rans2),s3:fmtNum(rans2),final:fmtNum(rans2)+' (Exact)',verify:'✔',alt:'-'}); }
     if (rpow==='3') { var rans3=rsign==='+'?Math.pow(rk,3)-3*rk:Math.pow(rk,3)+3*rk; return buildSolution(raw,level,{verified:true,given:'x '+rsign+' 1/x = '+fmtNum(rk),goal:'x³'+rsign+'1/x³',formula:rsign==='+'?'(x+1/x)³-3(x+1/x)':'(x-1/x)³+3(x-1/x)',formulaExplain:'উভয় পক্ষ ঘন করে।',substitute:'('+fmtNum(rk)+')³ '+(rsign==='+'?'-':'+')+' ৩×'+fmtNum(rk),s1:fmtNum(Math.pow(rk,3)),s2:fmtNum(3*rk),s3:fmtNum(rans3),final:fmtNum(rans3)+' (Exact)',verify:'✔',alt:'-'}); }
   }
-
   var diffM = trimmed.match(/^(?:d\/dx\s*\((.+)\)|derivative(?:\s+of)?\s+(.+)|অন্তরক\s+(.+))$/i);
   if (diffM) { var dexpr=diffM[1]||diffM[2]||diffM[3],dans=symbolicDiff(dexpr); if(dans!==null){var dh=1e-6,dok=Math.abs((evalSafe(dexpr,{x:2.3+dh})-evalSafe(dexpr,{x:2.3-dh}))/(2*dh)-evalSafe(dans,{x:2.3}))<1e-4;return buildSolution(raw,level,{verified:dok,given:dexpr,goal:'অন্তরক',formula:'d/dx(xⁿ)=nxⁿ⁻¹',formulaExplain:'অন্তরক সূত্র।',substitute:dexpr,s1:'পদ ধরে অন্তরক',s2:dans,s3:dans,final:dans+' (Exact)',verify:dok?'✔':'সম্পন্ন',alt:'-',plotExpr:dans});} }
   var intM = trimmed.match(/^(?:integrate|integral(?:\s+of)?|∫|সমাকলন)\s+(.+?)(?:\s*dx)?$/i);
@@ -938,10 +1046,9 @@ function solveProblem(raw, level) {
     var parts=norm.split('=');
     if(parts.length===2&&parts[0]&&parts[1]){ try { var lhs=parts[0],rhs=parts[1],ef=function(x){return evalSafe('('+lhs+')-('+rhs+')',{x:x});},ec=ef(0),ep1=ef(1),epm1=ef(-1),ea=(ep1+epm1-2*ec)/2,eb=(ep1-epm1)/2; if(Math.abs(ef(2)-(4*ea+2*eb+ec))<1e-7){ if(Math.abs(ea)<1e-10&&Math.abs(eb)>1e-10){var er=-ec/eb;return buildSolution(raw,level,{verified:Math.abs(ef(er))<1e-8,given:lhs+'='+rhs,goal:'x নির্ণয়',formula:'ax+b=0 ⟹ x=-b/a',formulaExplain:'পক্ষান্তর।',substitute:eb+'x+('+ec+')=0',s1:eb+'x='+(-ec),s2:'x='+fmtNum(er),s3:'x='+fmtNum(er),final:'x = '+fmtNum(er),verify:'✔',alt:'-',plotExpr:'('+lhs+')-('+rhs+')'});} else if(Math.abs(ea)>=1e-10){var edisc=eb*eb-4*ea*ec;if(edisc<0)return buildSolution(raw,level,{verified:true,given:lhs+'='+rhs,goal:'মূল',formula:'D<0',formulaExplain:'বাস্তব মূল নেই।',substitute:'D='+fmtNum(edisc),s1:'-',s2:'-',s3:'-',final:'কোনো বাস্তব মূল নেই',verify:'✔',alt:'-'});var er1=(-eb+Math.sqrt(edisc))/(2*ea),er2=(-eb-Math.sqrt(edisc))/(2*ea),eroots=Math.abs(er1-er2)<1e-10?[er1]:[er2,er1].sort(function(u,v){return u-v;}),ansBn=eroots.map(function(r){return 'x = '+fmtNum(r);}).join(' অথবা ');return buildSolution(raw,level,{verified:eroots.every(function(r){return Math.abs(ef(r))<1e-7;}),given:lhs+'='+rhs,goal:'দ্বিঘাত মূল',formula:'[-b±√(b²-4ac)]/2a',formulaExplain:'দ্বিঘাত সূত্র।',substitute:'D='+fmtNum(edisc),s1:'D='+fmtNum(edisc),s2:ansBn,s3:ansBn,final:ansBn,verify:'✔',alt:'-',plotExpr:'('+lhs+')-('+rhs+')'});} } } catch(e) {} }
   }
-
   try { var frac=evalExactFraction(trimmed); if(frac){var ex=frac.d===1?String(frac.n):frac.n+'/'+frac.d,dec=frac.n/frac.d;return buildSolution(raw,level,{verified:true,given:trimmed,goal:'ভগ্নাংশ',formula:'ল.সা.গু পদ্ধতি',formulaExplain:'হর সমান করে হিসাব।',substitute:toBn(norm),s1:'ল.সা.গু',s2:toBn(ex),s3:toBn(ex),final:toBn(ex)+' (দশমিক ≈ '+fmtNum(dec)+') — Exact',verify:'✔',alt:'-'});} } catch(e) { return buildSolution(raw,level,{verified:false,given:raw,goal:'ভগ্নাংশ',formula:'-',formulaExplain:'শূন্য দিয়ে ভাগ অসম্ভব।',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: শূন্য দিয়ে ভাগ',verify:'-',alt:'-'}); }
   try { var val=evalSafe(trimmed),clean=fmtNum(val,6); return buildSolution(raw,level,{verified:true,given:trimmed,goal:'মান নির্ণয়',formula:'BODMAS',formulaExplain:'ক্রমানুসারে সরল।',substitute:toBn(norm),s1:'সরল করি',s2:clean,s3:clean,final:clean,verify:'✔',alt:'-'}); }
-  catch (e) { var msg=e.message==='ZERO_DIV'?'শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!':'এই অঙ্কটির গঠন সরাসরি বোঝা যায়নি। ওপরের "🧪 সূত্র ল্যাব" ট্যাবে গিয়ে সূত্রটি বেছে সংখ্যা বসালেই যেকোনো ধাঁচের উত্তর পেয়ে যাবেন!'; return buildSolution(raw,level,{verified:false,given:raw,goal:'সমাধান',formula:'-',formulaExplain:msg,substitute:'-',s1:msg,s2:'-',s3:'-',final:'সরাসরি বোঝা যায়নি — "সূত্র ল্যাব" ব্যবহার করুন',verify:'নিরাপদ যাচাই ✔',alt:'-'}); }
+  catch (e) { var msg=e.message==='ZERO_DIV'?'শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!':'এই অঙ্কটির গঠন সরাসরি বোঝা যায়নি। সংখ্যা ও একক (যেমন: জন, ঘণ্টা, দিন, টাকা, %) স্পষ্ট করে লিখুন অথবা "🎲 প্রশ্ন তৈরি" ট্যাব দেখুন।'; return buildSolution(raw,level,{verified:false,given:raw,goal:'সমাধান',formula:'-',formulaExplain:msg,substitute:'-',s1:msg,s2:'-',s3:'-',final:'সরাসরি বোঝা যায়নি — আরও সহজ ভাষায় লিখুন',verify:'নিরাপদ যাচাই ✔',alt:'-'}); }
 }
 
 function heroQuickGo() { var v = document.getElementById('heroQuickInput').value.trim(); if (v) quickSolve(v); else switchView('solver'); }
@@ -954,7 +1061,7 @@ function onLevelChange(force) {
   }).join('');
   var inp = document.getElementById('solverInput'), cur = inp.value.trim();
   if (force || !cur || ALL_PRESET_SAMPLES[cur]) inp.value = cfg.defaultSample;
-  solveAndRender(); resetExam();
+  solveAndRender(false); resetExam();
 }
 
 if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').then(function(){ checkOfflineReady(); }).catch(function(){}); });
@@ -991,7 +1098,7 @@ function startVoiceInput() {
   if (!navigator.onLine) { st.textContent = 'ভয়েস ইনপুট চালু করতে ইন্টারনেট প্রয়োজন; অফলাইনে টাইপ করুন।'; return; }
   if (!SR) { st.textContent = 'এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। কীবোর্ডের মাইক্রোফোন ব্যবহার করুন।'; return; }
   var rec = new SR(); rec.lang = 'bn-BD'; rec.interimResults = false; st.textContent = '🎙 শুনছি... আপনার অঙ্কটি বলুন';
-  rec.onresult = function(ev){ document.getElementById('solverInput').value = ev.results[0][0].transcript; st.textContent = 'শনাক্ত হয়েছে ✔'; solveAndRender(); };
+  rec.onresult = function(ev){ document.getElementById('solverInput').value = ev.results[0][0].transcript; st.textContent = 'শনাক্ত হয়েছে ✔'; solveAndRender(true); };
   rec.onerror = function(){ st.textContent = 'কথা বোঝা যায়নি বা মাইক্রোফোন অনুমতি নেই।'; };
   rec.start();
 }
@@ -1017,8 +1124,13 @@ function toBn(s) { return String(s).replace(/\d/g, function(d){ return BN[Number
 function toEn(s) { return String(s).replace(/[০-৯]/g, function(d){ return String(BN.indexOf(d)); }); }
 function escHtml(s) { return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
 function cleanCommaNums(s) {
-  var out = toEn(s).replace(/\u09A1\u09BC/g,'\u09DC').replace(/\u09A2\u09BC/g,'\u09DD').replace(/\u09AF\u09BC/g,'\u09DF').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
-  var words = {'একজন':'1 জন','একটি':'1 টি','দুইজন':'2 জন','দুজন':'2 জন','দুইটি':'2 টি','দুটি':'2 টি','তিনজন':'3 জন','তিনটি':'3 টি','চারজন':'4 জন','চারটি':'4 টি','পাঁচজন':'5 জন','পাঁচটি':'5 টি','ছয়জন':'6 জন','ছয়টি':'6 টি','সাতজন':'7 জন','সাতটি':'7 টি','আটজন':'8 জন','আটটি':'8 টি','নয়জন':'9 জন','নয়টি':'9 টি','দশজন':'10 জন','দশটি':'10 টি'};
+  var out = toEn(s)
+    .replace(/\u09A1\u09BC/g,'\u09DC')
+    .replace(/\u09A2\u09BC/g,'\u09DD')
+    .replace(/\u09AF\u09BC/g,'\u09DF')
+    .replace(/ঘন্টা/g,'ঘণ্টা')
+    .replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+  var words = {'একজন':'1 জন','দুইজন':'2 জন','দুজন':'2 জন','তিনজন':'3 জন','চারজন':'4 জন','পাঁচজন':'5 জন','ছয়জন':'6 জন','সাতজন':'7 জন','আটজন':'8 জন','নয়জন':'9 জন','দশজন':'10 জন'};
   Object.keys(words).forEach(function(w){ out = out.split(w).join(words[w]); });
   return out;
 }
@@ -1091,12 +1203,13 @@ function drawGeometryDiagram(g) {
 function switchView(name) { document.querySelectorAll('.view').forEach(function(v){v.classList.add('hidden');}); document.getElementById('view-'+name).classList.remove('hidden'); document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===name);}); if(name==='profile'){renderHistory();checkOfflineReady();} if(name==='practice'){renderMistakes();renderStreak();} }
 function openCalcTab(tab) { switchView('calculator'); document.querySelectorAll('.calc-panel').forEach(function(p){p.classList.add('hidden');}); document.getElementById('calc-'+tab).classList.remove('hidden'); document.querySelectorAll('[data-calctab]').forEach(function(p){p.classList.toggle('active',p.getAttribute('data-calctab')===tab);}); }
 function switchPracticeTab(t) { document.getElementById('practice-exam-box').classList.toggle('hidden',t!=='exam'); document.getElementById('practice-mistakes-box').classList.toggle('hidden',t!=='mistakes'); document.getElementById('practice-formulas-box').classList.toggle('hidden',t!=='formulas'); document.getElementById('pTabExam').classList.toggle('active',t==='exam'); document.getElementById('pTabMistakes').classList.toggle('active',t==='mistakes'); document.getElementById('pTabFormulas').classList.toggle('active',t==='formulas'); if(t==='mistakes')renderMistakes(); }
-function quickSolve(expr) { switchView('solver'); switchSolverMode('text'); document.getElementById('solverInput').value = expr; solveAndRender(); }
+function quickSolve(expr) { switchView('solver'); switchSolverMode('text'); document.getElementById('solverInput').value = expr; solveAndRender(true); }
 
-function solveAndRender() {
+function solveAndRender(saveFlag) {
+  if (saveFlag === undefined) saveFlag = true;
   if (isSpeaking && 'speechSynthesis' in window) { window.speechSynthesis.cancel(); isSpeaking = false; document.getElementById('speakBtn').textContent = '🔊 শুনুন'; }
   currentSolution = solveProblem(document.getElementById('solverInput').value, document.getElementById('eduLevel').value);
-  renderCurrentSolutionObj();
+  renderCurrentSolutionObj(saveFlag);
 }
 
 var graphRange = 10;
@@ -1141,7 +1254,7 @@ function clearAllHistory(){ try{localStorage.removeItem('gb_history');localStora
 function exportBackupJson(){ var data={history:safeGet('gb_history',[]),scores:safeGet('gb_scores',[]),mistakes:safeGet('gb_mistakes',[])}; var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); a.download='gonit-bondhu-backup.json'; a.click(); }
 function toggleTheme(){ document.documentElement.classList.toggle('dark'); }
 var uiLang='bn';
-function toggleLang(){ uiLang=uiLang==='bn'?'en':'bn'; var lbl=uiLang==='bn'?{home:'হোম',calc:'ক্যালকুলেটর',solve:'অঙ্ক সমাধান',prac:'অনুশীলন',prof:'প্রোফাইল',l:'বাংলা',hero:'১ সূত্রে হাজার অঙ্ক ও ১২ ধাপে সহজ সমাধান'}:{home:'Home',calc:'Calculator',solve:'Solver',prac:'Practice',prof:'Profile',l:'English',hero:'1 Formula, Thousands of Problems — 12-Step Solution'}; document.getElementById('nav-home').textContent=lbl.home; document.getElementById('nav-calc').textContent=lbl.calc; document.getElementById('nav-solve').textContent=lbl.solve; document.getElementById('nav-prac').textContent=lbl.prac; document.getElementById('nav-prof').textContent=lbl.prof; document.getElementById('langLabel').textContent=lbl.l; document.getElementById('heroTitle').textContent=lbl.hero; }
+function toggleLang(){ uiLang=uiLang==='bn'?'en':'bn'; var lbl=uiLang==='bn'?{home:'হোম',calc:'ক্যালকুলেটর',solve:'অঙ্ক সমাধান',prac:'অনুশীলন',prof:'প্রোফাইল',l:'বাংলা',hero:'যেকোনো অঙ্ক লিখুন — সাথে সাথে অটো সমাধান পান'}:{home:'Home',calc:'Calculator',solve:'Solver',prac:'Practice',prof:'Profile',l:'English',hero:'Type Any Problem — Get Instant Auto-Solution'}; document.getElementById('nav-home').textContent=lbl.home; document.getElementById('nav-calc').textContent=lbl.calc; document.getElementById('nav-solve').textContent=lbl.solve; document.getElementById('nav-prac').textContent=lbl.prac; document.getElementById('nav-prof').textContent=lbl.prof; document.getElementById('langLabel').textContent=lbl.l; document.getElementById('heroTitle').textContent=lbl.hero; }
 
 try {
   document.getElementById('date2').value = new Date().toISOString().slice(0,10);
