@@ -128,7 +128,7 @@
         <h2 id="heroTitle">যেকোনো অঙ্ক লিখুন — সাথে সাথে অটো সমাধান পান</h2>
         <p class="hero-desc">আলাদা সূত্র খুঁজতে হবে না। অঙ্ক লিখলেই অ্যাপ নিজেই সূত্র খুঁজে ১২ ধাপে সমাধান করে দেবে—পাশাপাশি ১ সূত্রে হাজার অঙ্ক তৈরির সুবিধা।</p>
         <div class="hero-search">
-          <input id="heroQuickInput" placeholder="যেমন: ৫ জন লোক ১০ ঘন্টায় কাজ করলে ৮ জন কত সময়ে?" onkeydown="if(event.key==='Enter') heroQuickGo()" />
+          <input id="heroQuickInput" placeholder="যেমন: দৈর্ঘ্য প্রস্থের চেয়ে ৮ বেশি, ক্ষেত্রফল ২৪০" onkeydown="if(event.key==='Enter') heroQuickGo()" />
           <button type="button" onclick="heroQuickGo()">সমাধান</button>
         </div>
         <div class="hero-stats">
@@ -493,16 +493,16 @@ var LEVEL_CONFIG = {
   },
   junior: {
     nameBn:'নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)', shortBn:'৬ষ্ঠ–৮ম শ্রেণি',
-    hint:'💡 হিন্টস: প্যাটার্ন, সরল মুনাফা (আসল/হার/সময়/দ্বিগুণ হওয়া), লাভ-ক্ষতি (ক্রয়মূল্য বের করা সহ), লোক-দিন ঐকিক, পরিমাপ, সরল সমীকরণ ও বীজগাণিতিক সূত্র লিখুন।',
-    defaultSample:'বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?', showGraphByDefault:true,
-    chips:[['আসল নির্ণয় (উল্টো মুনাফা)','বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?'],['দ্বিগুণ হওয়ার সময়','বার্ষিক ১০% সরল মুনাফায় কোনো আসল কত বছরে দ্বিগুণ হবে?'],['উল্টো লাভ-ক্ষতি (ক্রয়মূল্য)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['সরল মুনাফা (ক,খ,গ)','একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],['পরিমাপ (ক,খ + চিত্র)','একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ১২ মিটার। ক. ক্ষেত্রফল নির্ণয় করো। খ. পরিসীমা নির্ণয় করো।'],['উৎপাদক','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['বীজগাণিতিক সূত্র (ঘন)','a + b = 5, ab = 6 হলে a^3 + b^3 = কত?']],
-    questions:[{id:'j1',q:'২, ৫, ১০, ১৭, ২৬, ___ পরের সংখ্যা?',opts:['৩৫','৩৬','৩৭','৩৯'],ans:'৩৭',exp:'২৬+১১ = ৩৭।'},{id:'j2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৮০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০ × ১০০ ÷ ১২০ = ৫০০ টাকা।'},{id:'j3',q:'বার্ষিক ১০% হারে কোনো আসল কত বছরে দ্বিগুণ হবে?',opts:['৫ বছর','৮ বছর','১০ বছর','২০ বছর'],ans:'১০ বছর',exp:'n = ১০০ × (২ - ১) ÷ ১০ = ১০ বছর।'},{id:'j4',q:'দৈর্ঘ্য ২০ ও প্রস্থ ১২ হলে পরিসীমা?',opts:['৩২','৬৪','২৪০','৪০'],ans:'৬৪',exp:'২×(২০+১২) = ৬৪।'}]
+    hint:'💡 হিন্টস: প্যাটার্ন, সরল মুনাফা (আসল/হার/সময়/দ্বিগুণ হওয়া), লাভ-ক্ষতি (ক্রয়মূল্য বের করা সহ), আয়তক্ষেত্র (দৈর্ঘ্য প্রস্থের চেয়ে ক বেশি/গুণ), ও বীজগাণিতিক সূত্র লিখুন।',
+    defaultSample:'একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?', showGraphByDefault:true,
+    chips:[['দৈর্ঘ্য-প্রস্থ পার্থক্য','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['দৈর্ঘ্য-প্রস্থ গুণিতক','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের ৩ গুণ। ক্ষেত্রফল ৩০০ বর্গমিটার হলে পরিসীমা কত?'],['আসল নির্ণয় (উল্টো মুনাফা)','বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?'],['দ্বিগুণ হওয়ার সময়','বার্ষিক ১০% সরল মুনাফায় কোনো আসল কত বছরে দ্বিগুণ হবে?'],['উল্টো লাভ-ক্ষতি (ক্রয়মূল্য)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['সরল মুনাফা (ক,খ,গ)','একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],['বীজগাণিতিক সূত্র (ঘন)','a + b = 5, ab = 6 হলে a^3 + b^3 = কত?']],
+    questions:[{id:'j1',q:'দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি ও ক্ষেত্রফল ২৪০ ব.মি. হলে পরিসীমা কত?',opts:['৩২ মিটার','৬০ মিটার','৬৪ মিটার','৪৮ মিটার'],ans:'৬৪ মিটার',exp:'প্রস্থ ১২, দৈর্ঘ্য ২০ ⟹ পরিসীমা ২×(২০+১২) = ৬৪ মিটার।'},{id:'j2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৮০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০ × ১০০ ÷ ১২০ = ৫০০ টাকা।'},{id:'j3',q:'বার্ষিক ১০% হারে কোনো আসল কত বছরে দ্বিগুণ হবে?',opts:['৫ বছর','৮ বছর','১০ বছর','২০ বছর'],ans:'১০ বছর',exp:'n = ১০০ × (২ - ১) ÷ ১০ = ১০ বছর।'},{id:'j4',q:'২, ৫, ১০, ১৭, ২৬, ___ পরের সংখ্যা?',opts:['৩৫','৩৬','৩৭','৩৯'],ans:'৩৭',exp:'২৬+১১ = ৩৭।'}]
   },
   secondary: {
     nameBn:'মাধ্যমিক (৯ম–১০ম)', shortBn:'৯ম–১০ম শ্রেণি',
-    hint:'💡 হিন্টস: ২ চলকের সমীকরণ জোট, দ্বিঘাত সমীকরণ, পরিসংখ্যান (গড়/মধ্যক/প্রচুরক/SD), ত্রিকোণমিতি, বৃত্ত-ত্রিভুজ ও বীজগাণিতিক সূত্র (বর্গ ও ঘন) লিখুন।',
+    hint:'💡 হিন্টস: ২ চলকের সমীকরণ জোট, দ্বিঘাত সমীকরণ, পরিসংখ্যান (গড়/মধ্যক/প্রচুরক/SD), ত্রিকোণমিতি, আয়ত-বৃত্ত-ত্রিভুজ ও বীজগাণিতিক সূত্র লিখুন।',
     defaultSample:'2x + 3y = 13, x - y = -1', showGraphByDefault:true,
-    chips:[['২ চলকের সমীকরণ','2x + 3y = 13, x - y = -1'],['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['পরিসংখ্যান (মধ্যক/SD)','পরিসংখ্যান: ১০, ২০, ২০, ৩০, ৪০'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['ত্রিকোণমিতি','sin(30°) + cos(60°)'],['ত্রিভুজ (চিত্রসহ)','ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],['বৃত্ত (চিত্রসহ)','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],['চক্রবৃদ্ধি মুনাফা','১০,০০০ টাকা ১০% চক্রবৃদ্ধি মুনাফায় ২ বছরের সবৃদ্ধিমূল কত?'],['x + 1/x সূত্র (ঘন)','x + 1/x = 4 হলে x^3 + 1/x^3 = কত?']],
+    chips:[['২ চলকের সমীকরণ','2x + 3y = 13, x - y = -1'],['আয়তক্ষেত্র (পার্থক্য ও ক্ষেত্রফল)','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['পরিসংখ্যান (মধ্যক/SD)','পরিসংখ্যান: ১০, ২০, ২০, ৩০, ৪০'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['ত্রিকোণমিতি','sin(30°) + cos(60°)'],['ত্রিভুজ (চিত্রসহ)','ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],['বৃত্ত (চিত্রসহ)','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],['x + 1/x সূত্র (ঘন)','x + 1/x = 4 হলে x^3 + 1/x^3 = কত?']],
     questions:[{id:'s1',q:'x² - 5x + 6 = 0 এর মূল?',opts:['1, 6','2, 3','-2, -3','2, -3'],ans:'2, 3',exp:'x = 2, 3।'},{id:'s2',q:'x+y=10 এবং x-y=2 হলে x ও y কত?',opts:['6, 4','5, 5','7, 3','8, 2'],ans:'6, 4',exp:'2x=12 ⟹ x=6, y=4।'},{id:'s3',q:'১০, ২০, ২০, ৩০, ৪০ এর প্রচুরক ও মধ্যক?',opts:['২০, ২০','১০, ৩০','৩০, ২০','২০, ৩০'],ans:'২০, ২০',exp:'সর্বাধিক বার ২০ ও মাঝের মানও ২০।'},{id:'s4',q:'x + 1/x = 4 হলে x³ + 1/x³ = ?',opts:['৫২','৬৪','৬০','৪৮'],ans:'৫২',exp:'৪³ - ৩×৪ = ৬৪ - ১২ = ৫২।'}]
   },
   higher: {
@@ -521,9 +521,9 @@ var LEVEL_CONFIG = {
   },
   competitive: {
     nameBn:'চাকরি ও ভর্তি প্রস্তুতি', shortBn:'চাকরি ও ভর্তি',
-    hint:'💡 হিন্টস: শতকরা, লাভ-ক্ষতি, লোক-সময়-কাজ, নল-চৌবাচ্চা, ঐকিক নিয়ম, গতি-দূরত্ব, অনুপাত ও গড়ের যেকোনো অঙ্ক সরাসরি লিখুন।',
+    hint:'💡 হিন্টস: শতকরা, লাভ-ক্ষতি, লোক-সময়-কাজ, নল-চৌবাচ্চা, আয়তক্ষেত্র (পার্থক্য/গুণিতক), ঐকিক নিয়ম, গতি-দূরত্ব, অনুপাত ও গড় লিখুন।',
     defaultSample:'৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?', showGraphByDefault:false,
-    chips:[['লোক-সময় (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['উল্টো লাভ-ক্ষতি (CP)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['উল্টো শতকরা','কোন সংখ্যার ২৫% = ৫০?'],['নল-চৌবাচ্চা','৬টি নল দিয়ে একটি চৌবাচ্চা ২০ মিনিটে পূর্ণ হয়। ৪টি নল দিয়ে কত মিনিটে পূর্ণ হবে?'],['একত্রে কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['গড় (যোগ/বাদ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['অনুপাত (পার্থক্য)','পিতা ও পুত্রের বয়সের অনুপাত ৭:২ এবং পার্থক্য ৪০ বছর হলে পিতার বয়স কত?'],['গতি ও দূরত্ব','একটি গাড়ি ঘণ্টায় ৬০ কিমি বেগে ৩ ঘণ্টায় কত দূরত্ব যাবে?']],
+    chips:[['লোক-সময় (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['আয়ত (পার্থক্য+ক্ষেত্রফল)','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['উল্টো লাভ-ক্ষতি (CP)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['উল্টো শতকরা','কোন সংখ্যার ২৫% = ৫০?'],['নল-চৌবাচ্চা','৬টি নল দিয়ে একটি চৌবাচ্চা ২০ মিনিটে পূর্ণ হয়। ৪টি নল দিয়ে কত মিনিটে পূর্ণ হবে?'],['একত্রে কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['গড় (যোগ/বাদ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['অনুপাত (পার্থক্য)','পিতা ও পুত্রের বয়সের অনুপাত ৭:২ এবং পার্থক্য ৪০ বছর হলে পিতার বয়স কত?']],
     questions:[{id:'c1',q:'ক ১০ দিনে ও খ ১৫ দিনে করলে একত্রে কত দিন?',opts:['৫ দিন','৬ দিন','৮ দিন','১২ দিন'],ans:'৬ দিন',exp:'১৫০÷২৫ = ৬ দিন।'},{id:'c2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৫০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০×১০০÷১২০ = ৫০০।'},{id:'c3',q:'৫ জন লোক ১০ ঘণ্টায় কাজ করলে ৮ জন কত সময়ে?',opts:['৫ ঘণ্টা','৬.২৫ ঘণ্টা','৭ ঘণ্টা','১৬ ঘণ্টা'],ans:'৬.২৫ ঘণ্টা',exp:'(৫×১০)÷৮ = ৬.২৫ ঘণ্টা।'},{id:'c4',q:'১০০০ টাকা ২:৩ অনুপাতে ১ম অংশ?',opts:['২০০','৪০০','৫০০','৬০০'],ans:'৪০০',exp:'১০০০×২/৫ = ৪০০।'}]
   }
 };
@@ -787,7 +787,7 @@ function solveProblem(raw, level) {
     if (!cpM && spM && pctM) { var sp3=parseFloat(spM[1]),r3=parseFloat(pctM[1]),isP3=pctM[2]==='লাভ',denom=isP3?(100+r3):(100-r3),cp3=(sp3*100)/denom; return buildSolution(raw,level,{verified:true,given:'বিক্রয়মূল্য='+fmtNum(sp3)+' টাকা, '+pctM[2]+'='+fmtNum(r3)+'%',goal:'ক্রয়মূল্য নির্ণয়',formula:'ক্রয়মূল্য = (বিক্রয়মূল্য × ১০০) ÷ (১০০ ± %)',formulaExplain:'ক্রয়মূল্য ১০০% ধরে ঐকিক নিয়ম।',substitute:'('+fmtNum(sp3)+'×১০০)÷'+fmtNum(denom),s1:fmtNum(denom)+'% = '+fmtNum(sp3)+' টাকা',s2:'১০০% = '+fmtNum(sp3*100)+' ÷ '+fmtNum(denom),s3:'ক্রয়মূল্য = '+fmtNum(cp3)+' টাকা',final:'ক্রয়মূল্য = '+fmtNum(cp3)+' টাকা (Exact)',verify:'✔',alt:'-'}); }
   }
 
-  // SMART TIME & WORK (Inverse Proportion M1*T1 = M2*T2 + Combined 1/A + 1/B)
+  // Time & Work
   if (!/গড়/.test(cleanText)) {
     var wMatches = [], wRe = /(\d+(?:\.\d+)?)\s*(?:টি\s*)?(জন|শ্রমিক|লোক|ছাত্র|নল|মেশিন|পাম্প)/g, wm;
     while ((wm = wRe.exec(cleanText)) !== null) wMatches.push({ val: parseFloat(wm[1]), unit: wm[2] });
@@ -795,58 +795,33 @@ function solveProblem(raw, level) {
     while ((tm = tRe.exec(cleanText)) !== null) tMatches.push({ val: parseFloat(tm[1]), unit: tm[2] });
 
     if (wMatches.length === 2 && tMatches.length === 1) {
-      var M1 = wMatches[0].val, M2 = wMatches[1].val, T1 = tMatches[0].val, tUnit = tMatches[0].unit, wUnit = wMatches[0].unit;
-      var T2 = (M1 * T1) / M2;
-      var extraHm = '';
-      if (tUnit === 'ঘণ্টা' && T2 % 1 !== 0) {
-        var hrsPart = Math.floor(T2), minsPart = Math.round((T2 - hrsPart) * 60);
-        extraHm = ' (অর্থাৎ ' + toBn(hrsPart) + ' ঘণ্টা ' + toBn(minsPart) + ' মিনিট)';
-      }
+      var M1 = wMatches[0].val, M2 = wMatches[1].val, T1 = tMatches[0].val, tUnit = tMatches[0].unit, wUnit = wMatches[0].unit, T2 = (M1 * T1) / M2, extraHm = '';
+      if (tUnit === 'ঘণ্টা' && T2 % 1 !== 0) { var hrsPart = Math.floor(T2), minsPart = Math.round((T2 - hrsPart) * 60); extraHm = ' (অর্থাৎ ' + toBn(hrsPart) + ' ঘণ্টা ' + toBn(minsPart) + ' মিনিট)'; }
       return buildSolution(raw, level, {
         verified: Math.abs(M1*T1 - M2*T2) < 1e-7,
         given: '১ম ক্ষেত্র: ' + fmtNum(M1) + ' ' + wUnit + ', সময় = ' + fmtNum(T1) + ' ' + tUnit + '\n২য় ক্ষেত্র: ' + fmtNum(M2) + ' ' + wUnit,
         goal: fmtNum(M2) + ' ' + wUnit + ' দিয়ে কাজটি করতে কত ' + tUnit + ' লাগবে?',
         formula: 'M₁ × T₁ = M₂ × T₂  ⟹  T₂ = (M₁ × T₁) ÷ M₂',
-        formulaExplain: 'কাজের পরিমাণ স্থির থাকলে লোক/নল সংখ্যা ও সময় ব্যস্তানুপাতিক। অর্থাৎ লোক বাড়লে সময় কম লাগে, কমলে বেশি লাগে।',
+        formulaExplain: 'কাজের পরিমাণ স্থির থাকলে লোক/নল সংখ্যা ও সময় ব্যস্তানুপাতিক।',
         substitute: 'T₂ = (' + fmtNum(M1) + ' × ' + fmtNum(T1) + ') ÷ ' + fmtNum(M2),
-        s1: '১ ' + wUnit + '-এর কাজটি করতে সময় লাগবে = ' + fmtNum(M1) + ' × ' + fmtNum(T1) + ' = ' + fmtNum(M1 * T1) + ' ' + tUnit,
-        s2: fmtNum(M2) + ' ' + wUnit + '-এর সময় লাগবে = ' + fmtNum(M1 * T1) + ' ÷ ' + fmtNum(M2) + ' = ' + fmtNum(T2) + ' ' + tUnit,
+        s1: '১ ' + wUnit + '-এর সময় = ' + fmtNum(M1) + ' × ' + fmtNum(T1) + ' = ' + fmtNum(M1 * T1) + ' ' + tUnit,
+        s2: fmtNum(M2) + ' ' + wUnit + '-এর সময় = ' + fmtNum(M1 * T1) + ' ÷ ' + fmtNum(M2) + ' = ' + fmtNum(T2) + ' ' + tUnit,
         s3: 'নির্ণেয় সময় = ' + fmtNum(T2) + ' ' + tUnit + extraHm,
         final: fmtNum(T2) + ' ' + tUnit + extraHm + ' (Exact)',
-        verify: fmtNum(M2) + ' × ' + fmtNum(T2) + ' = ' + fmtNum(M2*T2) + ' = ' + fmtNum(M1) + ' × ' + fmtNum(T1) + ' ✔',
-        alt: 'ঐকিক নিয়মে: ' + fmtNum(M1) + ' জনে লাগে ' + fmtNum(T1) + ' ' + tUnit + ' ⟹ ১ জনে লাগে (' + fmtNum(M1) + '×' + fmtNum(T1) + ') ⟹ ' + fmtNum(M2) + ' জনে লাগে ' + fmtNum(T2) + ' ' + tUnit + '।'
+        verify: fmtNum(M2) + ' × ' + fmtNum(T2) + ' = ' + fmtNum(M2*T2) + ' = ' + fmtNum(M1) + ' × ' + fmtNum(T1) + ' ✔', alt: '-'
       });
     }
     if (wMatches.length === 1 && tMatches.length === 2) {
-      var M1b = wMatches[0].val, T1b = tMatches[0].val, T2b = tMatches[1].val, wUnitb = wMatches[0].unit, tUnitb = tMatches[0].unit;
-      var M2b = (M1b * T1b) / T2b;
-      return buildSolution(raw, level, {
-        verified: Math.abs(M1b*T1b - M2b*T2b) < 1e-7,
-        given: fmtNum(M1b)+' '+wUnitb+' লাগে '+fmtNum(T1b)+' '+tUnitb+'; নতুন সময় = '+fmtNum(T2b)+' '+tUnitb,
-        goal: 'প্রয়োজনীয় '+wUnitb+' সংখ্যা (M₂)',
-        formula: 'M₂ = (M₁ × T₁) ÷ T₂',
-        formulaExplain: 'ব্যস্তানুপাতের নিয়মে সময় ও লোকসংখ্যা গুণফল সমান থাকে।',
-        substitute: '('+fmtNum(M1b)+' × '+fmtNum(T1b)+') ÷ '+fmtNum(T2b),
-        s1: '১ '+tUnitb+'-এ শেষ করতে লাগবে = '+fmtNum(M1b*T1b)+' '+wUnitb,
-        s2: fmtNum(T2b)+' '+tUnitb+'-এ লাগবে = '+fmtNum(M1b*T1b)+' ÷ '+fmtNum(T2b)+' = '+fmtNum(M2b)+' '+wUnitb,
-        s3: 'নির্ণেয় সংখ্যা = '+fmtNum(M2b)+' '+wUnitb,
-        final: fmtNum(M2b)+' '+wUnitb, verify: '✔', alt: '-'
-      });
+      var M1b = wMatches[0].val, T1b = tMatches[0].val, T2b = tMatches[1].val, wUnitb = wMatches[0].unit, tUnitb = tMatches[0].unit, M2b = (M1b * T1b) / T2b;
+      return buildSolution(raw, level, { verified: Math.abs(M1b*T1b - M2b*T2b) < 1e-7, given: fmtNum(M1b)+' '+wUnitb+' লাগে '+fmtNum(T1b)+' '+tUnitb+'; নতুন সময় = '+fmtNum(T2b)+' '+tUnitb, goal: 'প্রয়োজনীয় '+wUnitb+' সংখ্যা (M₂)', formula: 'M₂ = (M₁ × T₁) ÷ T₂', formulaExplain: 'ব্যস্তানুপাতের নিয়ম।', substitute: '('+fmtNum(M1b)+' × '+fmtNum(T1b)+') ÷ '+fmtNum(T2b), s1: '১ '+tUnitb+'-এ = '+fmtNum(M1b*T1b)+' '+wUnitb, s2: fmtNum(T2b)+' '+tUnitb+'-এ = '+fmtNum(M2b)+' '+wUnitb, s3: 'নির্ণেয় সংখ্যা = '+fmtNum(M2b)+' '+wUnitb, final: fmtNum(M2b)+' '+wUnitb, verify: '✔', alt: '-' });
     }
     if (tMatches.length >= 2 && wMatches.length === 0 && /(?:একত্রে|দুজনে|উভয়ে|সবাই|মিলিত|কাজ|নল|চৌবাচ্চা)/.test(cleanText)) {
       var rs = tMatches.reduce(function(s,t){return s + 1/t.val;}, 0), totC = 1/rs, cu = tMatches[0].unit;
-      return buildSolution(raw, level, {
-        verified:true, given:'আলাদা সময়: '+tMatches.map(function(t){return fmtNum(t.val)+' '+t.unit;}).join(', '),
-        goal:'একত্রে মোট সময়', formula:'১/T = ১/t₁ + ১/t₂ + ...',
-        formulaExplain:'প্রত্যেকের একক সময়ের কাজের অংশ যোগ করে মোট সময় বের করা হয়।',
-        substitute:tMatches.map(function(t){return '১/'+fmtNum(t.val);}).join(' + '),
-        s1:'একত্রে ১ '+cu+'-এ হয় = '+fmtNum(rs,4)+' অংশ', s2:'সম্পূর্ণ কাজ = ১ ÷ '+fmtNum(rs,4), s3:'= '+fmtNum(totC,4)+' '+cu,
-        final:fmtNum(totC,4)+' '+cu, verify:'✔', alt:'২ জনের জন্য শর্টকাট: (A×B) ÷ (A+B)'
-      });
+      return buildSolution(raw, level, { verified:true, given:'আলাদা সময়: '+tMatches.map(function(t){return fmtNum(t.val)+' '+t.unit;}).join(', '), goal:'একত্রে মোট সময়', formula:'১/T = ১/t₁ + ১/t₂ + ...', formulaExplain:'প্রত্যেকের একক সময়ের কাজের অংশ যোগ।', substitute:tMatches.map(function(t){return '১/'+fmtNum(t.val);}).join(' + '), s1:'একত্রে ১ '+cu+'-এ হয় = '+fmtNum(rs,4)+' অংশ', s2:'সম্পূর্ণ কাজ = ১ ÷ '+fmtNum(rs,4), s3:'= '+fmtNum(totC,4)+' '+cu, final:fmtNum(totC,4)+' '+cu, verify:'✔', alt:'২ জনের জন্য: (A×B) ÷ (A+B)' });
     }
   }
 
-  // Direct Unitary Method (Items/Weight <-> Price)
+  // Direct Unitary Method
   if (/(?:দাম|মূল্য|টাকা)/.test(cleanText) && !/(?:লাভ|ক্ষতি|মুনাফা|সুদ|%|অনুপাত|:|গড়)/.test(cleanText)) {
     var uItems=[], uRe=/(\d+(?:\.\d+)?)\s*(টি|কেজি|লিটার|মিটার|হালি|ডজন|টা(?!কা))/g, uim;
     while((uim=uRe.exec(cleanText))!==null) uItems.push({val:parseFloat(uim[1]), unit:uim[2]});
@@ -854,28 +829,11 @@ function solveProblem(raw, level) {
     while((upm=pRe.exec(cleanText))!==null) uPrices.push(parseFloat(upm[1]));
     if (uItems.length===2 && uPrices.length===1) {
       var q1=uItems[0].val, q2=uItems[1].val, pr1=uPrices[0], oneP=pr1/q1, pr2=oneP*q2, uu=uItems[0].unit;
-      return buildSolution(raw, level, {
-        verified:true, given:fmtNum(q1)+' '+uu+'-এর দাম = '+fmtNum(pr1)+' টাকা',
-        goal:fmtNum(q2)+' '+uu+'-এর দাম নির্ণয়', formula:'ঐকিক নিয়ম: মোট দাম = (প্রদত্ত দাম ÷ প্রদত্ত সংখ্যা) × নতুন সংখ্যা',
-        formulaExplain:'প্রথমে ১টির দাম বের করে তারপর চাহিদাকৃত সংখ্যা দিয়ে গুণ করতে হয়।',
-        substitute:'('+fmtNum(pr1)+' ÷ '+fmtNum(q1)+') × '+fmtNum(q2),
-        s1:'১ '+uu+'-এর দাম = '+fmtNum(pr1)+' ÷ '+fmtNum(q1)+' = '+fmtNum(oneP)+' টাকা',
-        s2:fmtNum(q2)+' '+uu+'-এর দাম = '+fmtNum(oneP)+' × '+fmtNum(q2)+' = '+fmtNum(pr2)+' টাকা',
-        s3:'মোট দাম = '+fmtNum(pr2)+' টাকা', final:fmtNum(pr2)+' টাকা (Exact)',
-        verify:fmtNum(pr2)+' ÷ '+fmtNum(q2)+' = '+fmtNum(oneP)+' = '+fmtNum(pr1)+' ÷ '+fmtNum(q1)+' ✔', alt:'-'
-      });
+      return buildSolution(raw, level, { verified:true, given:fmtNum(q1)+' '+uu+'-এর দাম = '+fmtNum(pr1)+' টাকা', goal:fmtNum(q2)+' '+uu+'-এর দাম নির্ণয়', formula:'ঐকিক নিয়ম: (প্রদত্ত দাম ÷ প্রদত্ত সংখ্যা) × নতুন সংখ্যা', formulaExplain:'প্রথমে ১টির দাম বের করে নতুন সংখ্যা দিয়ে গুণ।', substitute:'('+fmtNum(pr1)+' ÷ '+fmtNum(q1)+') × '+fmtNum(q2), s1:'১ '+uu+'-এর দাম = '+fmtNum(oneP)+' টাকা', s2:fmtNum(q2)+' '+uu+'-এর দাম = '+fmtNum(pr2)+' টাকা', s3:'মোট দাম = '+fmtNum(pr2)+' টাকা', final:fmtNum(pr2)+' টাকা (Exact)', verify:'✔', alt:'-' });
     }
     if (uItems.length===1 && uPrices.length===2) {
       var q1b=uItems[0].val, pr1b=uPrices[0], pr2b=uPrices[1], q2b=(q1b/pr1b)*pr2b, uub=uItems[0].unit;
-      return buildSolution(raw, level, {
-        verified:true, given:fmtNum(pr1b)+' টাকায় পাওয়া যায় '+fmtNum(q1b)+' '+uub,
-        goal:fmtNum(pr2b)+' টাকায় কত '+uub+' পাওয়া যাবে?', formula:'ঐকিক নিয়ম: (সংখ্যা ÷ দাম) × নতুন টাকা',
-        formulaExplain:'১ টাকায় কতটুকু পাওয়া যায় তা বের করে নতুন টাকা দিয়ে গুণ।',
-        substitute:'('+fmtNum(q1b)+' ÷ '+fmtNum(pr1b)+') × '+fmtNum(pr2b),
-        s1:'১ টাকায় পাওয়া যায় = '+fmtNum(q1b/pr1b,4)+' '+uub,
-        s2:fmtNum(pr2b)+' টাকায় পাওয়া যায় = '+fmtNum(q2b)+' '+uub,
-        s3:'পরিমাণ = '+fmtNum(q2b)+' '+uub, final:fmtNum(q2b)+' '+uub, verify:'✔', alt:'-'
-      });
+      return buildSolution(raw, level, { verified:true, given:fmtNum(pr1b)+' টাকায় পাওয়া যায় '+fmtNum(q1b)+' '+uub, goal:fmtNum(pr2b)+' টাকায় কত '+uub+'?', formula:'ঐকিক নিয়ম: (সংখ্যা ÷ দাম) × নতুন টাকা', formulaExplain:'১ টাকায় পরিমাণ বের করে গুণ।', substitute:'('+fmtNum(q1b)+' ÷ '+fmtNum(pr1b)+') × '+fmtNum(pr2b), s1:'১ টাকায় = '+fmtNum(q1b/pr1b,4)+' '+uub, s2:fmtNum(pr2b)+' টাকায় = '+fmtNum(q2b)+' '+uub, s3:'পরিমাণ = '+fmtNum(q2b)+' '+uub, final:fmtNum(q2b)+' '+uub, verify:'✔', alt:'-' });
     }
   }
 
@@ -887,7 +845,7 @@ function solveProblem(raw, level) {
     if(sM&&vM&&!tM){var ss2=parseFloat(sM[1]),vv2=parseFloat(vM[1]);return buildSolution(raw,level,{verified:true,given:'দূরত্ব='+fmtNum(ss2)+', বেগ='+fmtNum(vv2),goal:'সময়',formula:'t=s÷v',formulaExplain:'দূরত্ব÷বেগ',substitute:fmtNum(ss2)+'÷'+fmtNum(vv2),s1:'='+fmtNum(ss2/vv2),s2:'-',s3:fmtNum(ss2/vv2),final:fmtNum(ss2/vv2)+' ঘণ্টা',verify:'✔',alt:'-'});}
   }
 
-  // Ratio (Total OR Difference) & LCM/GCD
+  // Ratio & LCM/GCD
   if (/অনুপাত|:/.test(cleanText) && /\d+\s*:\s*\d+/.test(cleanText)) {
     var rm=cleanText.match(/(\d+(?:\.\d+)?(?:\s*:\s*\d+(?:\.\d+)?)+)/);
     if (rm) {
@@ -909,7 +867,7 @@ function solveProblem(raw, level) {
     if(lnums.length>=2){var lg=lnums.reduce(function(a,b){return gcd(a,b);}),ll=lnums.reduce(function(a,b){return lcm(a,b);});return buildSolution(raw,level,{verified:true,given:lnums.map(function(x){return fmtNum(x);}).join(', '),goal:'ল.সা.গু ও গ.সা.গু',formula:'ইউক্লিডীয় নিয়ম',formulaExplain:'সাধারণ ভাজক ও গুণিতক।',substitute:lnums.map(function(x){return fmtNum(x);}).join(', '),s1:'গ.সা.গু='+fmtNum(lg),s2:'ল.সা.গু='+fmtNum(ll),s3:'নির্ণীত',final:'ল.সা.গু = '+fmtNum(ll)+', গ.সা.গু = '+fmtNum(lg),verify:'✔',alt:'-'});}
   }
 
-  // Simple & Compound Interest (including Doubling/Tripling!)
+  // Interest
   if (/(?:মুনাফা|সুদ)/.test(cleanText)) {
     var rM=cleanText.match(/(\d+(?:\.\d+)?)\s*%/), dblM=cleanText.match(/(দ্বিগুণ|তিনগুণ|চারগুণ)/);
     if (rM && dblM && /(?:কত\s*বছরে|কত\s*সময়ে)/.test(cleanText)) {
@@ -917,18 +875,9 @@ function solveProblem(raw, level) {
       return buildSolution(raw,level,{verified:true,given:'বার্ষিক হার (r)='+fmtNum(dr)+'%, মুনাফা-আসল = আসলের '+dblM[1],goal:'সময় (n বছর)',formula:'n = [১০০ × (গুণ - ১)] ÷ r',formulaExplain:'আসল ১০০ টাকা ধরলে '+dblM[1]+' হতে মুনাফা হতে হবে '+fmtNum(100*(mult-1))+' টাকা।',substitute:'[১০০ × ('+fmtNum(mult)+' - ১)] ÷ '+fmtNum(dr),s1:'মোট মুনাফা = '+fmtNum(100*(mult-1))+'%',s2:'সময় = '+fmtNum(100*(mult-1))+' ÷ '+fmtNum(dr),s3:'= '+fmtNum(yr)+' বছর',final:fmtNum(yr)+' বছর (Exact)',verify:'✔',alt:'-'});
     }
     var pM=cleanText.match(/(\d+(?:\.\d+)?)\s*টাকা(?:র|য়)?/), nM=cleanText.match(/(\d+(?:\.\d+)?)\s*বছর/), iM=cleanText.match(/(?:মুনাফা|সুদ)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*টাকা/);
-    if (iM && rM && nM && /আসল\s*কত/.test(cleanText)) {
-      var siI=parseFloat(iM[1]), sir=parseFloat(rM[1]), sin=parseFloat(nM[1]), siP=(siI*100)/(sir*sin);
-      return buildSolution(raw,level,{verified:true,given:'I='+fmtNum(siI)+' টাকা, r='+fmtNum(sir)+'%, n='+fmtNum(sin)+' বছর',goal:'আসল (P) নির্ণয়',formula:'P = (I × 100) ÷ (r × n)',formulaExplain:'সরল মুনাফার সূত্র থেকে আসল নির্ণয়।',substitute:'('+fmtNum(siI)+'×১০০)÷('+fmtNum(sir)+'×'+fmtNum(sin)+')',s1:'লব = '+fmtNum(siI*100),s2:'হর = '+fmtNum(sir*sin),s3:'আসল = '+fmtNum(siP)+' টাকা',final:'আসল = '+fmtNum(siP)+' টাকা (Exact)',verify:'✔',alt:'-'});
-    }
-    if (iM && pM && nM && !rM && /হার\s*কত/.test(cleanText)) {
-      var riI=parseFloat(iM[1]), riP=parseFloat(pM[1]), rin=parseFloat(nM[1]), rRate=(riI*100)/(riP*rin);
-      return buildSolution(raw,level,{verified:true,given:'P='+fmtNum(riP)+', I='+fmtNum(riI)+', n='+fmtNum(rin)+' বছর',goal:'মুনাফার হার (r%)',formula:'r = (I × 100) ÷ (P × n)',formulaExplain:'১০০ টাকায় ১ বছরের মুনাফা।',substitute:'('+fmtNum(riI)+'×১০০)÷('+fmtNum(riP)+'×'+fmtNum(rin)+')',s1:'লব = '+fmtNum(riI*100),s2:'হর = '+fmtNum(riP*rin),s3:'হার = '+fmtNum(rRate)+'%',final:fmtNum(rRate)+'%',verify:'✔',alt:'-'});
-    }
-    if (iM && pM && rM && !nM && /(?:সময়|কত\s*বছর)/.test(cleanText)) {
-      var niI=parseFloat(iM[1]), niP=parseFloat(pM[1]), nir=parseFloat(rM[1]), nYr=(niI*100)/(niP*nir);
-      return buildSolution(raw,level,{verified:true,given:'P='+fmtNum(niP)+', r='+fmtNum(nir)+'%, I='+fmtNum(niI),goal:'সময় (n বছর)',formula:'n = (I × 100) ÷ (P × r)',formulaExplain:'মোট মুনাফাকে ১ বছরের মুনাফা দিয়ে ভাগ।',substitute:'('+fmtNum(niI)+'×১০০)÷('+fmtNum(niP)+'×'+fmtNum(nir)+')',s1:'১ বছরের মুনাফা='+fmtNum(niP*nir/100),s2:'সময় = '+fmtNum(nYr)+' বছর',s3:'-',final:fmtNum(nYr)+' বছর',verify:'✔',alt:'-'});
-    }
+    if (iM && rM && nM && /আসল\s*কত/.test(cleanText)) { var siI=parseFloat(iM[1]),sir=parseFloat(rM[1]),sin=parseFloat(nM[1]),siP=(siI*100)/(sir*sin); return buildSolution(raw,level,{verified:true,given:'I='+fmtNum(siI)+' টাকা, r='+fmtNum(sir)+'%, n='+fmtNum(sin)+' বছর',goal:'আসল (P) নির্ণয়',formula:'P = (I × 100) ÷ (r × n)',formulaExplain:'সরল মুনাফার সূত্র থেকে আসল নির্ণয়।',substitute:'('+fmtNum(siI)+'×১০০)÷('+fmtNum(sir)+'×'+fmtNum(sin)+')',s1:'লব = '+fmtNum(siI*100),s2:'হর = '+fmtNum(sir*sin),s3:'আসল = '+fmtNum(siP)+' টাকা',final:'আসল = '+fmtNum(siP)+' টাকা (Exact)',verify:'✔',alt:'-'}); }
+    if (iM && pM && nM && !rM && /হার\s*কত/.test(cleanText)) { var riI=parseFloat(iM[1]),riP=parseFloat(pM[1]),rin=parseFloat(nM[1]),rRate=(riI*100)/(riP*rin); return buildSolution(raw,level,{verified:true,given:'P='+fmtNum(riP)+', I='+fmtNum(riI)+', n='+fmtNum(rin)+' বছর',goal:'মুনাফার হার (r%)',formula:'r = (I × 100) ÷ (P × n)',formulaExplain:'১০০ টাকায় ১ বছরের মুনাফা।',substitute:'('+fmtNum(riI)+'×১০০)÷('+fmtNum(riP)+'×'+fmtNum(rin)+')',s1:'লব = '+fmtNum(riI*100),s2:'হর = '+fmtNum(riP*rin),s3:'হার = '+fmtNum(rRate)+'%',final:fmtNum(rRate)+'%',verify:'✔',alt:'-'}); }
+    if (iM && pM && rM && !nM && /(?:সময়|কত\s*বছর)/.test(cleanText)) { var niI=parseFloat(iM[1]),niP=parseFloat(pM[1]),nir=parseFloat(rM[1]),nYr=(niI*100)/(niP*nir); return buildSolution(raw,level,{verified:true,given:'P='+fmtNum(niP)+', r='+fmtNum(nir)+'%, I='+fmtNum(niI),goal:'সময় (n বছর)',formula:'n = (I × 100) ÷ (P × r)',formulaExplain:'মোট মুনাফাকে ১ বছরের মুনাফা দিয়ে ভাগ।',substitute:'('+fmtNum(niI)+'×১০০)÷('+fmtNum(niP)+'×'+fmtNum(nir)+')',s1:'১ বছরের মুনাফা='+fmtNum(niP*nir/100),s2:'সময় = '+fmtNum(nYr)+' বছর',s3:'-',final:fmtNum(nYr)+' বছর',verify:'✔',alt:'-'}); }
     if (pM && rM) {
       var P=parseFloat(pM[1]),r=parseFloat(rM[1]),n=nM?parseFloat(nM[1]):1;
       if(/চক্রবৃদ্ধি/.test(cleanText)){var C=P*Math.pow(1+r/100,n),CI=C-P;return buildSolution(raw,level,{verified:true,given:'P='+fmtNum(P)+', r='+fmtNum(r)+'%, n='+fmtNum(n),goal:'চক্রবৃদ্ধি মুনাফা',formula:'C=P(1+r/100)ⁿ',formulaExplain:'প্রতি বছর আসল বাড়ে।',substitute:fmtNum(P)+'(1+'+fmtNum(r)+'/100)^'+fmtNum(n),s1:'C='+fmtNum(C,2),s2:'মুনাফা='+fmtNum(CI,2),s3:'সম্পন্ন',final:'সবৃদ্ধিমূল = '+fmtNum(C,2)+' টাকা, মুনাফা = '+fmtNum(CI,2)+' টাকা',verify:'✔',alt:'-'});}
@@ -937,14 +886,80 @@ function solveProblem(raw, level) {
     }
   }
 
-  // Geometry
+  // Geometry: Rectangle (including Difference & Multiple variations BEFORE Square!)
   if (/আয়ত(?:ক্ষেত্র)?/.test(cleanText)) {
     var lM=cleanText.match(/দৈর্ঘ্য\s*[:=]?\s*(\d+(?:\.\d+)?)/), wM=cleanText.match(/প্রস্থ\s*[:=]?\s*(\d+(?:\.\d+)?)/), aMr=cleanText.match(/ক্ষেত্রফল\s*[:=]?\s*(\d+(?:\.\d+)?)/), pMr=cleanText.match(/পরিসীমা\s*[:=]?\s*(\d+(?:\.\d+)?)/);
+    // Variation 1: Length is D more/less than width
+    var relDiffM = cleanText.match(/দৈর্ঘ্য\s*প্রস্থের\s*চেয়ে\s*(\d+(?:\.\d+)?)\s*(?:মিটার|সেমি|ফুট|একক)?\s*(বেশি|কম)/);
+    if (relDiffM && (aMr || pMr)) {
+      var dDiff = (relDiffM[2]==='কম' ? -1 : 1) * parseFloat(relDiffM[1]);
+      if (aMr) {
+        var rArea = parseFloat(aMr[1]), discR = dDiff*dDiff + 4*rArea;
+        if (discR >= 0) {
+          var wAns = (-dDiff + Math.sqrt(discR)) / 2, lAns = wAns + dDiff, pAns = 2*(lAns + wAns);
+          return buildSolution(raw, level, {
+            verified: Math.abs(lAns*wAns - rArea) < 1e-6,
+            given: 'দৈর্ঘ্য, প্রস্থের চেয়ে '+fmtNum(Math.abs(dDiff))+' '+relDiffM[2]+'; ক্ষেত্রফল = '+fmtNum(rArea),
+            goal: 'দৈর্ঘ্য, প্রস্থ ও পরিসীমা নির্ণয়',
+            formula: 'ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ এবং পরিসীমা = ২ × (দৈর্ঘ্য + প্রস্থ)',
+            formulaExplain: 'প্রস্থ = x ধরলে দৈর্ঘ্য = x '+(dDiff>=0?'+':'-')+' '+fmtNum(Math.abs(dDiff))+'। ক্ষেত্রফলের দ্বিঘাত সমীকরণ সমাধান করে মান বের করা হয়।',
+            substitute: 'x(x '+(dDiff>=0?'+':'-')+' '+fmtNum(Math.abs(dDiff))+') = '+fmtNum(rArea),
+            s1: 'x² '+(dDiff>=0?'+':'-')+' '+fmtNum(Math.abs(dDiff))+'x - '+fmtNum(rArea)+' = ০ ⟹ প্রস্থ x = '+fmtNum(wAns),
+            s2: 'দৈর্ঘ্য = '+fmtNum(wAns)+' '+(dDiff>=0?'+':'-')+' '+fmtNum(Math.abs(dDiff))+' = '+fmtNum(lAns),
+            s3: 'পরিসীমা = ২ × ('+fmtNum(lAns)+' + '+fmtNum(wAns)+') = '+fmtNum(pAns),
+            final: 'পরিসীমা = '+fmtNum(pAns)+' (দৈর্ঘ্য = '+fmtNum(lAns)+', প্রস্থ = '+fmtNum(wAns)+')',
+            verify: fmtNum(lAns)+' × '+fmtNum(wAns)+' = '+fmtNum(lAns*wAns)+' (ক্ষেত্রফলের সমান) ✔',
+            alt: 'ক্ষেত্রফল '+fmtNum(rArea)+'-কে দুটি উৎপাদকে ভাঙুন যাদের পার্থক্য '+fmtNum(Math.abs(dDiff))+' ('+fmtNum(lAns)+' × '+fmtNum(wAns)+')।',
+            geomData: { type:'rect', L:lAns, W:wAns, area:rArea }
+          });
+        }
+      } else if (pMr) {
+        var rPer = parseFloat(pMr[1]), wAnsP = (rPer/2 - dDiff)/2, lAnsP = wAnsP + dDiff, aAnsP = lAnsP * wAnsP;
+        if (wAnsP > 0 && lAnsP > 0) {
+          return buildSolution(raw, level, {
+            verified:true, given:'পার্থক্য='+fmtNum(Math.abs(dDiff))+', পরিসীমা='+fmtNum(rPer), goal:'দৈর্ঘ্য, প্রস্থ ও ক্ষেত্রফল',
+            formula:'২(x + x + d) = পরিসীমা', formulaExplain:'অর্ধ-পরিসীমা থেকে প্রস্থ বের করা হয়।',
+            substitute:'২(২x + '+fmtNum(dDiff)+') = '+fmtNum(rPer), s1:'প্রস্থ = '+fmtNum(wAnsP), s2:'দৈর্ঘ্য = '+fmtNum(lAnsP), s3:'ক্ষেত্রফল = '+fmtNum(aAnsP),
+            final:'ক্ষেত্রফল = '+fmtNum(aAnsP)+' (দৈর্ঘ্য = '+fmtNum(lAnsP)+', প্রস্থ = '+fmtNum(wAnsP)+')', verify:'✔', alt:'-',
+            geomData: { type:'rect', L:lAnsP, W:wAnsP, area:aAnsP }
+          });
+        }
+      }
+    }
+    // Variation 2: Length is K times width
+    var relMulM = cleanText.match(/দৈর্ঘ্য\s*প্রস্থের\s*(?:(দ্বিগুণ)|(\d+(?:\.\d+)?)\s*গুণ)/);
+    if (relMulM && (aMr || pMr)) {
+      var kMul = relMulM[1] ? 2 : parseFloat(relMulM[2]);
+      if (aMr && kMul > 0) {
+        var mArea = parseFloat(aMr[1]), wM2 = Math.sqrt(mArea / kMul), lM2 = kMul * wM2, pM2 = 2*(lM2 + wM2);
+        return buildSolution(raw, level, {
+          verified: Math.abs(lM2*wM2 - mArea) < 1e-6,
+          given: 'দৈর্ঘ্য = প্রস্থের '+fmtNum(kMul)+' গুণ, ক্ষেত্রফল = '+fmtNum(mArea), goal: 'দৈর্ঘ্য, প্রস্থ ও পরিসীমা',
+          formula: 'k·x² = ক্ষেত্রফল ⟹ প্রস্থ x = √(ক্ষেত্রফল ÷ k)', formulaExplain: 'প্রস্থ x ধরলে দৈর্ঘ্য '+fmtNum(kMul)+'x।',
+          substitute: fmtNum(kMul)+'x² = '+fmtNum(mArea), s1: 'x² = '+fmtNum(mArea/kMul)+' ⟹ প্রস্থ = '+fmtNum(wM2),
+          s2: 'দৈর্ঘ্য = '+fmtNum(kMul)+' × '+fmtNum(wM2)+' = '+fmtNum(lM2), s3: 'পরিসীমা = ২('+fmtNum(lM2)+'+'+fmtNum(wM2)+') = '+fmtNum(pM2),
+          final: 'পরিসীমা = '+fmtNum(pM2)+' (দৈর্ঘ্য = '+fmtNum(lM2)+', প্রস্থ = '+fmtNum(wM2)+')', verify: '✔', alt: '-',
+          geomData: { type:'rect', L:lM2, W:wM2, area:mArea }
+        });
+      } else if (pMr && kMul > 0) {
+        var mPer = parseFloat(pMr[1]), wM3 = (mPer/2)/(kMul + 1), lM3 = kMul * wM3, aM3 = lM3 * wM3;
+        return buildSolution(raw, level, {
+          verified:true, given:'দৈর্ঘ্য = প্রস্থের '+fmtNum(kMul)+' গুণ, পরিসীমা = '+fmtNum(mPer), goal:'দৈর্ঘ্য, প্রস্থ ও ক্ষেত্রফল',
+          formula:'২(kx + x) = পরিসীমা', formulaExplain:'অর্ধ-পরিসীমাকে (k+1) দিয়ে ভাগ করলে প্রস্থ পাওয়া যায়।',
+          substitute:'('+fmtNum(mPer/2)+') ÷ '+fmtNum(kMul+1), s1:'প্রস্থ = '+fmtNum(wM3), s2:'দৈর্ঘ্য = '+fmtNum(lM3), s3:'ক্ষেত্রফল = '+fmtNum(aM3),
+          final:'ক্ষেত্রফল = '+fmtNum(aM3)+' (দৈর্ঘ্য = '+fmtNum(lM3)+', প্রস্থ = '+fmtNum(wM3)+')', verify:'✔', alt:'-',
+          geomData: { type:'rect', L:lM3, W:wM3, area:aM3 }
+        });
+      }
+    }
     if(lM&&wM){var L=parseFloat(lM[1]),W=parseFloat(wM[1]);if(L>0&&W>0)return buildSolution(raw,level,{verified:true,given:'দৈর্ঘ্য='+fmtNum(L)+', প্রস্থ='+fmtNum(W),goal:'ক্ষেত্রফল ও পরিসীমা',formula:'দৈর্ঘ্য×প্রস্থ; ২(দৈর্ঘ্য+প্রস্থ)',formulaExplain:'আয়তের পরিমাপ।',substitute:fmtNum(L)+', '+fmtNum(W),s1:'ক. ক্ষেত্রফল='+fmtNum(L*W)+' বর্গ একক',s2:'দৈর্ঘ্য+প্রস্থ='+fmtNum(L+W),s3:'খ. পরিসীমা='+fmtNum(2*(L+W))+' একক',final:'ক্ষেত্রফল = '+fmtNum(L*W)+' বর্গ একক\nপরিসীমা = '+fmtNum(2*(L+W))+' একক',verify:'✔',alt:'-',geomData:{type:'rect',L:L,W:W,area:L*W}});}
     if(aMr&&(wM||lM)){var rA=parseFloat(aMr[1]),known=parseFloat((wM||lM)[1]),other=rA/known,rL=wM?other:known,rW=wM?known:other;if(other>0)return buildSolution(raw,level,{verified:true,given:'ক্ষেত্রফল='+fmtNum(rA)+', '+(wM?'প্রস্থ':'দৈর্ঘ্য')+'='+fmtNum(known),goal:(wM?'দৈর্ঘ্য':'প্রস্থ')+' ও পরিসীমা',formula:'অজানা বাহু = ক্ষেত্রফল ÷ প্রদত্ত বাহু',formulaExplain:'ক্ষেত্রফল সূত্রের বিপরীত প্রয়োগ।',substitute:fmtNum(rA)+' ÷ '+fmtNum(known),s1:(wM?'দৈর্ঘ্য':'প্রস্থ')+' = '+fmtNum(other),s2:'পরিসীমা = ২ × ('+fmtNum(rL)+' + '+fmtNum(rW)+')',s3:'= '+fmtNum(2*(rL+rW)),final:(wM?'দৈর্ঘ্য':'প্রস্থ')+' = '+fmtNum(other)+' একক (পরিসীমা = '+fmtNum(2*(rL+rW))+' একক)',verify:fmtNum(rL)+'×'+fmtNum(rW)+' = '+fmtNum(rA)+' ✔',alt:'-',geomData:{type:'rect',L:rL,W:rW,area:rA}});}
     if(pMr&&(wM||lM)){var rP=parseFloat(pMr[1]),k2=parseFloat((wM||lM)[1]),o2=(rP/2)-k2,rL2=wM?o2:k2,rW2=wM?k2:o2;if(o2>0)return buildSolution(raw,level,{verified:true,given:'পরিসীমা='+fmtNum(rP)+', '+(wM?'প্রস্থ':'দৈর্ঘ্য')+'='+fmtNum(k2),goal:(wM?'দৈর্ঘ্য':'প্রস্থ')+' ও ক্ষেত্রফল',formula:'অর্ধ-পরিসীমা = দৈর্ঘ্য + প্রস্থ',formulaExplain:'পরিসীমার অর্ধেক থেকে জানা বাহু বিয়োগ।',substitute:fmtNum(rP/2)+' - '+fmtNum(k2),s1:(wM?'দৈর্ঘ্য':'প্রস্থ')+' = '+fmtNum(o2),s2:'ক্ষেত্রফল = '+fmtNum(rL2*rW2),s3:'-',final:(wM?'দৈর্ঘ্য':'প্রস্থ')+' = '+fmtNum(o2)+' একক (ক্ষেত্রফল = '+fmtNum(rL2*rW2)+' বর্গ একক)',verify:'✔',alt:'-',geomData:{type:'rect',L:rL2,W:rW2,area:rL2*rW2}});}
   }
-  if (/বর্গ(?:ক্ষেত্র)?/.test(cleanText)) {
+
+  // Square (IGNORE unit words like বর্গমিটার / বর্গসেমি / বর্গফুট / বর্গএকক!)
+  var squareSafeText = cleanText.replace(/বর্গ\s*(?:মিটার|সেমি|ফুট|কিমি|গজ|ইঞ্চি|একক)/g, ' ');
+  if (/বর্গ(?:ক্ষেত্র)?/.test(squareSafeText)) {
     var aM=cleanText.match(/বাহুর?\s*(?:দৈর্ঘ্য)?\s*[:=]?\s*(\d+(?:\.\d+)?)/), pMs=cleanText.match(/পরিসীমা\s*[:=]?\s*(\d+(?:\.\d+)?)/), arMs=cleanText.match(/ক্ষেত্রফল\s*[:=]?\s*(\d+(?:\.\d+)?)/);
     if(aM&&parseFloat(aM[1])>0){var sa=parseFloat(aM[1]);return buildSolution(raw,level,{verified:true,given:'বাহু='+fmtNum(sa),goal:'পরিসীমা ও ক্ষেত্রফল',formula:'৪×বাহু; বাহু²',formulaExplain:'বর্গের চার বাহু সমান।',substitute:'৪×'+fmtNum(sa),s1:'পরিসীমা='+fmtNum(4*sa),s2:'ক্ষেত্রফল='+fmtNum(sa*sa),s3:'সম্পন্ন',final:'পরিসীমা = '+fmtNum(4*sa)+' একক (ক্ষেত্রফল = '+fmtNum(sa*sa)+' বর্গ একক)',verify:'✔',alt:'-',geomData:{type:'square',a:sa,area:sa*sa}});}
     if(pMs&&parseFloat(pMs[1])>0){var spv=parseFloat(pMs[1]),sa2=spv/4;return buildSolution(raw,level,{verified:true,given:'বর্গের পরিসীমা='+fmtNum(spv),goal:'এক বাহু ও ক্ষেত্রফল',formula:'বাহু = পরিসীমা ÷ ৪; ক্ষেত্রফল = বাহু²',formulaExplain:'চারটি সমান বাহু থাকায় ৪ দিয়ে ভাগ।',substitute:fmtNum(spv)+' ÷ ৪',s1:'এক বাহু = '+fmtNum(sa2),s2:'ক্ষেত্রফল = ('+fmtNum(sa2)+')² = '+fmtNum(sa2*sa2),s3:'-',final:'এক বাহু = '+fmtNum(sa2)+' একক, ক্ষেত্রফল = '+fmtNum(sa2*sa2)+' বর্গ একক',verify:'✔',alt:'-',geomData:{type:'square',a:sa2,area:sa2*sa2}});}
