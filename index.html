@@ -128,7 +128,7 @@
         <h2 id="heroTitle">যেকোনো অঙ্ক লিখুন — সাথে সাথে অটো সমাধান পান</h2>
         <p class="hero-desc">আলাদা সূত্র খুঁজতে হবে না। অঙ্ক লিখলেই অ্যাপ নিজেই সূত্র খুঁজে ১২ ধাপে সমাধান করে দেবে—পাশাপাশি ১ সূত্রে হাজার অঙ্ক তৈরির সুবিধা।</p>
         <div class="hero-search">
-          <input id="heroQuickInput" placeholder="যেমন: দৈর্ঘ্য প্রস্থের চেয়ে ৮ বেশি, ক্ষেত্রফল ২৪০" onkeydown="if(event.key==='Enter') heroQuickGo()" />
+          <input id="heroQuickInput" placeholder="যেমন: ১ থেকে ১০০ পর্যন্ত স্বাভাবিক সংখ্যার যোগফল কত?" onkeydown="if(event.key==='Enter') heroQuickGo()" />
           <button type="button" onclick="heroQuickGo()">সমাধান</button>
         </div>
         <div class="hero-stats">
@@ -149,10 +149,10 @@
         <div class="grid-3">
           <button type="button" class="level-card" onclick="startWithLevel('primary')"><strong>প্রাথমিক (১ম–৫ম)</strong><span>যোগ-গুণ, ঐকিক, ভগ্নাংশ, শতকরা, গড়, আয়ত-বর্গ</span></button>
           <button type="button" class="level-card" onclick="startWithLevel('junior')"><strong>নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)</strong><span>প্যাটার্ন, মুনাফা (সোজা/উল্টো), পরিমাপ, উৎপাদক</span></button>
-          <button type="button" class="level-card" onclick="startWithLevel('secondary')"><strong>মাধ্যমিক (৯ম–১০ম)</strong><span>২ চলক সমীকরণ, দ্বিঘাত, ত্রিকোণমিতি, পরিসংখ্যান</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('secondary')"><strong>মাধ্যমিক (৯ম–১০ম)</strong><span>ধারা ও সমষ্টি, ২ চলক, দ্বিঘাত, ত্রিকোণমিতি</span></button>
           <button type="button" class="level-card" onclick="startWithLevel('higher')"><strong>উচ্চমাধ্যমিক (১১শ–১২শ)</strong><span>লিমিট, ক্যালকুলাস, ম্যাট্রিক্স, nCr/nPr, জটিল সংখ্যা</span></button>
           <button type="button" class="level-card" onclick="startWithLevel('university')"><strong>বিশ্ববিদ্যালয় ও মাস্টার্স</strong><span>ডিফারেনশিয়াল, ৩×৩ নির্ণায়ক, Numerical Analysis</span></button>
-          <button type="button" class="level-card" onclick="startWithLevel('competitive')"><strong>চাকরি ও ভর্তি প্রস্তুতি</strong><span>লাভ-ক্ষতি, লোক-সময়, নল-চৌবাচ্চা, গতি-দূরত্ব</span></button>
+          <button type="button" class="level-card" onclick="startWithLevel('competitive')"><strong>চাকরি ও ভর্তি প্রস্তুতি</strong><span>ধারা/সমষ্টি, লাভ-ক্ষতি, লোক-সময়, নল-চৌবাচ্চা</span></button>
         </div>
       </div>
 
@@ -415,7 +415,7 @@
       <div id="practice-formulas-box" class="hidden">
         <div class="card">
           <h2>প্রয়োজনীয় সূত্রাবলি (১০০% অফলাইন)</h2>
-          <div class="step-box"><div class="step-title">প্রাথমিক, ঐকিক ও চাকরি</div><div class="step-body">M₁×T₁ = M₂×T₂ | গড় = যোগফল÷সংখ্যা | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | সরল মুনাফা I = Prn/100 | দূরত্ব s = vt</div></div>
+          <div class="step-box"><div class="step-title">প্রাথমিক, ধারা ও চাকরি</div><div class="step-body">১+২+...+n = n(n+1)/2 | M₁×T₁ = M₂×T₂ | গড় = যোগফল÷সংখ্যা | লাভ% = (লাভ÷ক্রয়মূল্য)×১০০ | সরল মুনাফা I = Prn/100</div></div>
           <div class="step-box"><div class="step-title">মাধ্যমিক বীজগণিত ও জ্যামিতি</div><div class="step-body">a²+b² = (a+b)²-2ab | x = [-b ± √(b²-4ac)]/2a | হেরনের সূত্র = √[s(s-a)(s-b)(s-c)] | বৃত্ত = πr²</div></div>
           <div class="step-box"><div class="step-title">উচ্চমাধ্যমিক ও বিশ্ববিদ্যালয়</div><div class="step-body">d/dx(xⁿ) = nxⁿ⁻¹ | ∫xⁿdx = xⁿ⁺¹/(n+1)+C | ⁿCᵣ = n!/[r!(n-r)!] | |z|=√(x²+y²) | ২×২ ম্যাট্রিক্স |A| = ad - bc</div></div>
         </div>
@@ -486,24 +486,24 @@ function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 var LEVEL_CONFIG = {
   primary: {
     nameBn:'প্রাথমিক (১ম–৫ম)', shortBn:'১ম–৫ম শ্রেণি',
-    hint:'💡 হিন্টস: যোগ-গুণ, ঐকিক নিয়ম (৫টি কলমের দাম ৫০ টাকা...), লোক-সময়, ভগ্নাংশ, শতকরা, গড় (বাকিদের গড় / যোগ হওয়া গড়) ও আয়ত-বর্গ লিখুন।',
+    hint:'💡 হিন্টস: যোগ-গুণ, ঐকিক নিয়ম, লোক-সময়, ভগ্নাংশ, শতকরা, গড়, ১ থেকে N পর্যন্ত যোগফল ও আয়ত-বর্গ লিখুন।',
     defaultSample:'৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?', showGraphByDefault:false,
-    chips:[['লোক ও ঘণ্টা (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['বাকির গড় (১২ জন...)','১২ জন শিক্ষার্থীর গড় ওজন ৪০ কেজি। তাদের মধ্যে দুইজনের ওজন ৫০ কেজি ও ৬০ কেজি। বাকি ১০ জনের গড় ওজন কত?'],['ঐকিক নিয়ম (দাম)','৫টি কলমের দাম ৫০ টাকা হলে ১২টি কলমের দাম কত?'],['শতকরা (উল্টো ধাঁচ)','কোন সংখ্যার ২৫% = ৫০?'],['গড় (নতুন জন যোগ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['ক্ষেত্রফল থেকে দৈর্ঘ্য','আয়তক্ষেত্রের ক্ষেত্রফল ৯৬ বর্গমিটার এবং প্রস্থ ৮ মিটার হলে দৈর্ঘ্য কত?'],['পরিসীমা থেকে বর্গের বাহু','বর্গের পরিসীমা ৩৬ সেমি হলে এক বাহু ও ক্ষেত্রফল কত?'],['ভগ্নাংশ (৩/৪+১/২)','৩/৪ + ১/২']],
+    chips:[['লোক ও ঘণ্টা (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['ধারার যোগ-বিয়োগ (১..১০০)','১ থেকে ১০০ পর্যন্ত সব স্বাভাবিক সংখ্যার যোগফল থেকে ১ থেকে ৫০ পর্যন্ত সব জোড় সংখ্যার যোগফল বিয়োগ করলে কত হবে?'],['বাকির গড় (১২ জন...)','১২ জন শিক্ষার্থীর গড় ওজন ৪০ কেজি। তাদের মধ্যে দুইজনের ওজন ৫০ কেজি ও ৬০ কেজি। বাকি ১০ জনের গড় ওজন কত?'],['ঐকিক নিয়ম (দাম)','৫টি কলমের দাম ৫০ টাকা হলে ১২টি কলমের দাম কত?'],['শতকরা (উল্টো ধাঁচ)','কোন সংখ্যার ২৫% = ৫০?'],['ক্ষেত্রফল থেকে দৈর্ঘ্য','আয়তক্ষেত্রের ক্ষেত্রফল ৯৬ বর্গমিটার এবং প্রস্থ ৮ মিটার হলে দৈর্ঘ্য কত?'],['পরিসীমা থেকে বর্গের বাহু','বর্গের পরিসীমা ৩৬ সেমি হলে এক বাহু ও ক্ষেত্রফল কত?'],['ভগ্নাংশ (৩/৪+১/২)','৩/৪ + ১/২']],
     questions:[{id:'p1',q:'৫ জন লোক একটি কাজ ১০ ঘণ্টায় করলে ৮ জন লোক কত ঘণ্টায় করবে?',opts:['৫ ঘণ্টা','৬ ঘণ্টা','৬.২৫ ঘণ্টা','৭.৫ ঘণ্টা'],ans:'৬.২৫ ঘণ্টা',exp:'(৫ × ১০) ÷ ৮ = ৫০ ÷ ৮ = ৬.২৫ ঘণ্টা।'},{id:'p2',q:'১২ জনের গড় ওজন ৪০ কেজি, ২ জনের ৫০ ও ৬০ কেজি হলে বাকি ১০ জনের গড়?',opts:['৩৫ কেজি','৩৭ কেজি','৩৮ কেজি','৪০ কেজি'],ans:'৩৭ কেজি',exp:'(৪৮০ - ১১০) ÷ ১০ = ৩৭ কেজি।'},{id:'p3',q:'৫টি কলমের দাম ৫০ টাকা হলে ১২টির দাম কত?',opts:['১০০ টাকা','১১০ টাকা','১২০ টাকা','১৫০ টাকা'],ans:'১২০ টাকা',exp:'(৫০ ÷ ৫) × ১২ = ১২০ টাকা।'},{id:'p4',q:'৩/৪ + ১/২ = কত?',opts:['৪/৬','৫/৪','১','৩/২'],ans:'৫/৪',exp:'(৩+২)/৪ = ৫/৪।'}]
   },
   junior: {
     nameBn:'নিম্ন মাধ্যমিক (৬ষ্ঠ–৮ম)', shortBn:'৬ষ্ঠ–৮ম শ্রেণি',
-    hint:'💡 হিন্টস: প্যাটার্ন, সরল মুনাফা (আসল/হার/সময়/দ্বিগুণ হওয়া), লাভ-ক্ষতি (ক্রয়মূল্য বের করা সহ), আয়তক্ষেত্র (দৈর্ঘ্য প্রস্থের চেয়ে ক বেশি/গুণ), ও বীজগাণিতিক সূত্র লিখুন।',
+    hint:'💡 হিন্টস: প্যাটার্ন, ১ থেকে N পর্যন্ত যোগফল, সরল মুনাফা (আসল/হার/সময়/দ্বিগুণ), লাভ-ক্ষতি, আয়তক্ষেত্র (দৈর্ঘ্য প্রস্থের চেয়ে ক বেশি/গুণ) ও বীজগাণিতিক সূত্র লিখুন।',
     defaultSample:'একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?', showGraphByDefault:true,
-    chips:[['দৈর্ঘ্য-প্রস্থ পার্থক্য','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['দৈর্ঘ্য-প্রস্থ গুণিতক','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের ৩ গুণ। ক্ষেত্রফল ৩০০ বর্গমিটার হলে পরিসীমা কত?'],['আসল নির্ণয় (উল্টো মুনাফা)','বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?'],['দ্বিগুণ হওয়ার সময়','বার্ষিক ১০% সরল মুনাফায় কোনো আসল কত বছরে দ্বিগুণ হবে?'],['উল্টো লাভ-ক্ষতি (ক্রয়মূল্য)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['সরল মুনাফা (ক,খ,গ)','একজন ব্যক্তি ১০,০০০ টাকা ১০% বার্ষিক সরল মুনাফায় ২ বছরের জন্য জমা রাখলেন। ক. ১ বছরের মুনাফা কত? খ. ২ বছরের মোট মুনাফা কত? গ. আসলসহ মোট টাকা কত?'],['বীজগাণিতিক সূত্র (ঘন)','a + b = 5, ab = 6 হলে a^3 + b^3 = কত?']],
-    questions:[{id:'j1',q:'দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি ও ক্ষেত্রফল ২৪০ ব.মি. হলে পরিসীমা কত?',opts:['৩২ মিটার','৬০ মিটার','৬৪ মিটার','৪৮ মিটার'],ans:'৬৪ মিটার',exp:'প্রস্থ ১২, দৈর্ঘ্য ২০ ⟹ পরিসীমা ২×(২০+১২) = ৬৪ মিটার।'},{id:'j2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৮০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০ × ১০০ ÷ ১২০ = ৫০০ টাকা।'},{id:'j3',q:'বার্ষিক ১০% হারে কোনো আসল কত বছরে দ্বিগুণ হবে?',opts:['৫ বছর','৮ বছর','১০ বছর','২০ বছর'],ans:'১০ বছর',exp:'n = ১০০ × (২ - ১) ÷ ১০ = ১০ বছর।'},{id:'j4',q:'২, ৫, ১০, ১৭, ২৬, ___ পরের সংখ্যা?',opts:['৩৫','৩৬','৩৭','৩৯'],ans:'৩৭',exp:'২৬+১১ = ৩৭।'}]
+    chips:[['দৈর্ঘ্য-প্রস্থ পার্থক্য','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['স্বাভাবিক ও জোড় সমষ্টি','১ থেকে ১০০ পর্যন্ত সব স্বাভাবিক সংখ্যার যোগফল থেকে ১ থেকে ৫০ পর্যন্ত সব জোড় সংখ্যার যোগফল বিয়োগ করলে কত হবে?'],['দৈর্ঘ্য-প্রস্থ গুণিতক','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের ৩ গুণ। ক্ষেত্রফল ৩০০ বর্গমিটার হলে পরিসীমা কত?'],['আসল নির্ণয় (উল্টো মুনাফা)','বার্ষিক ১০% মুনাফায় ২ বছরে কোনো আসলের মুনাফা ২,০০০ টাকা হলে আসল কত?'],['দ্বিগুণ হওয়ার সময়','বার্ষিক ১০% সরল মুনাফায় কোনো আসল কত বছরে দ্বিগুণ হবে?'],['উল্টো লাভ-ক্ষতি (ক্রয়মূল্য)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['প্যাটার্ন','২, ৫, ১০, ১৭, ২৬, ___, ___'],['বীজগাণিতিক সূত্র (ঘন)','a + b = 5, ab = 6 হলে a^3 + b^3 = কত?']],
+    questions:[{id:'j1',q:'দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি ও ক্ষেত্রফল ২৪০ ব.মি. হলে পরিসীমা কত?',opts:['৩২ মিটার','৬০ মিটার','৬৪ মিটার','৪৮ মিটার'],ans:'৬৪ মিটার',exp:'প্রস্থ ১২, দৈর্ঘ্য ২০ ⟹ পরিসীমা ২×(২০+১২) = ৬৪ মিটার।'},{id:'j2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৮০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০ × ১০০ ÷ ১২০ = ৫০০ টাকা।'},{id:'j3',q:'১ থেকে ১০০ পর্যন্ত স্বাভাবিক সংখ্যার যোগফল কত?',opts:['৫০০০','৫০৫০','৪৯৫০','৫১০০'],ans:'৫০৫০',exp:'১০০ × ১০১ ÷ ২ = ৫০৫০।'},{id:'j4',q:'২, ৫, ১০, ১৭, ২৬, ___ পরের সংখ্যা?',opts:['৩৫','৩৬','৩৭','৩৯'],ans:'৩৭',exp:'২৬+১১ = ৩৭।'}]
   },
   secondary: {
     nameBn:'মাধ্যমিক (৯ম–১০ম)', shortBn:'৯ম–১০ম শ্রেণি',
-    hint:'💡 হিন্টস: ২ চলকের সমীকরণ জোট, দ্বিঘাত সমীকরণ, পরিসংখ্যান (গড়/মধ্যক/প্রচুরক/SD), ত্রিকোণমিতি, আয়ত-বৃত্ত-ত্রিভুজ ও বীজগাণিতিক সূত্র লিখুন।',
-    defaultSample:'2x + 3y = 13, x - y = -1', showGraphByDefault:true,
-    chips:[['২ চলকের সমীকরণ','2x + 3y = 13, x - y = -1'],['আয়তক্ষেত্র (পার্থক্য ও ক্ষেত্রফল)','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['পরিসংখ্যান (মধ্যক/SD)','পরিসংখ্যান: ১০, ২০, ২০, ৩০, ৪০'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['ত্রিকোণমিতি','sin(30°) + cos(60°)'],['ত্রিভুজ (চিত্রসহ)','ত্রিভুজের ক্ষেত্রফল ভূমি=১০ উচ্চতা=৬'],['বৃত্ত (চিত্রসহ)','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল ও পরিধি কত?'],['x + 1/x সূত্র (ঘন)','x + 1/x = 4 হলে x^3 + 1/x^3 = কত?']],
-    questions:[{id:'s1',q:'x² - 5x + 6 = 0 এর মূল?',opts:['1, 6','2, 3','-2, -3','2, -3'],ans:'2, 3',exp:'x = 2, 3।'},{id:'s2',q:'x+y=10 এবং x-y=2 হলে x ও y কত?',opts:['6, 4','5, 5','7, 3','8, 2'],ans:'6, 4',exp:'2x=12 ⟹ x=6, y=4।'},{id:'s3',q:'১০, ২০, ২০, ৩০, ৪০ এর প্রচুরক ও মধ্যক?',opts:['২০, ২০','১০, ৩০','৩০, ২০','২০, ৩০'],ans:'২০, ২০',exp:'সর্বাধিক বার ২০ ও মাঝের মানও ২০।'},{id:'s4',q:'x + 1/x = 4 হলে x³ + 1/x³ = ?',opts:['৫২','৬৪','৬০','৪৮'],ans:'৫২',exp:'৪³ - ৩×৪ = ৬৪ - ১২ = ৫২।'}]
+    hint:'💡 হিন্টস: ধারা (১+২+...+১০০), বর্গ/ঘনের সমষ্টি, ২ চলকের সমীকরণ জোট, দ্বিঘাত সমীকরণ, পরিসংখ্যান, ত্রিকোণমিতি, আয়ত-বৃত্ত-ত্রিভুজ ও বীজগাণিতিক সূত্র লিখুন।',
+    defaultSample:'১ থেকে ১০০ পর্যন্ত সব স্বাভাবিক সংখ্যার যোগফল থেকে ১ থেকে ৫০ পর্যন্ত সব জোড় সংখ্যার যোগফল বিয়োগ করলে কত হবে?', showGraphByDefault:true,
+    chips:[['ধারা যোগ-বিয়োগ','১ থেকে ১০০ পর্যন্ত সব স্বাভাবিক সংখ্যার যোগফল থেকে ১ থেকে ৫০ পর্যন্ত সব জোড় সংখ্যার যোগফল বিয়োগ করলে কত হবে?'],['বর্গের সমষ্টি (১..১০)','১ থেকে ১০ পর্যন্ত সংখ্যার বর্গের যোগফল কত?'],['সমান্তর ধারা (+)','১ + ২ + ৩ + ... + ১০০'],['২ চলকের সমীকরণ','2x + 3y = 13, x - y = -1'],['আয়তক্ষেত্র (পার্থক্য ও ক্ষেত্রফল)','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['দ্বিঘাত সমীকরণ','x^2 - 5x + 6 = 0'],['পরিসংখ্যান (মধ্যক/SD)','পরিসংখ্যান: ১০, ২০, ২০, ৩০, ৪০'],['উৎপাদকে বিশ্লেষণ','উৎপাদকে বিশ্লেষণ: x^2 - 5x + 6'],['x + 1/x সূত্র (ঘন)','x + 1/x = 4 হলে x^3 + 1/x^3 = কত?']],
+    questions:[{id:'s1',q:'x² - 5x + 6 = 0 এর মূল?',opts:['1, 6','2, 3','-2, -3','2, -3'],ans:'2, 3',exp:'x = 2, 3।'},{id:'s2',q:'১ থেকে ৫০ পর্যন্ত সব জোড় সংখ্যার যোগফল কত?',opts:['৬২৫','৬৫০','১২৭৫','৫৫০'],ans:'৬৫০',exp:'২৫ × ২৬ = ৬৫০।'},{id:'s3',q:'১০, ২০, ২০, ৩০, ৪০ এর প্রচুরক ও মধ্যক?',opts:['২০, ২০','১০, ৩০','৩০, ২০','২০, ৩০'],ans:'২০, ২০',exp:'সর্বাধিক বার ২০ ও মাঝের মানও ২০।'},{id:'s4',q:'x + 1/x = 4 হলে x³ + 1/x³ = ?',opts:['৫২','৬৪','৬০','৪৮'],ans:'৫২',exp:'৪³ - ৩×৪ = ৬৪ - ১২ = ৫২।'}]
   },
   higher: {
     nameBn:'উচ্চমাধ্যমিক (১১শ–১২শ)', shortBn:'১১শ–১২শ শ্রেণি',
@@ -521,10 +521,10 @@ var LEVEL_CONFIG = {
   },
   competitive: {
     nameBn:'চাকরি ও ভর্তি প্রস্তুতি', shortBn:'চাকরি ও ভর্তি',
-    hint:'💡 হিন্টস: শতকরা, লাভ-ক্ষতি, লোক-সময়-কাজ, নল-চৌবাচ্চা, আয়তক্ষেত্র (পার্থক্য/গুণিতক), ঐকিক নিয়ম, গতি-দূরত্ব, অনুপাত ও গড় লিখুন।',
-    defaultSample:'৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?', showGraphByDefault:false,
-    chips:[['লোক-সময় (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['আয়ত (পার্থক্য+ক্ষেত্রফল)','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['উল্টো লাভ-ক্ষতি (CP)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['উল্টো শতকরা','কোন সংখ্যার ২৫% = ৫০?'],['নল-চৌবাচ্চা','৬টি নল দিয়ে একটি চৌবাচ্চা ২০ মিনিটে পূর্ণ হয়। ৪টি নল দিয়ে কত মিনিটে পূর্ণ হবে?'],['একত্রে কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['গড় (যোগ/বাদ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?'],['অনুপাত (পার্থক্য)','পিতা ও পুত্রের বয়সের অনুপাত ৭:২ এবং পার্থক্য ৪০ বছর হলে পিতার বয়স কত?']],
-    questions:[{id:'c1',q:'ক ১০ দিনে ও খ ১৫ দিনে করলে একত্রে কত দিন?',opts:['৫ দিন','৬ দিন','৮ দিন','১২ দিন'],ans:'৬ দিন',exp:'১৫০÷২৫ = ৬ দিন।'},{id:'c2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৫০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০×১০০÷১২০ = ৫০০।'},{id:'c3',q:'৫ জন লোক ১০ ঘণ্টায় কাজ করলে ৮ জন কত সময়ে?',opts:['৫ ঘণ্টা','৬.২৫ ঘণ্টা','৭ ঘণ্টা','১৬ ঘণ্টা'],ans:'৬.২৫ ঘণ্টা',exp:'(৫×১০)÷৮ = ৬.২৫ ঘণ্টা।'},{id:'c4',q:'১০০০ টাকা ২:৩ অনুপাতে ১ম অংশ?',opts:['২০০','৪০০','৫০০','৬০০'],ans:'৪০০',exp:'১০০০×২/৫ = ৪০০।'}]
+    hint:'💡 হিন্টস: ধারা/সমষ্টি, শতকরা, লাভ-ক্ষতি, লোক-সময়-কাজ, নল-চৌবাচ্চা, আয়তক্ষেত্র (পার্থক্য/গুণিতক), ঐকিক নিয়ম, গতি-দূরত্ব, অনুপাত ও গড় লিখুন।',
+    defaultSample:'১ থেকে ১০০ পর্যন্ত সব স্বাভাবিক সংখ্যার যোগফল থেকে ১ থেকে ৫০ পর্যন্ত সব জোড় সংখ্যার যোগফল বিয়োগ করলে কত হবে?', showGraphByDefault:false,
+    chips:[['ধারা যোগ-বিয়োগ','১ থেকে ১০০ পর্যন্ত সব স্বাভাবিক সংখ্যার যোগফল থেকে ১ থেকে ৫০ পর্যন্ত সব জোড় সংখ্যার যোগফল বিয়োগ করলে কত হবে?'],['লোক-সময় (৫ জন...)','৫ জন লোক একটি কাজ করতে পারে ১০ ঘণ্টায়। ৮ জন লোকের সেই কাজটি করতে কত সময় লাগবে?'],['আয়ত (পার্থক্য+ক্ষেত্রফল)','একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের চেয়ে ৮ মিটার বেশি। আয়তক্ষেত্রটির ক্ষেত্রফল ২৪০ বর্গমিটার হলে পরিসীমা কত?'],['উল্টো লাভ-ক্ষতি (CP)','২০% লাভে একটি জিনিস ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য কত?'],['উল্টো শতকরা','কোন সংখ্যার ২৫% = ৫০?'],['নল-চৌবাচ্চা','৬টি নল দিয়ে একটি চৌবাচ্চা ২০ মিনিটে পূর্ণ হয়। ৪টি নল দিয়ে কত মিনিটে পূর্ণ হবে?'],['একত্রে কাজ','ক একটি কাজ ১০ দিনে এবং খ ১৫ দিনে করতে পারে। দুজনে একত্রে কাজটি কত দিনে করবে?'],['গড় (যোগ/বাদ)','১০ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ তাদের গড় বয়স ১৭ বছর হলে শিক্ষকের বয়স কত?']],
+    questions:[{id:'c1',q:'১ থেকে ১০০ পর্যন্ত স্বাভাবিক সংখ্যার যোগফল থেকে ১ থেকে ৫০ পর্যন্ত জোড় সংখ্যার যোগফল বিয়োগ করলে কত?',opts:['৪৩৭৫','৪৪০০','৪৪২৫','৪৫০০'],ans:'৪৪০০',exp:'৫০৫০ - ৬৫০ = ৪৪০০।'},{id:'c2',q:'২০% লাভে ৬০০ টাকায় বিক্রি করলে ক্রয়মূল্য?',opts:['৪৮০ টাকা','৫০০ টাকা','৫২০ টাকা','৫৫০ টাকা'],ans:'৫০০ টাকা',exp:'৬০০×১০০÷১২০ = ৫০০।'},{id:'c3',q:'৫ জন লোক ১০ ঘণ্টায় কাজ করলে ৮ জন কত সময়ে?',opts:['৫ ঘণ্টা','৬.২৫ ঘণ্টা','৭ ঘণ্টা','১৬ ঘণ্টা'],ans:'৬.২৫ ঘণ্টা',exp:'(৫×১০)÷৮ = ৬.২৫ ঘণ্টা।'},{id:'c4',q:'১০০০ টাকা ২:৩ অনুপাতে ১ম অংশ?',opts:['২০০','৪০০','৫০০','৬০০'],ans:'৪০০',exp:'১০০০×২/৫ = ৪০০।'}]
   }
 };
 
@@ -657,8 +657,7 @@ function generateLabProblem() {
   var key = document.getElementById('labFormula').value, qText = '', set = function(id, v){ var el=document.getElementById('lab_'+id); if(el) el.value = v; };
   var rInt = function(a, b){ return Math.floor(Math.random()*(b-a+1)) + a; };
   if (key === 'men') {
-    var m1=rInt(4,12), t1=rInt(5,15), m2=rInt(5,16);
-    set('m1',m1); set('t1',t1); set('m2',m2); set('t2','');
+    var m1=rInt(4,12), t1=rInt(5,15), m2=rInt(5,16); set('m1',m1); set('t1',t1); set('m2',m2); set('t2','');
     qText = toBn(m1)+' জন লোক একটি কাজ '+toBn(t1)+' ঘণ্টায় করলে '+toBn(m2)+' জন লোক কত ঘণ্টায় করবে?';
   } else if (key === 'work') {
     var A=rInt(6,15), B=rInt(10,20); set('A',A); set('B',B);
@@ -707,12 +706,91 @@ function renderCurrentSolutionObj(saveFlag) {
   if (saveFlag && currentSolution.verified) saveHistory(currentSolution);
 }
 
+function computeRangeSum(a, b, kind) {
+  if (a > b) { var tmp = a; a = b; b = tmp; }
+  if (kind === 'even') {
+    var f1 = a % 2 === 0 ? a : a + 1, l1 = b % 2 === 0 ? b : b - 1;
+    if (f1 > l1) return { sum:0, n:0, first:0, last:0, lbl:'জোড় সংখ্যা' };
+    var n1 = Math.floor((l1 - f1) / 2) + 1;
+    return { sum: (n1 * (f1 + l1)) / 2, n: n1, first: f1, last: l1, lbl:'জোড় সংখ্যা' };
+  }
+  if (kind === 'odd') {
+    var f2 = a % 2 === 1 ? a : a + 1, l2 = b % 2 === 1 ? b : b - 1;
+    if (f2 > l2) return { sum:0, n:0, first:0, last:0, lbl:'বিজোড় সংখ্যা' };
+    var n2 = Math.floor((l2 - f2) / 2) + 1;
+    return { sum: (n2 * (f2 + l2)) / 2, n: n2, first: f2, last: l2, lbl:'বিজোড় সংখ্যা' };
+  }
+  if (kind === 'square') {
+    var sb = (b*(b+1)*(2*b+1))/6, sa = ((a-1)*a*(2*a-1))/6;
+    return { sum: sb - sa, n: b - a + 1, first: a, last: b, lbl:'সংখ্যার বর্গ' };
+  }
+  if (kind === 'cube') {
+    var cb = Math.pow((b*(b+1))/2, 2), ca = Math.pow(((a-1)*a)/2, 2);
+    return { sum: cb - ca, n: b - a + 1, first: a, last: b, lbl:'সংখ্যার ঘন' };
+  }
+  var n3 = b - a + 1;
+  return { sum: (n3 * (a + b)) / 2, n: n3, first: a, last: b, lbl:'স্বাভাবিক সংখ্যা' };
+}
+
 function solveProblem(raw, level) {
   level = level || 'primary';
   var trimmed = raw.trim(), cleanText = cleanCommaNums(trimmed);
   if (!trimmed) return buildSolution(raw, level, { verified:false, given:'খালি ইনপুট', goal:'অঙ্ক লিখুন', formula:'-', formulaExplain:'কোনো অঙ্ক লেখা হয়নি।', substitute:'-', s1:'-', s2:'-', s3:'-', final:'কোনো রাশি পাওয়া যায়নি।', verify:'-', alt:'-' });
   if (/প্রমাণ\s*কর|উপপাদ্য|prove\s+that|real\s+analysis|complex\s+analysis/i.test(cleanText) && cleanText.indexOf('=')===-1)
     return buildSolution(raw, level, { verified:false, given:trimmed, goal:'তাত্ত্বিক প্রমাণ', formula:'অফলাইন সীমাবদ্ধতা', formulaExplain:'তাত্ত্বিক উপপাদ্য প্রমাণ অফলাইন ক্যালকুলেটরে স্বয়ংক্রিয়ভাবে যাচাই করা যায় না।', substitute:'-', s1:'গণনাভিত্তিক অঙ্ক দিন।', s2:'-', s3:'-', final:'তাত্ত্বিক প্রমাণ অফলাইন সল্ভারে অসমর্থিত', verify:'✔', alt:'-' });
+
+  // SERIES & RANGE SUMS (e.g. "১ থেকে ১০০ পর্যন্ত ... যোগফল থেকে ১ থেকে ৫০ পর্যন্ত জোড় সংখ্যার যোগফল বিয়োগ")
+  var rngRe = /(\d+)\s*(?:থেকে|হতে|-)\s*(\d+)\s*পর্যন্ত([^।?\n]*?(?:যোগফল|সমষ্টি))/g, rList = [], rm_;
+  while ((rm_ = rngRe.exec(cleanText)) !== null) {
+    var ra = parseInt(rm_[1],10), rb = parseInt(rm_[2],10), desc = rm_[3], kind = 'natural';
+    if (/বিজোড়/.test(desc)) kind = 'odd';
+    else if (/জোড়/.test(desc)) kind = 'even';
+    else if (/বর্গ/.test(desc)) kind = 'square';
+    else if (/ঘন/.test(desc)) kind = 'cube';
+    var rRes = computeRangeSum(ra, rb, kind);
+    rRes.a = ra; rRes.b = rb; rRes.kind = kind;
+    rList.push(rRes);
+  }
+  if (rList.length === 1) {
+    var R1 = rList[0];
+    return buildSolution(raw, level, {
+      verified:true, given:fmtNum(R1.a)+' থেকে '+fmtNum(R1.b)+' পর্যন্ত '+R1.lbl+' (পদসংখ্যা = '+fmtNum(R1.n)+')',
+      goal:'যোগফল নির্ণয়',
+      formula:R1.kind==='square'?'Σn² = n(n+1)(2n+1)÷6':R1.kind==='cube'?'Σn³ = [n(n+1)÷2]²':'সমষ্টি = (পদসংখ্যা ÷ ২) × (১ম পদ + শেষ পদ)',
+      formulaExplain:'সমান্তর ধারা বা বিশেষ বর্গ/ঘনের সমষ্টির সূত্র ব্যবহার করে দ্রুত সমষ্টি বের করা হয়।',
+      substitute:'১ম পদ='+fmtNum(R1.first)+', শেষ পদ='+fmtNum(R1.last)+', পদসংখ্যা='+fmtNum(R1.n),
+      s1:'ধারা: '+fmtNum(R1.first)+' + ... + '+fmtNum(R1.last),
+      s2:'সূত্র প্রয়োগ করে পাই', s3:'নির্ণেয় সমষ্টি = '+fmtNum(R1.sum),
+      final:fmtNum(R1.sum)+' (Exact)', verify:'সমান্তর সমষ্টি সূত্র দ্বারা যাচাইকৃত ✔', alt:'-'
+    });
+  }
+  if (rList.length >= 2) {
+    var A1 = rList[0], A2 = rList[1], isSub = /বিয়োগ|পার্থক্য|অন্তর|বাদ/.test(cleanText);
+    var combAns = isSub ? (A1.sum - A2.sum) : (A1.sum + A2.sum);
+    return buildSolution(raw, level, {
+      verified:true,
+      given:'১ম অংশ: '+fmtNum(A1.a)+' থেকে '+fmtNum(A1.b)+' ('+A1.lbl+', পদ='+fmtNum(A1.n)+')\n২য় অংশ: '+fmtNum(A2.a)+' থেকে '+fmtNum(A2.b)+' ('+A2.lbl+', পদ='+fmtNum(A2.n)+')',
+      goal:'দুটি ধারার সমষ্টির '+(isSub?'বিয়োগফল':'যোগফল')+' নির্ণয়',
+      formula:'সমান্তর ধারার সমষ্টি = (পদসংখ্যা ÷ ২) × (১ম পদ + শেষ পদ)',
+      formulaExplain:'প্রথমে দুটি অংশের সমষ্টি আলাদাভাবে নির্ণয় করে তারপর '+(isSub?'বিয়োগ':'যোগ')+' করতে হবে।',
+      substitute:'১ম অংশ ('+fmtNum(A1.first)+'..'+fmtNum(A1.last)+') ও ২য় অংশ ('+fmtNum(A2.first)+'..'+fmtNum(A2.last)+')',
+      s1:'১ম অংশের যোগফল = '+fmtNum(A1.sum),
+      s2:'২য় অংশের যোগফল = '+fmtNum(A2.sum),
+      s3:(isSub?'বিয়োগফল = '+fmtNum(A1.sum)+' - '+fmtNum(A2.sum):'যোগফল = '+fmtNum(A1.sum)+' + '+fmtNum(A2.sum))+' = '+fmtNum(combAns),
+      final:fmtNum(combAns)+' (Exact)',
+      verify:fmtNum(A2.sum)+' + '+fmtNum(combAns)+' = '+fmtNum(A1.sum)+' ✔',
+      alt:'১ থেকে n পর্যন্ত স্বাভাবিক সংখ্যার যোগফল n(n+1)÷2 এবং প্রথম k-টি জোড় সংখ্যার যোগফল k(k+1)।'
+    });
+  }
+  // Arithmetic series with "..." like "1 + 2 + 3 + ... + 100"
+  var dotSer = cleanText.match(/^(\d+)\s*\+\s*(\d+)\s*\+(?:\s*\d+\s*\+)?\s*(?:\.\.\.|…)\s*\+\s*(\d+)$/);
+  if (dotSer) {
+    var sa1=parseInt(dotSer[1],10), sa2=parseInt(dotSer[2],10), san=parseInt(dotSer[3],10), sd=sa2-sa1;
+    if (sd !== 0 && (san - sa1) % sd === 0 && (san - sa1)/sd >= 0) {
+      var sn_ = Math.floor((san - sa1)/sd) + 1, ssum_ = (sn_ * (sa1 + san)) / 2;
+      return buildSolution(raw,level,{verified:true,given:'১ম পদ a='+fmtNum(sa1)+', পার্থক্য d='+fmtNum(sd)+', শেষ পদ='+fmtNum(san),goal:'ধারার সমষ্টি',formula:'n = [(শেষ পদ - ১ম পদ)÷d] + ১ এবং S = n(a+l)÷২',formulaExplain:'পদসংখ্যা বের করে সমষ্টি নির্ণয়।',substitute:'n = '+fmtNum(sn_),s1:'পদসংখ্যা n = '+fmtNum(sn_),s2:'S = '+fmtNum(sn_)+'×('+fmtNum(sa1)+'+'+fmtNum(san)+')÷২',s3:'= '+fmtNum(ssum_),final:fmtNum(ssum_)+' (Exact)',verify:'✔',alt:'-'});
+    }
+  }
 
   // Combinatorics
   var combM = cleanText.match(/^(\d+)\s*([CP])\s*(\d+)$/i);
@@ -817,7 +895,7 @@ function solveProblem(raw, level) {
     }
     if (tMatches.length >= 2 && wMatches.length === 0 && /(?:একত্রে|দুজনে|উভয়ে|সবাই|মিলিত|কাজ|নল|চৌবাচ্চা)/.test(cleanText)) {
       var rs = tMatches.reduce(function(s,t){return s + 1/t.val;}, 0), totC = 1/rs, cu = tMatches[0].unit;
-      return buildSolution(raw, level, { verified:true, given:'আলাদা সময়: '+tMatches.map(function(t){return fmtNum(t.val)+' '+t.unit;}).join(', '), goal:'একত্রে মোট সময়', formula:'১/T = ১/t₁ + ১/t₂ + ...', formulaExplain:'প্রত্যেকের একক সময়ের কাজের অংশ যোগ।', substitute:tMatches.map(function(t){return '১/'+fmtNum(t.val);}).join(' + '), s1:'একত্রে ১ '+cu+'-এ হয় = '+fmtNum(rs,4)+' অংশ', s2:'সম্পূর্ণ কাজ = ১ ÷ '+fmtNum(rs,4), s3:'= '+fmtNum(totC,4)+' '+cu, final:fmtNum(totC,4)+' '+cu, verify:'✔', alt:'২ জনের জন্য: (A×B) ÷ (A+B)' });
+      return buildSolution(raw, level, { verified:true, given:'আলাদা সময়: '+tMatches.map(function(t){return fmtNum(t.val)+' '+t.unit;}).join(', '), goal:'একত্রে মোট সময়', formula:'১/T = ১/t₁ + ১/t₂ + ...', formulaExplain:'প্রত্যেকের একক সময়ের কাজের অংশ যোগ।', substitute:tMatches.map(function(t){return '১/'+fmtNum(t.val);}).join(' + '), s1:'একত্রে ১ '+cu+'-এ হয় = '+fmtNum(rs,4)+' অংশ', s2:'সম্পূর্ণ কাজ = ১ ÷ '+fmtNum(rs,4), s3:'= '+fmtNum(totC,4)+' '+cu, final:fmtNum(totC,4)+' '+cu, verify:'✔', alt:'২ জনের জন্য শর্টকাট: (A×B) ÷ (A+B)' });
     }
   }
 
@@ -886,10 +964,9 @@ function solveProblem(raw, level) {
     }
   }
 
-  // Geometry: Rectangle (including Difference & Multiple variations BEFORE Square!)
+  // Geometry: Rectangle
   if (/আয়ত(?:ক্ষেত্র)?/.test(cleanText)) {
     var lM=cleanText.match(/দৈর্ঘ্য\s*[:=]?\s*(\d+(?:\.\d+)?)/), wM=cleanText.match(/প্রস্থ\s*[:=]?\s*(\d+(?:\.\d+)?)/), aMr=cleanText.match(/ক্ষেত্রফল\s*[:=]?\s*(\d+(?:\.\d+)?)/), pMr=cleanText.match(/পরিসীমা\s*[:=]?\s*(\d+(?:\.\d+)?)/);
-    // Variation 1: Length is D more/less than width
     var relDiffM = cleanText.match(/দৈর্ঘ্য\s*প্রস্থের\s*চেয়ে\s*(\d+(?:\.\d+)?)\s*(?:মিটার|সেমি|ফুট|একক)?\s*(বেশি|কম)/);
     if (relDiffM && (aMr || pMr)) {
       var dDiff = (relDiffM[2]==='কম' ? -1 : 1) * parseFloat(relDiffM[1]);
@@ -926,7 +1003,6 @@ function solveProblem(raw, level) {
         }
       }
     }
-    // Variation 2: Length is K times width
     var relMulM = cleanText.match(/দৈর্ঘ্য\s*প্রস্থের\s*(?:(দ্বিগুণ)|(\d+(?:\.\d+)?)\s*গুণ)/);
     if (relMulM && (aMr || pMr)) {
       var kMul = relMulM[1] ? 2 : parseFloat(relMulM[2]);
@@ -957,7 +1033,7 @@ function solveProblem(raw, level) {
     if(pMr&&(wM||lM)){var rP=parseFloat(pMr[1]),k2=parseFloat((wM||lM)[1]),o2=(rP/2)-k2,rL2=wM?o2:k2,rW2=wM?k2:o2;if(o2>0)return buildSolution(raw,level,{verified:true,given:'পরিসীমা='+fmtNum(rP)+', '+(wM?'প্রস্থ':'দৈর্ঘ্য')+'='+fmtNum(k2),goal:(wM?'দৈর্ঘ্য':'প্রস্থ')+' ও ক্ষেত্রফল',formula:'অর্ধ-পরিসীমা = দৈর্ঘ্য + প্রস্থ',formulaExplain:'পরিসীমার অর্ধেক থেকে জানা বাহু বিয়োগ।',substitute:fmtNum(rP/2)+' - '+fmtNum(k2),s1:(wM?'দৈর্ঘ্য':'প্রস্থ')+' = '+fmtNum(o2),s2:'ক্ষেত্রফল = '+fmtNum(rL2*rW2),s3:'-',final:(wM?'দৈর্ঘ্য':'প্রস্থ')+' = '+fmtNum(o2)+' একক (ক্ষেত্রফল = '+fmtNum(rL2*rW2)+' বর্গ একক)',verify:'✔',alt:'-',geomData:{type:'rect',L:rL2,W:rW2,area:rL2*rW2}});}
   }
 
-  // Square (IGNORE unit words like বর্গমিটার / বর্গসেমি / বর্গফুট / বর্গএকক!)
+  // Square (ignoring unit words)
   var squareSafeText = cleanText.replace(/বর্গ\s*(?:মিটার|সেমি|ফুট|কিমি|গজ|ইঞ্চি|একক)/g, ' ');
   if (/বর্গ(?:ক্ষেত্র)?/.test(squareSafeText)) {
     var aM=cleanText.match(/বাহুর?\s*(?:দৈর্ঘ্য)?\s*[:=]?\s*(\d+(?:\.\d+)?)/), pMs=cleanText.match(/পরিসীমা\s*[:=]?\s*(\d+(?:\.\d+)?)/), arMs=cleanText.match(/ক্ষেত্রফল\s*[:=]?\s*(\d+(?:\.\d+)?)/);
@@ -1063,7 +1139,7 @@ function solveProblem(raw, level) {
   }
   try { var frac=evalExactFraction(trimmed); if(frac){var ex=frac.d===1?String(frac.n):frac.n+'/'+frac.d,dec=frac.n/frac.d;return buildSolution(raw,level,{verified:true,given:trimmed,goal:'ভগ্নাংশ',formula:'ল.সা.গু পদ্ধতি',formulaExplain:'হর সমান করে হিসাব।',substitute:toBn(norm),s1:'ল.সা.গু',s2:toBn(ex),s3:toBn(ex),final:toBn(ex)+' (দশমিক ≈ '+fmtNum(dec)+') — Exact',verify:'✔',alt:'-'});} } catch(e) { return buildSolution(raw,level,{verified:false,given:raw,goal:'ভগ্নাংশ',formula:'-',formulaExplain:'শূন্য দিয়ে ভাগ অসম্ভব।',substitute:'-',s1:'ত্রুটি',s2:'-',s3:'-',final:'ত্রুটি: শূন্য দিয়ে ভাগ',verify:'-',alt:'-'}); }
   try { var val=evalSafe(trimmed),clean=fmtNum(val,6); return buildSolution(raw,level,{verified:true,given:trimmed,goal:'মান নির্ণয়',formula:'BODMAS',formulaExplain:'ক্রমানুসারে সরল।',substitute:toBn(norm),s1:'সরল করি',s2:clean,s3:clean,final:clean,verify:'✔',alt:'-'}); }
-  catch (e) { var msg=e.message==='ZERO_DIV'?'শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!':'এই অঙ্কটির গঠন সরাসরি বোঝা যায়নি। সংখ্যা ও একক (যেমন: জন, ঘণ্টা, দিন, টাকা, %) স্পষ্ট করে লিখুন অথবা "🎲 প্রশ্ন তৈরি" ট্যাব দেখুন।'; return buildSolution(raw,level,{verified:false,given:raw,goal:'সমাধান',formula:'-',formulaExplain:msg,substitute:'-',s1:msg,s2:'-',s3:'-',final:'সরাসরি বোঝা যায়নি — আরও সহজ ভাষায় লিখুন',verify:'নিরাপদ যাচাই ✔',alt:'-'}); }
+  catch (e) { var msg=e.message==='ZERO_DIV'?'শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!':'এই অঙ্কটির গঠন সরাসরি বোঝা যায়নি। সংখ্যা ও একক (যেমন: জন, ঘণ্টা, দিন, টাকা, %, মিটার) স্পষ্ট করে লিখুন অথবা "🎲 প্রশ্ন তৈরি" ট্যাব দেখুন।'; return buildSolution(raw,level,{verified:false,given:raw,goal:'সমাধান',formula:'-',formulaExplain:msg,substitute:'-',s1:msg,s2:'-',s3:'-',final:'সরাসরি বোঝা যায়নি — আরও সহজ ভাষায় লিখুন',verify:'নিরাপদ যাচাই ✔',alt:'-'}); }
 }
 
 function heroQuickGo() { var v = document.getElementById('heroQuickInput').value.trim(); if (v) quickSolve(v); else switchView('solver'); }
